@@ -1,0 +1,5 @@
+algoritma,ort_ziyaret_dugum,ort_sure_ms
+dijkstra_sure,139.7,0.363
+astar_sure,66.92,0.247
+pot_dijkstra_enerji,138.8,0.412
+pot_astar_enerji,71.97,0.292
