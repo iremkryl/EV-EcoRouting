@@ -1,0 +1,39 @@
+{
+  "n_nodes": 3104,
+  "n_edges": 6458,
+  "total_length_km": 594.5466256447268,
+  "share_missing_maxspeed": 0.8834004335707649,
+  "share_oneway": 0.4685661195416538,
+  "n_tunnel_edges": 18,
+  "n_bridge_edges": 63,
+  "highway_counts": {
+    "trunk": 32,
+    "trunk_link": 109,
+    "tertiary": 812,
+    "residential": 4091,
+    "secondary": 558,
+    "primary": 568,
+    "primary_link": 97,
+    "unclassified": 30,
+    "living_street": 122,
+    "secondary_link": 27,
+    "busway": 6,
+    "tertiary_link": 6
+  },
+  "n_scc_nodes": 3061,
+  "scc_node_share": 0.9861469072164949,
+  "meta": {
+    "place": "Kadıköy, Istanbul, Turkey",
+    "network_type": "drive",
+    "downloaded_or_loaded_utc": "2026-11-21T17:54:24.955781+00:00",
+    "osmnx_version": "2.2.0",
+    "python_version": "3.14.2",
+    "graphml": "D:\\Users\\karay\\Belgeler\\EV-EcoRouting\\data\\raw\\kadikoy_yol_agi.graphml",
+    "geocode_bounds": [
+      29.0148423,
+      40.9499656,
+      29.1112349,
+      41.0123011
+    ]
+  }
+}

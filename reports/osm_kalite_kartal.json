@@ -1,0 +1,39 @@
+{
+  "n_nodes": 5426,
+  "n_edges": 14395,
+  "total_length_km": 1112.2743188420877,
+  "share_missing_maxspeed": 0.8983674887113581,
+  "share_oneway": 0.13317124001389372,
+  "n_tunnel_edges": 5,
+  "n_bridge_edges": 39,
+  "highway_counts": {
+    "trunk_link": 115,
+    "trunk": 81,
+    "tertiary": 3013,
+    "primary": 193,
+    "primary_link": 89,
+    "secondary_link": 68,
+    "residential": 9809,
+    "secondary": 561,
+    "living_street": 341,
+    "unclassified": 100,
+    "tertiary_link": 24,
+    "busway": 1
+  },
+  "n_scc_nodes": 5365,
+  "scc_node_share": 0.9887578326575747,
+  "meta": {
+    "place": "Kartal, Istanbul, Turkey",
+    "network_type": "drive",
+    "downloaded_or_loaded_utc": "2026-11-21T17:58:07.390772+00:00",
+    "osmnx_version": "2.2.0",
+    "python_version": "3.14.2",
+    "graphml": "D:\\Users\\karay\\Belgeler\\EV-EcoRouting\\data\\raw\\kartal_yol_agi.graphml",
+    "geocode_bounds": [
+      29.138277,
+      40.8781452,
+      29.2551653,
+      40.9529633
+    ]
+  }
+}

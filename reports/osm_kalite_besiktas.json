@@ -1,0 +1,40 @@
+{
+  "n_nodes": 2714,
+  "n_edges": 6101,
+  "total_length_km": 486.5366953982674,
+  "share_missing_maxspeed": 0.9124733650221275,
+  "share_oneway": 0.25815440091788233,
+  "n_tunnel_edges": 9,
+  "n_bridge_edges": 29,
+  "highway_counts": {
+    "motorway": 5,
+    "residential": 4216,
+    "secondary": 478,
+    "primary": 286,
+    "tertiary": 684,
+    "living_street": 83,
+    "primary_link": 75,
+    "tertiary_link": 31,
+    "unclassified": 128,
+    "trunk_link": 15,
+    "motorway_link": 9,
+    "busway": 4,
+    "secondary_link": 87
+  },
+  "n_scc_nodes": 2626,
+  "scc_node_share": 0.9675755342667649,
+  "meta": {
+    "place": "Beşiktaş, Istanbul, Turkey",
+    "network_type": "drive",
+    "downloaded_or_loaded_utc": "2026-11-21T17:56:26.947508+00:00",
+    "osmnx_version": "2.2.0",
+    "python_version": "3.14.2",
+    "graphml": "D:\\Users\\karay\\Belgeler\\EV-EcoRouting\\data\\raw\\besiktas_yol_agi.graphml",
+    "geocode_bounds": [
+      28.9919114,
+      41.0367733,
+      29.0551191,
+      41.1066686
+    ]
+  }
+}
