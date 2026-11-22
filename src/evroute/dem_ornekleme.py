@@ -62,3 +62,22 @@ def dem_oku(yollar, sinir, tampon: float = 0.01) -> DemDizisi:
     if not (tr.a > 0 and tr.e < 0):
         raise ValueError("Beklenmeyen yönelim (kuzey üstte olmalı)")
     return DemDizisi(z=dizi[0], x0=tr.c, y0=tr.f, dx=tr.a, dy=tr.e)
+
+
+def dem_gauss_yumusat(dem: DemDizisi, sigma_m: float, enlem_derece: float) -> DemDizisi:
+    """DEM rasterini METRE biriminde izotropik Gauss ile yumuşatır (nan-güvenli, normalize
+    konvolüsyon). Orijinalde nan olan pikseller nan kalır. sigma_m <= 0: aynı nesne döner."""
+    if sigma_m <= 0:
+        return dem
+    from scipy.ndimage import gaussian_filter
+
+    py = abs(dem.dy) * 111132.0                                           # m/piksel (satır)
+    px = abs(dem.dx) * 111320.0 * math.cos(math.radians(enlem_derece))   # m/piksel (sütun)
+    sigma = (sigma_m / py, sigma_m / px)
+    z = np.asarray(dem.z, dtype=float)
+    gecerli = np.isfinite(z)
+    pay = gaussian_filter(np.where(gecerli, z, 0.0), sigma=sigma, mode="nearest")
+    payda = gaussian_filter(gecerli.astype(float), sigma=sigma, mode="nearest")
+    yeni = pay / np.maximum(payda, 1e-12)
+    yeni = np.where(gecerli, yeni, np.nan)
+    return DemDizisi(z=yeni, x0=dem.x0, y0=dem.y0, dx=dem.dx, dy=dem.dy)

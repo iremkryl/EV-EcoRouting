@@ -76,3 +76,41 @@ def test_mozaik_kes_sentetik_geotiff(tmp_path):
     lon = rng.uniform(28.96, 29.04, 100)   # iki karonun dikişini (29.0) aşar
     lat = rng.uniform(40.31, 40.39, 100)
     np.testing.assert_allclose(dem.ornekle(lon, lat), duzlem(lon, lat), atol=1e-2)
+
+
+def test_dem_gauss_sabit_korunur():
+    from evroute.dem_ornekleme import dem_gauss_yumusat
+    d = DemDizisi(z=np.full((40, 50), 50.0), x0=28.9, y0=41.1, dx=0.001, dy=-0.001)
+    s = dem_gauss_yumusat(d, 100.0, 41.0)
+    np.testing.assert_allclose(s.z, 50.0, rtol=1e-12)
+
+
+def test_dem_gauss_duzlem_ic_bolgede_korunur():
+    from evroute.dem_ornekleme import dem_gauss_yumusat
+    i, j = np.mgrid[0:60, 0:70]
+    z = 10.0 + 0.7 * j + 0.4 * i
+    d = DemDizisi(z=z, x0=28.9, y0=41.1, dx=0.001, dy=-0.001)
+    s = dem_gauss_yumusat(d, 100.0, 41.0)
+    np.testing.assert_allclose(s.z[10:-10, 10:-10], z[10:-10, 10:-10], rtol=1e-9)
+
+
+def test_dem_gauss_gurultuyu_azaltir():
+    from evroute.dem_ornekleme import dem_gauss_yumusat
+    rng = np.random.default_rng(0)
+    d = DemDizisi(z=rng.normal(0, 1, (80, 80)), x0=28.9, y0=41.1, dx=0.001, dy=-0.001)
+    s = dem_gauss_yumusat(d, 100.0, 41.0)
+    assert np.std(s.z) < 0.7 * np.std(d.z)
+
+
+def test_dem_gauss_nan_korunur():
+    from evroute.dem_ornekleme import dem_gauss_yumusat
+    z = np.full((30, 30), 5.0)
+    z[10, 10] = np.nan
+    s = dem_gauss_yumusat(DemDizisi(z=z, x0=28.9, y0=41.1, dx=0.001, dy=-0.001), 100.0, 41.0)
+    assert np.isnan(s.z[10, 10]) and np.isfinite(s.z[10, 11])
+
+
+def test_dem_gauss_sigma_sifir_ayni_nesne():
+    from evroute.dem_ornekleme import dem_gauss_yumusat
+    d = DemDizisi(z=np.ones((5, 5)), x0=0.0, y0=1.0, dx=0.1, dy=-0.1)
+    assert dem_gauss_yumusat(d, 0.0, 41.0) is d

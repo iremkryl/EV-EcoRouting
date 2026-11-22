@@ -1,0 +1,131 @@
+{
+  "ham": {
+    "ozgul_varyasyon_m_km": 67.68648728208886,
+    "egim_medyan": 0.06162115953162482,
+    "egim_p90": 0.1691938198922523,
+    "egim_max": 0.5295363764116033,
+    "pay_egim_gt_10": 0.3035006153425407,
+    "pay_egim_gt_25": 0.023041159578832217,
+    "pay_egim_gt_35": 0.0015725420484069465,
+    "egim_orani_kisa_uzun": 1.4757453433626277,
+    "pay_negatif_enerjili_50": 0.42239846848078766,
+    "teorem_min_ind_j": 271.0698046019296,
+    "yukseklik_min_m": 0.006981258202395078,
+    "yukseklik_max_m": 256.39396776904795
+  },
+  "sigma": {
+    "0.0": {
+      "ozgul_varyasyon_m_km": 67.68648728208886,
+      "egim_medyan": 0.06162115953162482,
+      "egim_p90": 0.1691938198922523,
+      "egim_max": 0.5295363764116033,
+      "pay_egim_gt_10": 0.3035006153425407,
+      "pay_egim_gt_25": 0.023041159578832217,
+      "pay_egim_gt_35": 0.0015725420484069465,
+      "egim_orani_kisa_uzun": 1.4757453433626277,
+      "pay_negatif_enerjili_50": 0.42239846848078766,
+      "teorem_min_ind_j": 271.0698046019296,
+      "yukseklik_min_m": 0.006981258202395078,
+      "yukseklik_max_m": 256.39396776904795
+    },
+    "15.0": {
+      "ozgul_varyasyon_m_km": 66.59014403944924,
+      "egim_medyan": 0.052768263681851266,
+      "egim_p90": 0.15853600202309806,
+      "egim_max": 0.5177557535118129,
+      "pay_egim_gt_10": 0.25926432380691916,
+      "pay_egim_gt_25": 0.014152878435662519,
+      "pay_egim_gt_35": 0.0008204567209079721,
+      "egim_orani_kisa_uzun": 0.35937987654212267,
+      "pay_negatif_enerjili_50": 0.40222890742513334,
+      "teorem_min_ind_j": 278.15900349459866,
+      "yukseklik_min_m": 0.006981258202395078,
+      "yukseklik_max_m": 256.39396776904795
+    },
+    "30.0": {
+      "ozgul_varyasyon_m_km": 63.04678100174972,
+      "egim_medyan": 0.047593369045767414,
+      "egim_p90": 0.13946731294761266,
+      "egim_max": 0.3701689103116652,
+      "pay_egim_gt_10": 0.2119513195678928,
+      "pay_egim_gt_25": 0.0068371393408997675,
+      "pay_egim_gt_35": 0.0002734855736359907,
+      "egim_orani_kisa_uzun": 0.42222148208348903,
+      "pay_negatif_enerjili_50": 0.39532339669082456,
+      "teorem_min_ind_j": 278.1786881417378,
+      "yukseklik_min_m": 0.006981258202395078,
+      "yukseklik_max_m": 256.39396776904795
+    },
+    "50.0": {
+      "ozgul_varyasyon_m_km": 58.0717158612469,
+      "egim_medyan": 0.04342004775118066,
+      "egim_p90": 0.12273539935526684,
+      "egim_max": 0.33741316414884975,
+      "pay_egim_gt_10": 0.16545877204977438,
+      "pay_egim_gt_25": 0.0025981129495419118,
+      "pay_egim_gt_35": 0.0,
+      "egim_orani_kisa_uzun": 0.4914450503302087,
+      "pay_negatif_enerjili_50": 0.3880076575960618,
+      "teorem_min_ind_j": 277.73442985943854,
+      "yukseklik_min_m": 0.006981258202395078,
+      "yukseklik_max_m": 256.39396776904795
+    }
+  },
+  "bilesen_ozeti": {
+    "n_bilesen": 34,
+    "n_islendi": 28,
+    "n_atlandi": 6,
+    "en_buyuk_sapmalar": [
+      {
+        "n_dugum": 2,
+        "uzunluk_m": 395.6,
+        "max_sapma_m": 0.0
+      },
+      {
+        "n_dugum": 2,
+        "uzunluk_m": 217.6,
+        "max_sapma_m": 0.0
+      },
+      {
+        "n_dugum": 5,
+        "uzunluk_m": 3049.7,
+        "max_sapma_m": 0.0
+      },
+      {
+        "n_dugum": 2,
+        "uzunluk_m": 592.4,
+        "max_sapma_m": 0.0
+      },
+      {
+        "n_dugum": 4,
+        "uzunluk_m": 2254.8,
+        "max_sapma_m": 0.0
+      },
+      {
+        "n_dugum": 2,
+        "uzunluk_m": 350.7,
+        "max_sapma_m": 0.0
+      },
+      {
+        "n_dugum": 2,
+        "uzunluk_m": 78.2,
+        "max_sapma_m": 0.0
+      },
+      {
+        "n_dugum": 2,
+        "uzunluk_m": 1259.4,
+        "max_sapma_m": 0.0
+      },
+      {
+        "n_dugum": 2,
+        "uzunluk_m": 814.9,
+        "max_sapma_m": 0.0
+      },
+      {
+        "n_dugum": 2,
+        "uzunluk_m": 91.6,
+        "max_sapma_m": 0.0
+      }
+    ]
+  }
+}
