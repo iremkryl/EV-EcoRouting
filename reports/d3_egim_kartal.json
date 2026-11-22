@@ -1,0 +1,40 @@
+{
+  "n_dugum": 5426,
+  "n_kenar": 14360,
+  "yukseklik_min_m": 1.185218333236063,
+  "yukseklik_max_m": 377.03049117691285,
+  "yukseklik_ort_m": 84.36304131640229,
+  "mutlak_egim_medyan": 0.0411430269748025,
+  "mutlak_egim_p90": 0.12068542550612603,
+  "mutlak_egim_p99": 0.21270194304170006,
+  "mutlak_egim_max": 0.3583901112370843,
+  "pay_egim_gt_6": 0.3440807799442897,
+  "pay_egim_gt_10": 0.152924791086351,
+  "pay_egim_gt_15": 0.05389972144846797,
+  "pay_egim_gt_25": 0.0034122562674094707,
+  "kenar_uzunluk_medyan_m": 57.138093739025756,
+  "kenar_uzunluk_p10_m": 19.66151655241102,
+  "pay_kenar_lt_30m": 0.1905292479108635,
+  "n_tunel_kenar": 5,
+  "n_kopru_kenar": 39,
+  "pay_tunel_kopru_egim_gt_10": 0.0,
+  "pay_uzunluk_lt_oklid": 0.2899721448467967,
+  "atilan_paralel_kenar": 35,
+  "atilan_dongu": 0,
+  "atilan_sifir_uzunluk": 0,
+  "teorem_kontrolu": {
+    "hiz_kmh": 50.0,
+    "min_indirgenmis_j": 457.40446773852955,
+    "n_negatif_enerjili_kenar": 5529,
+    "pay_negatif_enerjili_kenar": 0.38502785515320337
+  },
+  "meta": {
+    "graf": ".\\data\\raw\\kartal_yol_agi.graphml",
+    "dem_karolari": [
+      "Copernicus_DSM_COG_10_N40_00_E029_00_DEM.tif"
+    ],
+    "dem": "Copernicus GLO-30 (DSM, EGM2008)",
+    "zaman_utc": "2026-11-21T23:48:07.453157+00:00",
+    "not": "DSM: bina/bitki içerir; köprü/tünel düzeltmesi yapılmadı (D4)."
+  }
+}

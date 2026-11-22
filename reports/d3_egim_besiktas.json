@@ -1,0 +1,41 @@
+{
+  "n_dugum": 2714,
+  "n_kenar": 6039,
+  "yukseklik_min_m": 0.17950667178049728,
+  "yukseklik_max_m": 156.8191431504511,
+  "yukseklik_ort_m": 84.67795697404729,
+  "mutlak_egim_medyan": 0.05769997202171792,
+  "mutlak_egim_p90": 0.16892930850789603,
+  "mutlak_egim_p99": 0.30456448032822614,
+  "mutlak_egim_max": 0.48246901286153754,
+  "pay_egim_gt_6": 0.48153667825798974,
+  "pay_egim_gt_10": 0.2821659215101838,
+  "pay_egim_gt_15": 0.13495611856267595,
+  "pay_egim_gt_25": 0.021692333167743005,
+  "kenar_uzunluk_medyan_m": 54.759029160277315,
+  "kenar_uzunluk_p10_m": 16.974888893810533,
+  "pay_kenar_lt_30m": 0.24093392945851963,
+  "n_tunel_kenar": 9,
+  "n_kopru_kenar": 29,
+  "pay_tunel_kopru_egim_gt_10": 0.0,
+  "pay_uzunluk_lt_oklid": 0.223050173869846,
+  "atilan_paralel_kenar": 52,
+  "atilan_dongu": 10,
+  "atilan_sifir_uzunluk": 0,
+  "teorem_kontrolu": {
+    "hiz_kmh": 50.0,
+    "min_indirgenmis_j": 602.1078847569593,
+    "n_negatif_enerjili_kenar": 2481,
+    "pay_negatif_enerjili_kenar": 0.410829607550919
+  },
+  "meta": {
+    "graf": ".\\data\\raw\\besiktas_yol_agi.graphml",
+    "dem_karolari": [
+      "Copernicus_DSM_COG_10_N41_00_E028_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N41_00_E029_00_DEM.tif"
+    ],
+    "dem": "Copernicus GLO-30 (DSM, EGM2008)",
+    "zaman_utc": "2026-11-21T23:47:57.630153+00:00",
+    "not": "DSM: bina/bitki içerir; köprü/tünel düzeltmesi yapılmadı (D4)."
+  }
+}
