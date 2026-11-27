@@ -1,0 +1,1989 @@
+{
+  "akor_sapma_dagilimi": {
+    "tunnel": {
+      "n": 13,
+      "medyan_mutlak_m": 1.6413983357697717,
+      "p90_mutlak_m": 4.644338439599984,
+      "max_mutlak_m": 15.336080411661563,
+      "pay_gt_10m": 0.07692307692307693,
+      "pay_negatif": 0.8461538461538461
+    },
+    "bridge": {
+      "n": 54,
+      "medyan_mutlak_m": 2.6734070483290964,
+      "p90_mutlak_m": 9.799563500950857,
+      "max_mutlak_m": 19.749888852320737,
+      "pay_gt_10m": 0.1111111111111111,
+      "pay_negatif": 0.6111111111111112
+    }
+  },
+  "bilesenler": [
+    {
+      "n_dugum": 5,
+      "n_kenar": 4,
+      "n_yonlu_kenar": 4,
+      "toplam_uzunluk_m": 1291.4048626097817,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        13281500844,
+        245940726,
+        245940732,
+        6788043959
+      ],
+      "akor_sapma_max_m": 19.749888852320737,
+      "ham_yukseklikler_m": {
+        "13281500844": 11.760321134302313,
+        "1917571387": 18.415703906318694,
+        "245940726": 10.754404471143,
+        "245940732": 21.164399438860567,
+        "6788043959": 14.7137791994816
+      },
+      "enlem": 40.99723528,
+      "boylam": 29.05668288,
+      "osm": "https://www.openstreetmap.org/?mlat=40.997235&mlon=29.056683#map=18/40.997235/29.056683",
+      "interpolasyon_max_degisim_m": 1.6084611142294847,
+      "dugumler": [
+        {
+          "id": "13281500844",
+          "boylam": 29.0583287,
+          "enlem": 40.9979176,
+          "h_ham_m": 11.760321134302313,
+          "h_interpolasyon_m": 11.760321134302313
+        },
+        {
+          "id": "1917571387",
+          "boylam": 29.0564961,
+          "enlem": 40.9986101,
+          "h_ham_m": 18.415703906318694,
+          "h_interpolasyon_m": 16.80724279208921
+        },
+        {
+          "id": "245940726",
+          "boylam": 29.0576994,
+          "enlem": 40.9968438,
+          "h_ham_m": 10.754404471143,
+          "h_interpolasyon_m": 10.754404471143
+        },
+        {
+          "id": "245940732",
+          "boylam": 29.0532153,
+          "enlem": 40.9965679,
+          "h_ham_m": 21.164399438860567,
+          "h_interpolasyon_m": 21.164399438860567
+        },
+        {
+          "id": "6788043959",
+          "boylam": 29.0576749,
+          "enlem": 40.996237,
+          "h_ham_m": 14.7137791994816,
+          "h_interpolasyon_m": 14.7137791994816
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 997.8198094693622,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1661238207,
+        245940645
+      ],
+      "akor_sapma_max_m": -16.218842445784006,
+      "ham_yukseklikler_m": {
+        "1661238207": 46.488323922960106,
+        "245940645": 11.59600469716516
+      },
+      "enlem": 40.99987659999999,
+      "boylam": 29.052413700000002,
+      "osm": "https://www.openstreetmap.org/?mlat=40.999877&mlon=29.052414#map=18/40.999877/29.052414",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1661238207",
+          "boylam": 29.0469152,
+          "enlem": 41.0015423,
+          "h_ham_m": 46.488323922960106,
+          "h_interpolasyon_m": 46.488323922960106
+        },
+        {
+          "id": "245940645",
+          "boylam": 29.0579122,
+          "enlem": 40.9982109,
+          "h_ham_m": 11.59600469716516,
+          "h_interpolasyon_m": 11.59600469716516
+        }
+      ]
+    },
+    {
+      "n_dugum": 9,
+      "n_kenar": 8,
+      "n_yonlu_kenar": 8,
+      "toplam_uzunluk_m": 1899.9896407143701,
+      "tunel": true,
+      "kopru": true,
+      "capalar": [
+        8166198456,
+        8176203031,
+        8176203048,
+        8191912923,
+        9934449855,
+        9934449860
+      ],
+      "akor_sapma_max_m": 15.336080411661563,
+      "ham_yukseklikler_m": {
+        "5829642004": 8.647773749892334,
+        "5829642006": 12.751583416522553,
+        "7573475925": 12.382335035404338,
+        "8166198456": 26.844420176919108,
+        "8176203031": 15.541409183198812,
+        "8176203048": 16.098198778982418,
+        "8191912923": 17.8561048546879,
+        "9934449855": 12.459385031233301,
+        "9934449860": 15.209106600201913
+      },
+      "enlem": 40.997972677777774,
+      "boylam": 29.054618633333334,
+      "osm": "https://www.openstreetmap.org/?mlat=40.997973&mlon=29.054619#map=18/40.997973/29.054619",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "5829642004",
+          "boylam": 29.0557313,
+          "enlem": 40.9972346,
+          "h_ham_m": 8.647773749892334,
+          "h_interpolasyon_m": 8.647773749892334
+        },
+        {
+          "id": "5829642006",
+          "boylam": 29.0573959,
+          "enlem": 40.9973941,
+          "h_ham_m": 12.751583416522553,
+          "h_interpolasyon_m": 12.751583416522553
+        },
+        {
+          "id": "7573475925",
+          "boylam": 29.0542443,
+          "enlem": 40.9995112,
+          "h_ham_m": 12.382335035404338,
+          "h_interpolasyon_m": 12.382335035404338
+        },
+        {
+          "id": "8166198456",
+          "boylam": 29.0539564,
+          "enlem": 40.9966958,
+          "h_ham_m": 26.844420176919108,
+          "h_interpolasyon_m": 26.844420176919108
+        },
+        {
+          "id": "8176203031",
+          "boylam": 29.0572239,
+          "enlem": 40.9962819,
+          "h_ham_m": 15.541409183198812,
+          "h_interpolasyon_m": 15.541409183198812
+        },
+        {
+          "id": "8176203048",
+          "boylam": 29.0534015,
+          "enlem": 40.9972689,
+          "h_ham_m": 16.098198778982418,
+          "h_interpolasyon_m": 16.098198778982418
+        },
+        {
+          "id": "8191912923",
+          "boylam": 29.0542268,
+          "enlem": 40.9974337,
+          "h_ham_m": 17.8561048546879,
+          "h_interpolasyon_m": 17.8561048546879
+        },
+        {
+          "id": "9934449855",
+          "boylam": 29.0532405,
+          "enlem": 40.9997445,
+          "h_ham_m": 12.459385031233301,
+          "h_interpolasyon_m": 12.459385031233301
+        },
+        {
+          "id": "9934449860",
+          "boylam": 29.0521471,
+          "enlem": 41.0001894,
+          "h_ham_m": 15.209106600201913,
+          "h_interpolasyon_m": 15.209106600201913
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 412.60829823683156,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1691314880,
+        5522483184
+      ],
+      "akor_sapma_max_m": 12.44744416111199,
+      "ham_yukseklikler_m": {
+        "1691314880": 15.490642560830397,
+        "5522483184": 13.55634055350525
+      },
+      "enlem": 41.00222395,
+      "boylam": 29.0300396,
+      "osm": "https://www.openstreetmap.org/?mlat=41.002224&mlon=29.030040#map=18/41.002224/29.030040",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1691314880",
+          "boylam": 29.0316992,
+          "enlem": 41.001877,
+          "h_ham_m": 15.490642560830397,
+          "h_interpolasyon_m": 15.490642560830397
+        },
+        {
+          "id": "5522483184",
+          "boylam": 29.02838,
+          "enlem": 41.0025709,
+          "h_ham_m": 13.55634055350525,
+          "h_interpolasyon_m": 13.55634055350525
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 844.8038948547702,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        13725344862,
+        27438914
+      ],
+      "akor_sapma_max_m": 11.062427596594873,
+      "ham_yukseklikler_m": {
+        "13725344862": 55.30028434302007,
+        "27438914": 39.998394546829886
+      },
+      "enlem": 40.98683045,
+      "boylam": 29.086804299999997,
+      "osm": "https://www.openstreetmap.org/?mlat=40.986830&mlon=29.086804#map=18/40.986830/29.086804",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "13725344862",
+          "boylam": 29.0909621,
+          "enlem": 40.984719,
+          "h_ham_m": 55.30028434302007,
+          "h_interpolasyon_m": 55.30028434302007
+        },
+        {
+          "id": "27438914",
+          "boylam": 29.0826465,
+          "enlem": 40.9889419,
+          "h_ham_m": 39.998394546829886,
+          "h_interpolasyon_m": 39.998394546829886
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 967.1023207003701,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        245941037
+      ],
+      "akor_sapma_max_m": -10.004440967325905,
+      "ham_yukseklikler_m": {
+        "245941037": 45.149736883255585,
+        "4079202654": 21.48557601318322
+      },
+      "enlem": 41.0039362,
+      "boylam": 29.0345227,
+      "osm": "https://www.openstreetmap.org/?mlat=41.003936&mlon=29.034523#map=18/41.003936/29.034523",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "245941037",
+          "boylam": 29.0401047,
+          "enlem": 41.0028569,
+          "h_ham_m": 45.149736883255585,
+          "h_interpolasyon_m": 45.149736883255585
+        },
+        {
+          "id": "4079202654",
+          "boylam": 29.0289407,
+          "enlem": 41.0050155,
+          "h_ham_m": 21.48557601318322,
+          "h_interpolasyon_m": 21.48557601318322
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 163.38464610908622,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        2246323750,
+        467019641
+      ],
+      "akor_sapma_max_m": -9.321516079409072,
+      "ham_yukseklikler_m": {
+        "2246323750": 35.837258689451176,
+        "467019641": 35.92223648572746
+      },
+      "enlem": 41.0045353,
+      "boylam": 29.03224465,
+      "osm": "https://www.openstreetmap.org/?mlat=41.004535&mlon=29.032245#map=18/41.004535/29.032245",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "2246323750",
+          "boylam": 29.0319336,
+          "enlem": 41.0038447,
+          "h_ham_m": 35.837258689451176,
+          "h_interpolasyon_m": 35.837258689451176
+        },
+        {
+          "id": "467019641",
+          "boylam": 29.0325557,
+          "enlem": 41.0052259,
+          "h_ham_m": 35.92223648572746,
+          "h_interpolasyon_m": 35.92223648572746
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 308.50300803210473,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1143923815,
+        9971132296
+      ],
+      "akor_sapma_max_m": -5.789992948302084,
+      "ham_yukseklikler_m": {
+        "1143923815": 9.017195783086088,
+        "9971132296": 14.457814131460301
+      },
+      "enlem": 40.9913321,
+      "boylam": 29.039636350000002,
+      "osm": "https://www.openstreetmap.org/?mlat=40.991332&mlon=29.039636#map=18/40.991332/29.039636",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1143923815",
+          "boylam": 29.0386983,
+          "enlem": 40.9925118,
+          "h_ham_m": 9.017195783086088,
+          "h_interpolasyon_m": 9.017195783086088
+        },
+        {
+          "id": "9971132296",
+          "boylam": 29.0405744,
+          "enlem": 40.9901524,
+          "h_ham_m": 14.457814131460301,
+          "h_interpolasyon_m": 14.457814131460301
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 278.5963380197992,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1528548787,
+        2689143714
+      ],
+      "akor_sapma_max_m": -5.3730611746065104,
+      "ham_yukseklikler_m": {
+        "1528548787": 6.011209710565136,
+        "2689143714": 17.302972376336356
+      },
+      "enlem": 40.9920197,
+      "boylam": 29.0350276,
+      "osm": "https://www.openstreetmap.org/?mlat=40.992020&mlon=29.035028#map=18/40.992020/29.035028",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1528548787",
+          "boylam": 29.0360323,
+          "enlem": 40.9910349,
+          "h_ham_m": 6.011209710565136,
+          "h_interpolasyon_m": 6.011209710565136
+        },
+        {
+          "id": "2689143714",
+          "boylam": 29.0340229,
+          "enlem": 40.9930045,
+          "h_ham_m": 17.302972376336356,
+          "h_interpolasyon_m": 17.302972376336356
+        }
+      ]
+    },
+    {
+      "n_dugum": 3,
+      "n_kenar": 2,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 986.3536302064144,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        248560680,
+        661039808,
+        7039113029
+      ],
+      "akor_sapma_max_m": 5.133572188054936,
+      "ham_yukseklikler_m": {
+        "248560680": 9.30272131133598,
+        "661039808": 8.13808748536834,
+        "7039113029": 7.49852691305082
+      },
+      "enlem": 40.9895954,
+      "boylam": 29.037967033333334,
+      "osm": "https://www.openstreetmap.org/?mlat=40.989595&mlon=29.037967#map=18/40.989595/29.037967",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "248560680",
+          "boylam": 29.0378581,
+          "enlem": 40.9881586,
+          "h_ham_m": 9.30272131133598,
+          "h_interpolasyon_m": 9.30272131133598
+        },
+        {
+          "id": "661039808",
+          "boylam": 29.0399091,
+          "enlem": 40.9903954,
+          "h_ham_m": 8.13808748536834,
+          "h_interpolasyon_m": 8.13808748536834
+        },
+        {
+          "id": "7039113029",
+          "boylam": 29.0361339,
+          "enlem": 40.9902322,
+          "h_ham_m": 7.49852691305082,
+          "h_interpolasyon_m": 7.49852691305082
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 433.29313259110387,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        4882392599,
+        4882398973
+      ],
+      "akor_sapma_max_m": -5.012431150725575,
+      "ham_yukseklikler_m": {
+        "4882392599": 10.04735489895319,
+        "4882398973": 22.98047852145484
+      },
+      "enlem": 40.99799505,
+      "boylam": 29.031018850000002,
+      "osm": "https://www.openstreetmap.org/?mlat=40.997995&mlon=29.031019#map=18/40.997995/29.031019",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "4882392599",
+          "boylam": 29.0302465,
+          "enlem": 40.9998114,
+          "h_ham_m": 10.04735489895319,
+          "h_interpolasyon_m": 10.04735489895319
+        },
+        {
+          "id": "4882398973",
+          "boylam": 29.0317912,
+          "enlem": 40.9961787,
+          "h_ham_m": 22.98047852145484,
+          "h_interpolasyon_m": 22.98047852145484
+        }
+      ]
+    },
+    {
+      "n_dugum": 3,
+      "n_kenar": 2,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 436.39308264217567,
+      "tunel": true,
+      "kopru": true,
+      "capalar": [
+        12022539251,
+        412332838,
+        412332852
+      ],
+      "akor_sapma_max_m": 4.674029503835868,
+      "ham_yukseklikler_m": {
+        "12022539251": 23.808733365643842,
+        "412332838": 25.999824285418896,
+        "412332852": 22.020675631287748
+      },
+      "enlem": 40.990271533333335,
+      "boylam": 29.073265799999998,
+      "osm": "https://www.openstreetmap.org/?mlat=40.990272&mlon=29.073266#map=18/40.990272/29.073266",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "12022539251",
+          "boylam": 29.072613,
+          "enlem": 40.9912153,
+          "h_ham_m": 23.808733365643842,
+          "h_interpolasyon_m": 23.808733365643842
+        },
+        {
+          "id": "412332838",
+          "boylam": 29.0728688,
+          "enlem": 40.989339,
+          "h_ham_m": 25.999824285418896,
+          "h_interpolasyon_m": 25.999824285418896
+        },
+        {
+          "id": "412332852",
+          "boylam": 29.0743156,
+          "enlem": 40.9902603,
+          "h_ham_m": 22.020675631287748,
+          "h_interpolasyon_m": 22.020675631287748
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 255.77222102160334,
+      "tunel": true,
+      "kopru": false,
+      "capalar": [
+        2246153629,
+        3259663463
+      ],
+      "akor_sapma_max_m": -4.525574182656449,
+      "ham_yukseklikler_m": {
+        "2246153629": 49.21508077668864,
+        "3259663463": 53.76831129311422
+      },
+      "enlem": 40.97992565,
+      "boylam": 29.076258799999998,
+      "osm": "https://www.openstreetmap.org/?mlat=40.979926&mlon=29.076259#map=18/40.979926/29.076259",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "2246153629",
+          "boylam": 29.0772001,
+          "enlem": 40.9806461,
+          "h_ham_m": 49.21508077668864,
+          "h_interpolasyon_m": 49.21508077668864
+        },
+        {
+          "id": "3259663463",
+          "boylam": 29.0753175,
+          "enlem": 40.9792052,
+          "h_ham_m": 53.76831129311422,
+          "h_interpolasyon_m": 53.76831129311422
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 154.21994783068382,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1528537111,
+        2449558497
+      ],
+      "akor_sapma_max_m": -4.498210653771738,
+      "ham_yukseklikler_m": {
+        "1528537111": 9.843735119534298,
+        "2449558497": 18.614969481725332
+      },
+      "enlem": 40.990525,
+      "boylam": 29.0403176,
+      "osm": "https://www.openstreetmap.org/?mlat=40.990525&mlon=29.040318#map=18/40.990525/29.040318",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1528537111",
+          "boylam": 29.0397302,
+          "enlem": 40.991057,
+          "h_ham_m": 9.843735119534298,
+          "h_interpolasyon_m": 9.843735119534298
+        },
+        {
+          "id": "2449558497",
+          "boylam": 29.040905,
+          "enlem": 40.989993,
+          "h_ham_m": 18.614969481725332,
+          "h_interpolasyon_m": 18.614969481725332
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 205.74776089321583,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1528548615,
+        248560669
+      ],
+      "akor_sapma_max_m": -4.245218653206557,
+      "ham_yukseklikler_m": {
+        "1528548615": 5.968341783509311,
+        "248560669": 16.01526752396859
+      },
+      "enlem": 40.9922024,
+      "boylam": 29.034692399999997,
+      "osm": "https://www.openstreetmap.org/?mlat=40.992202&mlon=29.034692#map=18/40.992202/29.034692",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1528548615",
+          "boylam": 29.0355273,
+          "enlem": 40.9915295,
+          "h_ham_m": 5.968341783509311,
+          "h_interpolasyon_m": 5.968341783509311
+        },
+        {
+          "id": "248560669",
+          "boylam": 29.0338575,
+          "enlem": 40.9928753,
+          "h_ham_m": 16.01526752396859,
+          "h_interpolasyon_m": 16.01526752396859
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 222.34420560533965,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        11824653701,
+        2365238600
+      ],
+      "akor_sapma_max_m": -3.9277316392909185,
+      "ham_yukseklikler_m": {
+        "11824653701": 63.946420273038925,
+        "2365238600": 54.12127536624822
+      },
+      "enlem": 41.0021964,
+      "boylam": 29.04210635,
+      "osm": "https://www.openstreetmap.org/?mlat=41.002196&mlon=29.042106#map=18/41.002196/29.042106",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "11824653701",
+          "boylam": 29.0431199,
+          "enlem": 41.0028398,
+          "h_ham_m": 63.946420273038925,
+          "h_interpolasyon_m": 63.946420273038925
+        },
+        {
+          "id": "2365238600",
+          "boylam": 29.0410928,
+          "enlem": 41.001553,
+          "h_ham_m": 54.12127536624822,
+          "h_interpolasyon_m": 54.12127536624822
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 244.19118560731238,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        2365213363,
+        8190070639
+      ],
+      "akor_sapma_max_m": -3.678077732514545,
+      "ham_yukseklikler_m": {
+        "2365213363": 63.96444662521192,
+        "8190070639": 52.388296525429475
+      },
+      "enlem": 41.0021905,
+      "boylam": 29.04195735,
+      "osm": "https://www.openstreetmap.org/?mlat=41.002190&mlon=29.041957#map=18/41.002190/29.041957",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "2365213363",
+          "boylam": 29.043074,
+          "enlem": 41.002894,
+          "h_ham_m": 63.96444662521192,
+          "h_interpolasyon_m": 63.96444662521192
+        },
+        {
+          "id": "8190070639",
+          "boylam": 29.0408407,
+          "enlem": 41.001487,
+          "h_ham_m": 52.388296525429475,
+          "h_interpolasyon_m": 52.388296525429475
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 144.16678841531092,
+      "tunel": true,
+      "kopru": false,
+      "capalar": [
+        2244549759,
+        2371752674
+      ],
+      "akor_sapma_max_m": -3.6380567661918413,
+      "ham_yukseklikler_m": {
+        "2244549759": 37.16972340226297,
+        "2371752674": 28.533019908038888
+      },
+      "enlem": 40.97905285,
+      "boylam": 29.04833365,
+      "osm": "https://www.openstreetmap.org/?mlat=40.979053&mlon=29.048334#map=18/40.979053/29.048334",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "2244549759",
+          "boylam": 29.0487668,
+          "enlem": 40.9796118,
+          "h_ham_m": 37.16972340226297,
+          "h_interpolasyon_m": 37.16972340226297
+        },
+        {
+          "id": "2371752674",
+          "boylam": 29.0479005,
+          "enlem": 40.9784939,
+          "h_ham_m": 28.533019908038888,
+          "h_interpolasyon_m": 28.533019908038888
+        }
+      ]
+    },
+    {
+      "n_dugum": 4,
+      "n_kenar": 3,
+      "n_yonlu_kenar": 3,
+      "toplam_uzunluk_m": 852.1223138000128,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1922254230,
+        410807138,
+        412332778
+      ],
+      "akor_sapma_max_m": 3.6135396506099298,
+      "ham_yukseklikler_m": {
+        "1922254230": 14.030526810686533,
+        "410807138": 17.094479133769877,
+        "412332778": 23.071200442445253,
+        "5913527397": 20.32700940086491
+      },
+      "enlem": 40.99215255,
+      "boylam": 29.07247705,
+      "osm": "https://www.openstreetmap.org/?mlat=40.992153&mlon=29.072477#map=18/40.992153/29.072477",
+      "interpolasyon_max_degisim_m": 0.3207108206095768,
+      "dugumler": [
+        {
+          "id": "1922254230",
+          "boylam": 29.0706431,
+          "enlem": 40.9933365,
+          "h_ham_m": 14.030526810686533,
+          "h_interpolasyon_m": 14.030526810686533
+        },
+        {
+          "id": "410807138",
+          "boylam": 29.0729614,
+          "enlem": 40.9924211,
+          "h_ham_m": 17.094479133769877,
+          "h_interpolasyon_m": 17.094479133769877
+        },
+        {
+          "id": "412332778",
+          "boylam": 29.0731849,
+          "enlem": 40.9905833,
+          "h_ham_m": 23.071200442445253,
+          "h_interpolasyon_m": 23.071200442445253
+        },
+        {
+          "id": "5913527397",
+          "boylam": 29.0731188,
+          "enlem": 40.9922693,
+          "h_ham_m": 20.32700940086491,
+          "h_interpolasyon_m": 20.647720221474486
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 112.0054593122595,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        2246398763,
+        2371636917
+      ],
+      "akor_sapma_max_m": -3.5494823777101354,
+      "ham_yukseklikler_m": {
+        "2246398763": 10.067849030063485,
+        "2371636917": 10.78363086451767
+      },
+      "enlem": 40.996624350000005,
+      "boylam": 29.0484491,
+      "osm": "https://www.openstreetmap.org/?mlat=40.996624&mlon=29.048449#map=18/40.996624/29.048449",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "2246398763",
+          "boylam": 29.0487556,
+          "enlem": 40.996181,
+          "h_ham_m": 10.067849030063485,
+          "h_interpolasyon_m": 10.067849030063485
+        },
+        {
+          "id": "2371636917",
+          "boylam": 29.0481426,
+          "enlem": 40.9970677,
+          "h_ham_m": 10.78363086451767,
+          "h_interpolasyon_m": 10.78363086451767
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 80.09990436298358,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1570458607,
+        1570458616
+      ],
+      "akor_sapma_max_m": 3.433686747416962,
+      "ham_yukseklikler_m": {
+        "1570458607": 14.528060780753568,
+        "1570458616": 13.805263872255136
+      },
+      "enlem": 40.954963649999996,
+      "boylam": 29.0925292,
+      "osm": "https://www.openstreetmap.org/?mlat=40.954964&mlon=29.092529#map=18/40.954964/29.092529",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1570458607",
+          "boylam": 29.0927819,
+          "enlem": 40.9552691,
+          "h_ham_m": 14.528060780753568,
+          "h_interpolasyon_m": 14.528060780753568
+        },
+        {
+          "id": "1570458616",
+          "boylam": 29.0922765,
+          "enlem": 40.9546582,
+          "h_ham_m": 13.805263872255136,
+          "h_interpolasyon_m": 13.805263872255136
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 255.46576575613886,
+      "tunel": true,
+      "kopru": false,
+      "capalar": [
+        3189500865,
+        455860601
+      ],
+      "akor_sapma_max_m": -3.0552971076313042,
+      "ham_yukseklikler_m": {
+        "3189500865": 50.72820333387181,
+        "455860601": 55.5064451824682
+      },
+      "enlem": 40.97877715,
+      "boylam": 29.07734825,
+      "osm": "https://www.openstreetmap.org/?mlat=40.978777&mlon=29.077348#map=18/40.978777/29.077348",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "3189500865",
+          "boylam": 29.07765,
+          "enlem": 40.9798384,
+          "h_ham_m": 50.72820333387181,
+          "h_interpolasyon_m": 50.72820333387181
+        },
+        {
+          "id": "455860601",
+          "boylam": 29.0770465,
+          "enlem": 40.9777159,
+          "h_ham_m": 55.5064451824682,
+          "h_interpolasyon_m": 55.5064451824682
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 267.96889843085995,
+      "tunel": true,
+      "kopru": false,
+      "capalar": [
+        1570462722,
+        1570462742
+      ],
+      "akor_sapma_max_m": -2.839932131340187,
+      "ham_yukseklikler_m": {
+        "1570462722": 7.5654879087676745,
+        "1570462742": 11.25891127088298
+      },
+      "enlem": 40.956180950000004,
+      "boylam": 29.09994765,
+      "osm": "https://www.openstreetmap.org/?mlat=40.956181&mlon=29.099948#map=18/40.956181/29.099948",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1570462722",
+          "boylam": 29.0988775,
+          "enlem": 40.9553028,
+          "h_ham_m": 7.5654879087676745,
+          "h_interpolasyon_m": 7.5654879087676745
+        },
+        {
+          "id": "1570462742",
+          "boylam": 29.1010178,
+          "enlem": 40.9570591,
+          "h_ham_m": 11.25891127088298,
+          "h_interpolasyon_m": 11.25891127088298
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 472.60007441523464,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        10699470554,
+        561198169
+      ],
+      "akor_sapma_max_m": 2.812796413299706,
+      "ham_yukseklikler_m": {
+        "10699470554": 8.083859352883284,
+        "561198169": 5.538945993664459
+      },
+      "enlem": 40.98859465,
+      "boylam": 29.03752325,
+      "osm": "https://www.openstreetmap.org/?mlat=40.988595&mlon=29.037523#map=18/40.988595/29.037523",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "10699470554",
+          "boylam": 29.0363768,
+          "enlem": 40.9905291,
+          "h_ham_m": 8.083859352883284,
+          "h_interpolasyon_m": 8.083859352883284
+        },
+        {
+          "id": "561198169",
+          "boylam": 29.0386697,
+          "enlem": 40.9866602,
+          "h_ham_m": 5.538945993664459,
+          "h_interpolasyon_m": 5.538945993664459
+        }
+      ]
+    },
+    {
+      "n_dugum": 4,
+      "n_kenar": 3,
+      "n_yonlu_kenar": 3,
+      "toplam_uzunluk_m": 627.0894935788664,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1538897370,
+        1691315225,
+        4612065275
+      ],
+      "akor_sapma_max_m": -2.785300965003451,
+      "ham_yukseklikler_m": {
+        "1538897370": 13.533450469266146,
+        "1691315225": 12.441151780111069,
+        "3159761879": 10.413012725412448,
+        "4612065275": 9.224597952712054
+      },
+      "enlem": 41.00128685,
+      "boylam": 29.030122075,
+      "osm": "https://www.openstreetmap.org/?mlat=41.001287&mlon=29.030122#map=18/41.001287/29.030122",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1538897370",
+          "boylam": 29.0283102,
+          "enlem": 41.0024824,
+          "h_ham_m": 13.533450469266146,
+          "h_interpolasyon_m": 13.533450469266146
+        },
+        {
+          "id": "1691315225",
+          "boylam": 29.0319533,
+          "enlem": 41.0015655,
+          "h_ham_m": 12.441151780111069,
+          "h_interpolasyon_m": 12.441151780111069
+        },
+        {
+          "id": "3159761879",
+          "boylam": 29.0298587,
+          "enlem": 41.0009614,
+          "h_ham_m": 10.413012725412448,
+          "h_interpolasyon_m": 10.413012725412448
+        },
+        {
+          "id": "4612065275",
+          "boylam": 29.0303661,
+          "enlem": 41.0001381,
+          "h_ham_m": 9.224597952712054,
+          "h_interpolasyon_m": 9.224597952712054
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 456.65143369431263,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1757106348,
+        8166198454
+      ],
+      "akor_sapma_max_m": -2.396101831324991,
+      "ham_yukseklikler_m": {
+        "1757106348": 15.908276289140716,
+        "8166198454": 27.01467292267315
+      },
+      "enlem": 40.996358,
+      "boylam": 29.05270495,
+      "osm": "https://www.openstreetmap.org/?mlat=40.996358&mlon=29.052705#map=18/40.996358/29.052705",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1757106348",
+          "boylam": 29.0523921,
+          "enlem": 40.996453,
+          "h_ham_m": 15.908276289140716,
+          "h_interpolasyon_m": 15.908276289140716
+        },
+        {
+          "id": "8166198454",
+          "boylam": 29.0530178,
+          "enlem": 40.996263,
+          "h_ham_m": 27.01467292267315,
+          "h_interpolasyon_m": 27.01467292267315
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 131.1527046683051,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        412336000,
+        412336012
+      ],
+      "akor_sapma_max_m": -2.142194021440087,
+      "ham_yukseklikler_m": {
+        "412336000": 21.480721180761936,
+        "412336012": 25.855888776467207
+      },
+      "enlem": 40.990146100000004,
+      "boylam": 29.07370925,
+      "osm": "https://www.openstreetmap.org/?mlat=40.990146&mlon=29.073709#map=18/40.990146/29.073709",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "412336000",
+          "boylam": 29.0744325,
+          "enlem": 40.9900381,
+          "h_ham_m": 21.480721180761936,
+          "h_interpolasyon_m": 21.480721180761936
+        },
+        {
+          "id": "412336012",
+          "boylam": 29.072986,
+          "enlem": 40.9902541,
+          "h_ham_m": 25.855888776467207,
+          "h_interpolasyon_m": 25.855888776467207
+        }
+      ]
+    },
+    {
+      "n_dugum": 3,
+      "n_kenar": 2,
+      "n_yonlu_kenar": 3,
+      "toplam_uzunluk_m": 307.5272765878333,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1532844739,
+        1703637882,
+        5582365827
+      ],
+      "akor_sapma_max_m": 2.0655181015096353,
+      "ham_yukseklikler_m": {
+        "1532844739": 2.3219245440321084,
+        "1703637882": 3.3254629840025594,
+        "5582365827": 3.21435100335706
+      },
+      "enlem": 40.9877951,
+      "boylam": 29.034380100000003,
+      "osm": "https://www.openstreetmap.org/?mlat=40.987795&mlon=29.034380#map=18/40.987795/29.034380",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1532844739",
+          "boylam": 29.0350138,
+          "enlem": 40.9872351,
+          "h_ham_m": 2.3219245440321084,
+          "h_interpolasyon_m": 2.3219245440321084
+        },
+        {
+          "id": "1703637882",
+          "boylam": 29.0339916,
+          "enlem": 40.9888286,
+          "h_ham_m": 3.3254629840025594,
+          "h_interpolasyon_m": 3.3254629840025594
+        },
+        {
+          "id": "5582365827",
+          "boylam": 29.0341349,
+          "enlem": 40.9873216,
+          "h_ham_m": 3.21435100335706,
+          "h_interpolasyon_m": 3.21435100335706
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 205.97296424512317,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        12151609684,
+        5520872289
+      ],
+      "akor_sapma_max_m": -2.002829369044779,
+      "ham_yukseklikler_m": {
+        "12151609684": 28.40577858862158,
+        "5520872289": 23.681863996919184
+      },
+      "enlem": 41.0040774,
+      "boylam": 29.03470925,
+      "osm": "https://www.openstreetmap.org/?mlat=41.004077&mlon=29.034709#map=18/41.004077/29.034709",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "12151609684",
+          "boylam": 29.0358851,
+          "enlem": 41.0038132,
+          "h_ham_m": 28.40577858862158,
+          "h_interpolasyon_m": 28.40577858862158
+        },
+        {
+          "id": "5520872289",
+          "boylam": 29.0335334,
+          "enlem": 41.0043416,
+          "h_ham_m": 23.681863996919184,
+          "h_interpolasyon_m": 23.681863996919184
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 129.5085420895486,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        2373133755,
+        455860599
+      ],
+      "akor_sapma_max_m": 1.9345524237377987,
+      "ham_yukseklikler_m": {
+        "2373133755": 44.374537471943405,
+        "455860599": 46.508575670847215
+      },
+      "enlem": 40.97353535,
+      "boylam": 29.07473585,
+      "osm": "https://www.openstreetmap.org/?mlat=40.973535&mlon=29.074736#map=18/40.973535/29.074736",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "2373133755",
+          "boylam": 29.0744351,
+          "enlem": 40.9729993,
+          "h_ham_m": 44.374537471943405,
+          "h_interpolasyon_m": 44.374537471943405
+        },
+        {
+          "id": "455860599",
+          "boylam": 29.0750366,
+          "enlem": 40.9740714,
+          "h_ham_m": 46.508575670847215,
+          "h_interpolasyon_m": 46.508575670847215
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 112.19996507937688,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        12022636824,
+        7891178370
+      ],
+      "akor_sapma_max_m": -1.7209693546519702,
+      "ham_yukseklikler_m": {
+        "12022636824": 54.62655290342826,
+        "7891178370": 53.69698083064169
+      },
+      "enlem": 40.98532,
+      "boylam": 29.08985175,
+      "osm": "https://www.openstreetmap.org/?mlat=40.985320&mlon=29.089852#map=18/40.985320/29.089852",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "12022636824",
+          "boylam": 29.0893473,
+          "enlem": 40.98565,
+          "h_ham_m": 54.62655290342826,
+          "h_interpolasyon_m": 54.62655290342826
+        },
+        {
+          "id": "7891178370",
+          "boylam": 29.0903562,
+          "enlem": 40.98499,
+          "h_ham_m": 53.69698083064169,
+          "h_interpolasyon_m": 53.69698083064169
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 109.6384727817358,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        660615101
+      ],
+      "akor_sapma_max_m": -1.6765398336852875,
+      "ham_yukseklikler_m": {
+        "2452939534": 5.4152042931889435,
+        "660615101": 3.7573829376743375
+      },
+      "enlem": 40.96923665,
+      "boylam": 29.0360489,
+      "osm": "https://www.openstreetmap.org/?mlat=40.969237&mlon=29.036049#map=18/40.969237/29.036049",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "2452939534",
+          "boylam": 29.0353977,
+          "enlem": 40.9692074,
+          "h_ham_m": 5.4152042931889435,
+          "h_interpolasyon_m": 5.4152042931889435
+        },
+        {
+          "id": "660615101",
+          "boylam": 29.0367001,
+          "enlem": 40.9692659,
+          "h_ham_m": 3.7573829376743375,
+          "h_interpolasyon_m": 3.7573829376743375
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 270.78225551450424,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        13960837739,
+        1528537098
+      ],
+      "akor_sapma_max_m": 1.6694094031095084,
+      "ham_yukseklikler_m": {
+        "13960837739": 9.84464520308234,
+        "1528537098": 9.386279272149658
+      },
+      "enlem": 40.99312585,
+      "boylam": 29.045099450000002,
+      "osm": "https://www.openstreetmap.org/?mlat=40.993126&mlon=29.045099#map=18/40.993126/29.045099",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "13960837739",
+          "boylam": 29.046517,
+          "enlem": 40.9936809,
+          "h_ham_m": 9.84464520308234,
+          "h_interpolasyon_m": 9.84464520308234
+        },
+        {
+          "id": "1528537098",
+          "boylam": 29.0436819,
+          "enlem": 40.9925708,
+          "h_ham_m": 9.386279272149658,
+          "h_interpolasyon_m": 9.386279272149658
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 480.0681216704095,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        8166198443,
+        8166198449
+      ],
+      "akor_sapma_max_m": -1.665063550681829,
+      "ham_yukseklikler_m": {
+        "8166198443": 11.378246806339842,
+        "8166198449": 8.755027734803676
+      },
+      "enlem": 40.9939014,
+      "boylam": 29.0483125,
+      "osm": "https://www.openstreetmap.org/?mlat=40.993901&mlon=29.048313#map=18/40.993901/29.048313",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "8166198443",
+          "boylam": 29.0483567,
+          "enlem": 40.9936412,
+          "h_ham_m": 11.378246806339842,
+          "h_interpolasyon_m": 11.378246806339842
+        },
+        {
+          "id": "8166198449",
+          "boylam": 29.0482683,
+          "enlem": 40.9941616,
+          "h_ham_m": 8.755027734803676,
+          "h_interpolasyon_m": 8.755027734803676
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 223.98202922712207,
+      "tunel": true,
+      "kopru": false,
+      "capalar": [
+        13956342447,
+        5393881944
+      ],
+      "akor_sapma_max_m": -1.6413983357697717,
+      "ham_yukseklikler_m": {
+        "13956342447": 36.15922335531109,
+        "5393881944": 40.389577328416365
+      },
+      "enlem": 40.97788775,
+      "boylam": 29.052003300000003,
+      "osm": "https://www.openstreetmap.org/?mlat=40.977888&mlon=29.052003#map=18/40.977888/29.052003",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "13956342447",
+          "boylam": 29.052603,
+          "enlem": 40.9787865,
+          "h_ham_m": 36.15922335531109,
+          "h_interpolasyon_m": 36.15922335531109
+        },
+        {
+          "id": "5393881944",
+          "boylam": 29.0514036,
+          "enlem": 40.976989,
+          "h_ham_m": 40.389577328416365,
+          "h_interpolasyon_m": 40.389577328416365
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 58.94081989994753,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1573456762,
+        414064080
+      ],
+      "akor_sapma_max_m": -1.6017618903629547,
+      "ham_yukseklikler_m": {
+        "1573456762": 24.607497374402936,
+        "414064080": 26.75853299752498
+      },
+      "enlem": 40.99548405,
+      "boylam": 29.03160105,
+      "osm": "https://www.openstreetmap.org/?mlat=40.995484&mlon=29.031601#map=18/40.995484/29.031601",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1573456762",
+          "boylam": 29.0319465,
+          "enlem": 40.9955151,
+          "h_ham_m": 24.607497374402936,
+          "h_interpolasyon_m": 24.607497374402936
+        },
+        {
+          "id": "414064080",
+          "boylam": 29.0312556,
+          "enlem": 40.995453,
+          "h_ham_m": 26.75853299752498,
+          "h_interpolasyon_m": 26.75853299752498
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 506.95840090636034,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        245940755,
+        245940815
+      ],
+      "akor_sapma_max_m": 1.591387833914414,
+      "ham_yukseklikler_m": {
+        "245940755": 9.077579823656619,
+        "245940815": 9.207223140395145
+      },
+      "enlem": 40.99299765000001,
+      "boylam": 29.0459782,
+      "osm": "https://www.openstreetmap.org/?mlat=40.992998&mlon=29.045978#map=18/40.992998/29.045978",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "245940755",
+          "boylam": 29.048695,
+          "enlem": 40.9939024,
+          "h_ham_m": 9.077579823656619,
+          "h_interpolasyon_m": 9.077579823656619
+        },
+        {
+          "id": "245940815",
+          "boylam": 29.0432614,
+          "enlem": 40.9920929,
+          "h_ham_m": 9.207223140395145,
+          "h_interpolasyon_m": 9.207223140395145
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 55.011129624232225,
+      "tunel": true,
+      "kopru": false,
+      "capalar": [
+        1572286785,
+        455860681
+      ],
+      "akor_sapma_max_m": -1.3819572401787958,
+      "ham_yukseklikler_m": {
+        "1572286785": 20.26481426328363,
+        "455860681": 25.467736177442852
+      },
+      "enlem": 40.96066435,
+      "boylam": 29.08377135,
+      "osm": "https://www.openstreetmap.org/?mlat=40.960664&mlon=29.083771#map=18/40.960664/29.083771",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1572286785",
+          "boylam": 29.0836754,
+          "enlem": 40.9604292,
+          "h_ham_m": 20.26481426328363,
+          "h_interpolasyon_m": 20.26481426328363
+        },
+        {
+          "id": "455860681",
+          "boylam": 29.0838673,
+          "enlem": 40.9608995,
+          "h_ham_m": 25.467736177442852,
+          "h_interpolasyon_m": 25.467736177442852
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 96.62822218511648,
+      "tunel": true,
+      "kopru": false,
+      "capalar": [
+        2244437518,
+        2373133718
+      ],
+      "akor_sapma_max_m": -1.3000624188907253,
+      "ham_yukseklikler_m": {
+        "2244437518": 34.05804419842178,
+        "2373133718": 33.871694328859164
+      },
+      "enlem": 40.966491399999995,
+      "boylam": 29.079037550000002,
+      "osm": "https://www.openstreetmap.org/?mlat=40.966491&mlon=29.079038#map=18/40.966491/29.079038",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "2244437518",
+          "boylam": 29.0785719,
+          "enlem": 40.9663147,
+          "h_ham_m": 34.05804419842178,
+          "h_interpolasyon_m": 34.05804419842178
+        },
+        {
+          "id": "2373133718",
+          "boylam": 29.0795032,
+          "enlem": 40.9666681,
+          "h_ham_m": 33.871694328859164,
+          "h_interpolasyon_m": 33.871694328859164
+        }
+      ]
+    },
+    {
+      "n_dugum": 3,
+      "n_kenar": 2,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 264.1999804542037,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1528076161,
+        251283340,
+        5940538732
+      ],
+      "akor_sapma_max_m": 1.2025662056940334,
+      "ham_yukseklikler_m": {
+        "1528076161": 48.54429766113748,
+        "251283340": 56.1958637277934,
+        "5940538732": 50.06053810759508
+      },
+      "enlem": 40.963606733333336,
+      "boylam": 29.105206199999998,
+      "osm": "https://www.openstreetmap.org/?mlat=40.963607&mlon=29.105206#map=18/40.963607/29.105206",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1528076161",
+          "boylam": 29.1062992,
+          "enlem": 40.963424,
+          "h_ham_m": 48.54429766113748,
+          "h_interpolasyon_m": 48.54429766113748
+        },
+        {
+          "id": "251283340",
+          "boylam": 29.1049377,
+          "enlem": 40.9640437,
+          "h_ham_m": 56.1958637277934,
+          "h_interpolasyon_m": 56.1958637277934
+        },
+        {
+          "id": "5940538732",
+          "boylam": 29.1043817,
+          "enlem": 40.9633525,
+          "h_ham_m": 50.06053810759508,
+          "h_interpolasyon_m": 50.06053810759508
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 33.128434034411875,
+      "tunel": true,
+      "kopru": false,
+      "capalar": [
+        1837040123,
+        1837040140
+      ],
+      "akor_sapma_max_m": -1.0996556838188454,
+      "ham_yukseklikler_m": {
+        "1837040123": 31.935448931976904,
+        "1837040140": 29.48293820407947
+      },
+      "enlem": 40.9643121,
+      "boylam": 29.07867985,
+      "osm": "https://www.openstreetmap.org/?mlat=40.964312&mlon=29.078680#map=18/40.964312/29.078680",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1837040123",
+          "boylam": 29.078846,
+          "enlem": 40.9642318,
+          "h_ham_m": 31.935448931976904,
+          "h_interpolasyon_m": 31.935448931976904
+        },
+        {
+          "id": "1837040140",
+          "boylam": 29.0785137,
+          "enlem": 40.9643924,
+          "h_ham_m": 29.48293820407947,
+          "h_interpolasyon_m": 29.48293820407947
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 256.3014006839935,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1922230653,
+        5521095558
+      ],
+      "akor_sapma_max_m": -1.0747073459562486,
+      "ham_yukseklikler_m": {
+        "1922230653": 12.77035441804004,
+        "5521095558": 13.976857782902679
+      },
+      "enlem": 40.9997276,
+      "boylam": 29.053025849999997,
+      "osm": "https://www.openstreetmap.org/?mlat=40.999728&mlon=29.053026#map=18/40.999728/29.053026",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1922230653",
+          "boylam": 29.0538584,
+          "enlem": 40.9994209,
+          "h_ham_m": 12.77035441804004,
+          "h_interpolasyon_m": 12.77035441804004
+        },
+        {
+          "id": "5521095558",
+          "boylam": 29.0521933,
+          "enlem": 41.0000343,
+          "h_ham_m": 13.976857782902679,
+          "h_interpolasyon_m": 13.976857782902679
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 59.269398352167485,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1940193972,
+        414061586
+      ],
+      "akor_sapma_max_m": 0.7319625239795009,
+      "ham_yukseklikler_m": {
+        "1940193972": 28.922064030700326,
+        "414061586": 20.83835522037592
+      },
+      "enlem": 40.9942679,
+      "boylam": 29.0322094,
+      "osm": "https://www.openstreetmap.org/?mlat=40.994268&mlon=29.032209#map=18/40.994268/29.032209",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1940193972",
+          "boylam": 29.0319401,
+          "enlem": 40.9940956,
+          "h_ham_m": 28.922064030700326,
+          "h_interpolasyon_m": 28.922064030700326
+        },
+        {
+          "id": "414061586",
+          "boylam": 29.0324787,
+          "enlem": 40.9944402,
+          "h_ham_m": 20.83835522037592,
+          "h_interpolasyon_m": 20.83835522037592
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 126.45994544808804,
+      "tunel": true,
+      "kopru": false,
+      "capalar": [
+        455860597,
+        455860608
+      ],
+      "akor_sapma_max_m": -0.5382471033790566,
+      "ham_yukseklikler_m": {
+        "455860597": 45.00508057971554,
+        "455860608": 43.02469927398838
+      },
+      "enlem": 40.9760524,
+      "boylam": 29.07151665,
+      "osm": "https://www.openstreetmap.org/?mlat=40.976052&mlon=29.071517#map=18/40.976052/29.071517",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "455860597",
+          "boylam": 29.0715831,
+          "enlem": 40.9761828,
+          "h_ham_m": 45.00508057971554,
+          "h_interpolasyon_m": 45.00508057971554
+        },
+        {
+          "id": "455860608",
+          "boylam": 29.0714502,
+          "enlem": 40.975922,
+          "h_ham_m": 43.02469927398838,
+          "h_interpolasyon_m": 43.02469927398838
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 75.7245096771443,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1703637842,
+        4147790389
+      ],
+      "akor_sapma_max_m": -0.49075498733721146,
+      "ham_yukseklikler_m": {
+        "1703637842": 2.8576462676579673,
+        "4147790389": 2.450507378477135
+      },
+      "enlem": 40.987158,
+      "boylam": 29.03456605,
+      "osm": "https://www.openstreetmap.org/?mlat=40.987158&mlon=29.034566#map=18/40.987158/29.034566",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1703637842",
+          "boylam": 29.034117,
+          "enlem": 40.987127,
+          "h_ham_m": 2.8576462676579673,
+          "h_interpolasyon_m": 2.8576462676579673
+        },
+        {
+          "id": "4147790389",
+          "boylam": 29.0350151,
+          "enlem": 40.987189,
+          "h_ham_m": 2.450507378477135,
+          "h_interpolasyon_m": 2.450507378477135
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 146.65619325297433,
+      "tunel": true,
+      "kopru": false,
+      "capalar": [
+        11781404280,
+        1531170085
+      ],
+      "akor_sapma_max_m": -0.48235365092331195,
+      "ham_yukseklikler_m": {
+        "11781404280": 4.303055081287836,
+        "1531170085": 4.167783415273746
+      },
+      "enlem": 40.953503299999994,
+      "boylam": 29.09634135,
+      "osm": "https://www.openstreetmap.org/?mlat=40.953503&mlon=29.096341#map=18/40.953503/29.096341",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "11781404280",
+          "boylam": 29.095591,
+          "enlem": 40.9531717,
+          "h_ham_m": 4.303055081287836,
+          "h_interpolasyon_m": 4.303055081287836
+        },
+        {
+          "id": "1531170085",
+          "boylam": 29.0970917,
+          "enlem": 40.9538349,
+          "h_ham_m": 4.167783415273746,
+          "h_interpolasyon_m": 4.167783415273746
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 2,
+      "toplam_uzunluk_m": 32.36985097962089,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        14003475821,
+        2371690391
+      ],
+      "akor_sapma_max_m": -0.2989348347068983,
+      "ham_yukseklikler_m": {
+        "14003475821": 50.888844572651855,
+        "2371690391": 50.79241704816559
+      },
+      "enlem": 40.979043250000004,
+      "boylam": 29.06681785,
+      "osm": "https://www.openstreetmap.org/?mlat=40.979043&mlon=29.066818#map=18/40.979043/29.066818",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "14003475821",
+          "boylam": 29.0669067,
+          "enlem": 40.9791724,
+          "h_ham_m": 50.888844572651855,
+          "h_interpolasyon_m": 50.888844572651855
+        },
+        {
+          "id": "2371690391",
+          "boylam": 29.066729,
+          "enlem": 40.9789141,
+          "h_ham_m": 50.79241704816559,
+          "h_interpolasyon_m": 50.79241704816559
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 34.994936515759015,
+      "tunel": false,
+      "kopru": true,
+      "capalar": [
+        1528076156,
+        1528076355
+      ],
+      "akor_sapma_max_m": 0.24224207963061417,
+      "ham_yukseklikler_m": {
+        "1528076156": 50.53974843834384,
+        "1528076355": 52.14691966125824
+      },
+      "enlem": 40.963608449999995,
+      "boylam": 29.10425925,
+      "osm": "https://www.openstreetmap.org/?mlat=40.963608&mlon=29.104259#map=18/40.963608/29.104259",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "1528076156",
+          "boylam": 29.1041769,
+          "enlem": 40.9634639,
+          "h_ham_m": 50.53974843834384,
+          "h_interpolasyon_m": 50.53974843834384
+        },
+        {
+          "id": "1528076355",
+          "boylam": 29.1043416,
+          "enlem": 40.963753,
+          "h_ham_m": 52.14691966125824,
+          "h_interpolasyon_m": 52.14691966125824
+        }
+      ]
+    },
+    {
+      "n_dugum": 2,
+      "n_kenar": 1,
+      "n_yonlu_kenar": 1,
+      "toplam_uzunluk_m": 119.2965784146199,
+      "tunel": true,
+      "kopru": false,
+      "capalar": [
+        12528903776,
+        9306871801
+      ],
+      "akor_sapma_max_m": -0.08573165101641322,
+      "ham_yukseklikler_m": {
+        "12528903776": 10.2758584414445,
+        "9306871801": 10.155855892102704
+      },
+      "enlem": 40.993487900000005,
+      "boylam": 29.046102249999997,
+      "osm": "https://www.openstreetmap.org/?mlat=40.993488&mlon=29.046102#map=18/40.993488/29.046102",
+      "interpolasyon_max_degisim_m": 0.0,
+      "dugumler": [
+        {
+          "id": "12528903776",
+          "boylam": 29.0460206,
+          "enlem": 40.9938857,
+          "h_ham_m": 10.2758584414445,
+          "h_interpolasyon_m": 10.2758584414445
+        },
+        {
+          "id": "9306871801",
+          "boylam": 29.0461839,
+          "enlem": 40.9930901,
+          "h_ham_m": 10.155855892102704,
+          "h_interpolasyon_m": 10.155855892102704
+        }
+      ]
+    }
+  ]
+}
