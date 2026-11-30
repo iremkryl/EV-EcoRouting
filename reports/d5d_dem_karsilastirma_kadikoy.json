@@ -1,0 +1,101 @@
+{
+  "urunler": {
+    "copernicus": "Copernicus GLO-30 (EGM2008)",
+    "srtm": "NASA SRTMGL1 V003 (EGM96)"
+  },
+  "uyari": "Yatayda ortak örnekleme; düşey datum dönüşümü yok. Fark gerçek hata veya gerçek gürültü σ değildir.",
+  "n_dugum": 3104,
+  "n_ortak_dugum": 3104,
+  "ortak_dugum_payi": 1.0,
+  "yukseklik_farki_cop_eksi_srtm": {
+    "ham": {
+      "n": 3104,
+      "medyan": 0.5351875004416922,
+      "rmse": 2.8773882730000206,
+      "p90_mutlak": 4.748868647986662
+    },
+    "medyan_ofset_m": 0.5351875004416922,
+    "medyan_ofset_cikarilmis": {
+      "n": 3104,
+      "medyan": 0.0,
+      "rmse": 2.822771665654295,
+      "p90_mutlak": 4.6431180724621415
+    },
+    "duzlem_cikarilmis": {
+      "n": 3104,
+      "medyan": -0.036584888592545856,
+      "rmse": 2.806982105512976,
+      "p90_mutlak": 4.616805477520268
+    },
+    "duzlem_katsayilari": {
+      "sabit_m": 0.5584482609487693,
+      "dogu_metre_basina": -0.0001890864610698903,
+      "kuzey_metre_basina": -8.873996610585064e-05
+    }
+  },
+  "kenar": {
+    "n": 6440,
+    "n_tunel_kopru": 81,
+    "egim_farki_tum": {
+      "n": 6440,
+      "medyan": 7.485444447145537e-06,
+      "rmse": 0.05108123309067019,
+      "p90_mutlak": 0.08377181964009286
+    },
+    "egim_farki_ozel_haric": {
+      "n": 6359,
+      "medyan": 1.8476763641084304e-05,
+      "rmse": 0.05132850638596511,
+      "p90_mutlak": 0.08404001761499949
+    },
+    "egim_farki_30m_ustu": {
+      "n": 5402,
+      "medyan": -5.219797267591223e-05,
+      "rmse": 0.04249955457618358,
+      "p90_mutlak": 0.0705199042287579
+    },
+    "egim_farki_90m_ustu": {
+      "n": 2620,
+      "medyan": -1.9221908119913995e-05,
+      "rmse": 0.028664716792221222,
+      "p90_mutlak": 0.047835278817477594
+    },
+    "cop_mutlak_egim_p90": 0.10164244742753446,
+    "srtm_mutlak_egim_p90": 0.08388785515284748,
+    "cop_egim_oranlari": {
+      "d4a_kisa_lt20_uzun_90_200": 2.347343613559958,
+      "d5b_kisa_lt30_uzun_ge90": 2.371089274143028
+    },
+    "srtm_egim_oranlari": {
+      "d4a_kisa_lt20_uzun_90_200": 1.599384239946436,
+      "d5b_kisa_lt30_uzun_ge90": 1.6077522040486203
+    },
+    "cop_pay_mutlak_egim_gt25": 0.003260869565217391,
+    "srtm_pay_mutlak_egim_gt25": 0.00031055900621118014
+  },
+  "ilce": "kadikoy",
+  "kaynak_karolar": [
+    {
+      "dosya": "N40E029.hgt",
+      "width": 3601,
+      "height": 3601,
+      "crs": "EPSG:4326",
+      "nodata": -32768.0,
+      "sol": 28.999861111111112,
+      "alt": 39.999861111111116,
+      "sag": 30.00013888888889,
+      "ust": 41.00013888888889
+    },
+    {
+      "dosya": "N41E029.hgt",
+      "width": 3601,
+      "height": 3601,
+      "crs": "EPSG:4326",
+      "nodata": -32768.0,
+      "sol": 28.999861111111112,
+      "alt": 40.999861111111116,
+      "sag": 30.00013888888889,
+      "ust": 42.00013888888889
+    }
+  ]
+}
