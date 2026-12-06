@@ -1,0 +1,54 @@
+{
+  "asama": "P0.3",
+  "optimizasyon": "TOPLAMSAL",
+  "ilce": "uskudar",
+  "tohum": 0,
+  "etiket": "pilot",
+  "puruz_m": [
+    1.5
+  ],
+  "gurultu_m": [
+    3.0
+  ],
+  "kernel_korelasyon_m": [
+    65.0
+  ],
+  "sigma_dem_m": [
+    0.0,
+    30.0,
+    80.0
+  ],
+  "n_cift": 6,
+  "bina_orani": 0.03,
+  "scr_tau_kesifsel_posthoc": 0.02,
+  "min_yol_m": 1000.0,
+  "truth_pixel": "~10m",
+  "observed_pixel": "~30m",
+  "sinir": [
+    29.0066348,
+    40.9928524,
+    29.0914151,
+    41.0765617
+  ],
+  "baslangic_utc": "2026-12-06T20:46:22.948311+00:00",
+  "kaynaklar_sha256": {
+    "data\\processed\\uskudar_yuksek.pkl": "7ef80fb733e5d9c6b3cbee70100c8048f70be9f7e7f9bed3c3b4b5331f7e75c2",
+    "src\\evroute\\birlesik_ikiz.py": "e90524fa927206ae59b08d69009c5f8d246e802fc2407252ffa657c9260b2732",
+    "scripts/p0_3_birlesik_ikiz_deneyi.py": "2b74b18002ad63874f76e73bc2f4f481c71274b023887d6b6bb9b1b421a516f5"
+  },
+  "sinirlamalar": [
+    "Yükseklik sentetik; OSM yalnızca yol topolojisidir.",
+    "DEM farkı, ayrı veri kaynaklarının gerçek hatası değildir.",
+    "Korelasyon metre parametresi, range95 metre değildir.",
+    "SoC rezerv/doyma optimizasyonda bulunmaz.",
+    "SCR, D5b sonuçlarından sonra eklenmiş keşifsel ölçüttür."
+  ],
+  "durum": "TAMAMLANDI",
+  "bitmis_senaryo": 3,
+  "beklenen_senaryo": 3,
+  "sure_s": 2.225,
+  "ciktilar_sha256": {
+    "p0_3_uskudar_pilot_tohum0_ozet.csv": "ef430204a7d08228f9c2661af1e57ea3a282a31f7ea575af983d1d0bdc04acd2",
+    "p0_3_uskudar_pilot_tohum0_detay.csv": "b5033252ce71a4e34fd36739db3d41fb6f21239212e034356b4467c380bc661a"
+  }
+}

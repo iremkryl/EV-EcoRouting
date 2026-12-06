@@ -1,0 +1,98 @@
+{
+  "ilce": "uskudar",
+  "asama": "P0.4",
+  "optimizasyon": "TOPLAMSAL",
+  "sigma_m": 0,
+  "tohum": 0,
+  "n_cift": 8,
+  "aralik_m": 20.0,
+  "olusturma_utc": "2026-12-06T21:43:53.537594+00:00",
+  "karar_predefined": "PROFIL_ONER",
+  "kural": "medyan |E_profil(P_end)-E_end(P_end)|/D_end <0.01 ve rota degisimi <0.02",
+  "uzunluk_raporu": {
+    "n_kenar": 14626,
+    "toplam_km": 1166.373635672838,
+    "medyan_m": 56.37219307525312,
+    "p90_m": 158.2971329356858,
+    "esikler": {
+      "100": {
+        "n_kenar": 3653,
+        "kenar_payi": 0.2497607001230685,
+        "toplam_km_payi": 0.5514563014518575
+      },
+      "200": {
+        "n_kenar": 848,
+        "kenar_payi": 0.05797894161083003,
+        "toplam_km_payi": 0.22460277618569918
+      },
+      "500": {
+        "n_kenar": 56,
+        "kenar_payi": 0.0038287980309038698,
+        "toplam_km_payi": 0.037029019282542375
+      }
+    }
+  },
+  "profil_hesabi": {
+    "geometri_sayaci": {
+      "gercek_geometri": 7723,
+      "dogru_uzunluk_eslesmesi": 14626,
+      "en_yakin_farkli_uzunluk": 0,
+      "duz_cizgi_fallback": 6903,
+      "dosyada_olmayan_kenar": 0,
+      "gercek_geometri_km": 840.093879636953,
+      "fallback_km": 326.2797560358888
+    },
+    "min_toplam_indirgenmis_j": 271.0698046019296,
+    "indirgeyici_ihlal_sayisi": 0,
+    "medyan_kenar_mutlak_enerji_fark_j": 9.925301890762057,
+    "p90_kenar_mutlak_enerji_fark_j": 17747.817130278614
+  },
+  "ablasyon": {
+    "tum": {
+      "n": 8,
+      "enerji_farki": {
+        "medyan": 0.23620849096575863,
+        "p90": 0.2893030030391532,
+        "max": 0.3732580105493088
+      },
+      "profil_pisman_norm": {
+        "medyan": 0.0017535421759828195,
+        "p90": 0.013018729645707498,
+        "max": 0.020305546038448793
+      },
+      "rota_degisimi_pay": 0.5
+    },
+    "ozel_yol_haric": {
+      "n": 6,
+      "enerji_farki": {
+        "medyan": 0.1974756762064656,
+        "p90": 0.31239993164223834,
+        "max": 0.3732580105493088
+      },
+      "profil_pisman_norm": {
+        "medyan": 0.0,
+        "p90": 0.006701446343249149,
+        "max": 0.00989580833453266
+      },
+      "rota_degisimi_pay": 0.3333333333333333
+    },
+    "ozel_yol_icerme_payi": 0.25
+  },
+  "girdiler_sha256": {
+    "data\\processed\\uskudar_enerji_dem0.pkl": "5190a979b2dab5725ccbc6c8f1d8f13056219b814c5f2b23941bc0edcb17f7cb",
+    "data\\raw\\uskudar_yol_agi.graphml": "be0cac255fe3f918d28181c91ac16a06608a801c41d842ec2d2534342c524e25",
+    "data\\raw\\dem\\Copernicus_DSM_COG_10_N40_00_E029_00_DEM.tif": "825c5cbb1dc27aca11a4229436490e6591d7e5fb646db6a45ce71c817d8eca96",
+    "data\\raw\\dem\\Copernicus_DSM_COG_10_N41_00_E029_00_DEM.tif": "ae60579da4bcbc68cd853a22e70f46c2164a7360a4c53d7dc559a7434ad68e0d"
+  },
+  "kod_sha256": {
+    "scripts/p0_4_kenar_profil_ablasyonu.py": "c2c4463d2f19f0b7513c2a218099b58efbfd8ccdf7f7c91337fd237f779c05c7",
+    "src/evroute/kenar_profili.py": "f7331e9e107bcf0f81f2c2b873c99dae93983bc877a68394b8c24ff1652ad45a"
+  },
+  "sinirlamalar": [
+    "OSM ham geometri yalnızca profile örnekleme için kullanılır; işlemli graf topolojisi değiştirilmedi.",
+    "Köprü ve tünellerde raster yüzeyi gerçek yol yüksekliği olmayabilir.",
+    "DEM bir yer yüzeyi ölçümü, doğrulanmış yol merkez hattı yüksekliği değildir.",
+    "SoC/şarj/doyma etkileri optimizasyonda yoktur.",
+    "Enerji farkı model değişikliğidir; gerçek enerji hatası değildir."
+  ]
+}

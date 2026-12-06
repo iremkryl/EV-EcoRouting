@@ -1,0 +1,64 @@
+{
+  "asama": "P0.3",
+  "optimizasyon": "TOPLAMSAL",
+  "ilce": "uskudar",
+  "tohum": 2,
+  "etiket": "tam",
+  "puruz_m": [
+    0.0,
+    1.5,
+    3.0
+  ],
+  "gurultu_m": [
+    1.0,
+    3.0,
+    6.0
+  ],
+  "kernel_korelasyon_m": [
+    15.0,
+    65.0,
+    90.0
+  ],
+  "sigma_dem_m": [
+    0.0,
+    15.0,
+    20.0,
+    30.0,
+    45.0,
+    60.0,
+    80.0
+  ],
+  "n_cift": 20,
+  "bina_orani": 0.03,
+  "scr_tau_kesifsel_posthoc": 0.02,
+  "min_yol_m": 1000.0,
+  "truth_pixel": "~10m",
+  "observed_pixel": "~30m",
+  "sinir": [
+    29.0066348,
+    40.9928524,
+    29.0914151,
+    41.0765617
+  ],
+  "baslangic_utc": "2026-12-06T20:55:43.438109+00:00",
+  "kaynaklar_sha256": {
+    "data\\processed\\uskudar_yuksek.pkl": "7ef80fb733e5d9c6b3cbee70100c8048f70be9f7e7f9bed3c3b4b5331f7e75c2",
+    "src\\evroute\\birlesik_ikiz.py": "e90524fa927206ae59b08d69009c5f8d246e802fc2407252ffa657c9260b2732",
+    "scripts/p0_3_birlesik_ikiz_deneyi.py": "2b74b18002ad63874f76e73bc2f4f481c71274b023887d6b6bb9b1b421a516f5"
+  },
+  "sinirlamalar": [
+    "Yükseklik sentetik; OSM yalnızca yol topolojisidir.",
+    "DEM farkı, ayrı veri kaynaklarının gerçek hatası değildir.",
+    "Korelasyon metre parametresi, range95 metre değildir.",
+    "SoC rezerv/doyma optimizasyonda bulunmaz.",
+    "SCR, D5b sonuçlarından sonra eklenmiş keşifsel ölçüttür."
+  ],
+  "durum": "TAMAMLANDI",
+  "bitmis_senaryo": 189,
+  "beklenen_senaryo": 189,
+  "sure_s": 229.45,
+  "ciktilar_sha256": {
+    "p0_3_uskudar_tam_tohum2_ozet.csv": "e2e92dec88b13af91dc5c8a3d06c2df939c596398b26731f0f9f82b77ecb4710",
+    "p0_3_uskudar_tam_tohum2_detay.csv": "1156969d9de31001b95c47c3b4064b2ef2c5121580f393068e8a73e886cd4f58"
+  }
+}

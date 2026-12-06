@@ -1,0 +1,358 @@
+{
+  "ilce": "kadikoy",
+  "fark_tanimi": "Copernicus yukseklik eksi SRTM yukseklik",
+  "yukseklik_farki": {
+    "n_toplam": 3104,
+    "n_ortak": 3104,
+    "ortak_pay": 1.0,
+    "ham_rmse_m": 2.8773882730000206,
+    "ortalama_ofset_m": 0.5584482609487538,
+    "medyan_ofset_m": 0.5351875004416922,
+    "ortalama_ofset_cikmis_rmse_m": 2.8226758250711956,
+    "medyan_ofset_cikmis_rmse_m": 2.822771665654295,
+    "p90_mutlak_ortalama_merkezli_m": 4.637348886151952
+  },
+  "uzamsal_uyusmazlik": {
+    "tekrarlar": [
+      {
+        "tohum": 0,
+        "deney": {
+          "tohum": 0,
+          "ornek_dugum": 1600,
+          "toplam_uygun_cift": 27790,
+          "secilen_cift": 27790,
+          "min_cift_esigi": 25,
+          "bantlar": [
+            {
+              "alt_m": 0.0,
+              "ust_m": 15.0,
+              "merkez_m": 7.5,
+              "n_cift": 123,
+              "ortalama_uzaklik_m": 9.048830266704556,
+              "semivaryans_m2": 0.364832992973545
+            },
+            {
+              "alt_m": 15.0,
+              "ust_m": 30.0,
+              "merkez_m": 22.5,
+              "n_cift": 195,
+              "ortalama_uzaklik_m": 22.402418755736118,
+              "semivaryans_m2": 1.4165425962400358
+            },
+            {
+              "alt_m": 30.0,
+              "ust_m": 45.0,
+              "merkez_m": 37.5,
+              "n_cift": 250,
+              "ortalama_uzaklik_m": 38.17914918609208,
+              "semivaryans_m2": 3.2699506113232553
+            },
+            {
+              "alt_m": 45.0,
+              "ust_m": 60.0,
+              "merkez_m": 52.5,
+              "n_cift": 309,
+              "ortalama_uzaklik_m": 52.79792564108091,
+              "semivaryans_m2": 4.2684803985452255
+            },
+            {
+              "alt_m": 60.0,
+              "ust_m": 90.0,
+              "merkez_m": 75.0,
+              "n_cift": 825,
+              "ortalama_uzaklik_m": 75.82511706561064,
+              "semivaryans_m2": 5.364943823755874
+            },
+            {
+              "alt_m": 90.0,
+              "ust_m": 120.0,
+              "merkez_m": 105.0,
+              "n_cift": 1204,
+              "ortalama_uzaklik_m": 105.95839692800801,
+              "semivaryans_m2": 6.05795585412285
+            },
+            {
+              "alt_m": 120.0,
+              "ust_m": 160.0,
+              "merkez_m": 140.0,
+              "n_cift": 2143,
+              "ortalama_uzaklik_m": 140.6794486586451,
+              "semivaryans_m2": 6.765304812107248
+            },
+            {
+              "alt_m": 160.0,
+              "ust_m": 220.0,
+              "merkez_m": 190.0,
+              "n_cift": 4094,
+              "ortalama_uzaklik_m": 191.46096027921618,
+              "semivaryans_m2": 6.835486642737753
+            },
+            {
+              "alt_m": 220.0,
+              "ust_m": 300.0,
+              "merkez_m": 260.0,
+              "n_cift": 7186,
+              "ortalama_uzaklik_m": 261.79042260027427,
+              "semivaryans_m2": 7.318401564872376
+            },
+            {
+              "alt_m": 300.0,
+              "ust_m": 400.0,
+              "merkez_m": 350.0,
+              "n_cift": 11461,
+              "ortalama_uzaklik_m": 351.34376467943287,
+              "semivaryans_m2": 7.471303695939771
+            }
+          ]
+        },
+        "fit": {
+          "durum": "tanisal_uyum",
+          "n_kullanilan_bant": 10,
+          "nugget_m2": 2.5284271246989183e-16,
+          "partial_sill_m2": 7.459574299923218,
+          "toplam_sill_m2": 7.459574299923218,
+          "scale_a_m": 64.9405631972936,
+          "range95_m": 194.544541032905,
+          "agirlikli_kare_hata": 7.971058260991462e-05,
+          "uyari": "Diferans alanın model uyumudur; DEM başına hata ve güvenilir gerçek korelasyon değildir."
+        }
+      },
+      {
+        "tohum": 1,
+        "deney": {
+          "tohum": 1,
+          "ornek_dugum": 1600,
+          "toplam_uygun_cift": 28177,
+          "secilen_cift": 28177,
+          "min_cift_esigi": 25,
+          "bantlar": [
+            {
+              "alt_m": 0.0,
+              "ust_m": 15.0,
+              "merkez_m": 7.5,
+              "n_cift": 111,
+              "ortalama_uzaklik_m": 9.518821816685413,
+              "semivaryans_m2": 0.45443050699446497
+            },
+            {
+              "alt_m": 15.0,
+              "ust_m": 30.0,
+              "merkez_m": 22.5,
+              "n_cift": 193,
+              "ortalama_uzaklik_m": 22.845252382463862,
+              "semivaryans_m2": 1.759103014710988
+            },
+            {
+              "alt_m": 30.0,
+              "ust_m": 45.0,
+              "merkez_m": 37.5,
+              "n_cift": 253,
+              "ortalama_uzaklik_m": 37.75195468938533,
+              "semivaryans_m2": 2.8149408935387723
+            },
+            {
+              "alt_m": 45.0,
+              "ust_m": 60.0,
+              "merkez_m": 52.5,
+              "n_cift": 290,
+              "ortalama_uzaklik_m": 52.797153741794176,
+              "semivaryans_m2": 4.819319713111275
+            },
+            {
+              "alt_m": 60.0,
+              "ust_m": 90.0,
+              "merkez_m": 75.0,
+              "n_cift": 854,
+              "ortalama_uzaklik_m": 76.13396055564976,
+              "semivaryans_m2": 5.173617525422082
+            },
+            {
+              "alt_m": 90.0,
+              "ust_m": 120.0,
+              "merkez_m": 105.0,
+              "n_cift": 1238,
+              "ortalama_uzaklik_m": 105.48496663727008,
+              "semivaryans_m2": 6.829291827654439
+            },
+            {
+              "alt_m": 120.0,
+              "ust_m": 160.0,
+              "merkez_m": 140.0,
+              "n_cift": 2137,
+              "ortalama_uzaklik_m": 140.66444531466013,
+              "semivaryans_m2": 7.194025342270333
+            },
+            {
+              "alt_m": 160.0,
+              "ust_m": 220.0,
+              "merkez_m": 190.0,
+              "n_cift": 4052,
+              "ortalama_uzaklik_m": 191.3317026279023,
+              "semivaryans_m2": 7.353260005076817
+            },
+            {
+              "alt_m": 220.0,
+              "ust_m": 300.0,
+              "merkez_m": 260.0,
+              "n_cift": 7266,
+              "ortalama_uzaklik_m": 262.046766715264,
+              "semivaryans_m2": 7.381265195859432
+            },
+            {
+              "alt_m": 300.0,
+              "ust_m": 400.0,
+              "merkez_m": 350.0,
+              "n_cift": 11783,
+              "ortalama_uzaklik_m": 351.4953326113699,
+              "semivaryans_m2": 7.6874768604977115
+            }
+          ]
+        },
+        "fit": {
+          "durum": "tanisal_uyum",
+          "n_kullanilan_bant": 10,
+          "nugget_m2": 4.8216829322682056e-20,
+          "partial_sill_m2": 7.642893509378412,
+          "toplam_sill_m2": 7.642893509378412,
+          "scale_a_m": 58.23730404938007,
+          "range95_m": 174.4633712655044,
+          "agirlikli_kare_hata": 0.00015971282398136668,
+          "uyari": "Diferans alanın model uyumudur; DEM başına hata ve güvenilir gerçek korelasyon değildir."
+        }
+      },
+      {
+        "tohum": 2,
+        "deney": {
+          "tohum": 2,
+          "ornek_dugum": 1600,
+          "toplam_uygun_cift": 27505,
+          "secilen_cift": 27505,
+          "min_cift_esigi": 25,
+          "bantlar": [
+            {
+              "alt_m": 0.0,
+              "ust_m": 15.0,
+              "merkez_m": 7.5,
+              "n_cift": 102,
+              "ortalama_uzaklik_m": 9.052831289771303,
+              "semivaryans_m2": 0.3513568564150502
+            },
+            {
+              "alt_m": 15.0,
+              "ust_m": 30.0,
+              "merkez_m": 22.5,
+              "n_cift": 196,
+              "ortalama_uzaklik_m": 22.665847006738595,
+              "semivaryans_m2": 1.568085487262288
+            },
+            {
+              "alt_m": 30.0,
+              "ust_m": 45.0,
+              "merkez_m": 37.5,
+              "n_cift": 245,
+              "ortalama_uzaklik_m": 37.827670480089374,
+              "semivaryans_m2": 2.8293238929006614
+            },
+            {
+              "alt_m": 45.0,
+              "ust_m": 60.0,
+              "merkez_m": 52.5,
+              "n_cift": 304,
+              "ortalama_uzaklik_m": 53.11284042137977,
+              "semivaryans_m2": 4.291811350428823
+            },
+            {
+              "alt_m": 60.0,
+              "ust_m": 90.0,
+              "merkez_m": 75.0,
+              "n_cift": 827,
+              "ortalama_uzaklik_m": 76.1724535967766,
+              "semivaryans_m2": 5.077858575673291
+            },
+            {
+              "alt_m": 90.0,
+              "ust_m": 120.0,
+              "merkez_m": 105.0,
+              "n_cift": 1275,
+              "ortalama_uzaklik_m": 105.07306834590293,
+              "semivaryans_m2": 6.782381563188107
+            },
+            {
+              "alt_m": 120.0,
+              "ust_m": 160.0,
+              "merkez_m": 140.0,
+              "n_cift": 2108,
+              "ortalama_uzaklik_m": 140.64779414716565,
+              "semivaryans_m2": 7.453623128543073
+            },
+            {
+              "alt_m": 160.0,
+              "ust_m": 220.0,
+              "merkez_m": 190.0,
+              "n_cift": 3891,
+              "ortalama_uzaklik_m": 191.97325597666674,
+              "semivaryans_m2": 7.346191340882616
+            },
+            {
+              "alt_m": 220.0,
+              "ust_m": 300.0,
+              "merkez_m": 260.0,
+              "n_cift": 7133,
+              "ortalama_uzaklik_m": 261.34755509953675,
+              "semivaryans_m2": 7.72256060959393
+            },
+            {
+              "alt_m": 300.0,
+              "ust_m": 400.0,
+              "merkez_m": 350.0,
+              "n_cift": 11424,
+              "ortalama_uzaklik_m": 352.0783476811423,
+              "semivaryans_m2": 7.961157980277527
+            }
+          ]
+        },
+        "fit": {
+          "durum": "tanisal_uyum",
+          "n_kullanilan_bant": 10,
+          "nugget_m2": 2.6079356350247423e-25,
+          "partial_sill_m2": 7.952303876721255,
+          "toplam_sill_m2": 7.952303876721255,
+          "scale_a_m": 65.02475343823379,
+          "range95_m": 194.7967524548078,
+          "agirlikli_kare_hata": 0.00016840877138913873,
+          "uyari": "Diferans alanın model uyumudur; DEM başına hata ve güvenilir gerçek korelasyon değildir."
+        }
+      }
+    ],
+    "guvenilir_uyum_sayisi": 3,
+    "range95_m_medyan": 194.544541032905,
+    "range95_m_minmax": [
+      174.4633712655044,
+      194.7967524548078
+    ],
+    "not": "3 tohum, örnekleme kararlılığı içindir; istatistiksel bağımsız saha doğrulaması değildir."
+  },
+  "gorulen_standart_sapma_m": 2.8226758250711956,
+  "senaryo_olcekleri_m": {
+    "yukseklik_gurultusu": [
+      1,
+      3,
+      6
+    ],
+    "korelasyon": [
+      15,
+      30,
+      90
+    ],
+    "etiket": "ONCEDEN BELIRLENMIS DUYARLILIK SENARYOLARI; veriyle doğrulanmış sınırlar değil"
+  },
+  "sinirlamalar": [
+    "EGM2008 ve EGM96 düşey datum dönüşümü yapılmadı; sabit ofset diferanslardan yok olur.",
+    "Ortalama ofseti çıkarmak datum dönüşümünün yerini tutmaz.",
+    "İki ürün farklı tarih, radar/işleme ve bazı bölgelerde ortak kaynak içeriyor.",
+    "Semivariogram iki ürün FARKININ uzamsal yapısını ölçer, ayrı ürünlerin gerçek hatasını değil.",
+    "OSM düğümleri uzamsal olarak homojen örneklenmez; sonuç yol düğüm dağılımına bağlıdır.",
+    "400 m mesafe aralığı dışında korelasyon tanımlanamaz.",
+    "Farkın korelasyonu, D5b sentetik hata modelindeki kernel parametresine eşit sayılamaz."
+  ]
+}
