@@ -1,0 +1,174 @@
+{
+  "asama": "M2",
+  "ilce": "kadikoy",
+  "sigma_m": 30,
+  "olusturuldu_utc": "2026-12-06T22:37:08.572968+00:00",
+  "ozel_kenar_politikasi": "tünel/köprüde profil yerine uç-nokta enerjisi",
+  "ozel_kenar_adedi": 81,
+  "yuzey_dem_profil_hesabi_tani": {
+    "geometri_sayaci": {
+      "gercek_geometri": 3648,
+      "dogru_uzunluk_eslesmesi": 6440,
+      "en_yakin_farkli_uzunluk": 0,
+      "duz_cizgi_fallback": 2792,
+      "dosyada_olmayan_kenar": 0,
+      "gercek_geometri_km": 411.4674132528696,
+      "fallback_km": 180.1179165396286
+    },
+    "min_toplam_indirgenmis_j": 399.08501628467434,
+    "indirgeyici_ihlal_sayisi": 0,
+    "medyan_kenar_mutlak_enerji_fark_j": 0.7125875957935932,
+    "p90_kenar_mutlak_enerji_fark_j": 5361.247722999994
+  },
+  "gruplar": [
+    {
+      "grup": "diger",
+      "uzunluk_sinifi_m": "0_30",
+      "profil_eksi_uc_nokta_ham_dem_j": {
+        "n": 1038,
+        "medyan_imzali_j": 0.0,
+        "p90_mutlak_j": 0.11959706115376322,
+        "pozitif_oran": 0.38439306358381503
+      },
+      "maske_sonrasi_kullanilan_fark_j": {
+        "n": 1038,
+        "medyan_imzali_j": 0.0,
+        "p90_mutlak_j": 0.11959706115376322,
+        "pozitif_oran": 0.38439306358381503
+      }
+    },
+    {
+      "grup": "diger",
+      "uzunluk_sinifi_m": "100_200",
+      "profil_eksi_uc_nokta_ham_dem_j": {
+        "n": 1729,
+        "medyan_imzali_j": 443.6306046382506,
+        "p90_mutlak_j": 9822.485919204852,
+        "pozitif_oran": 1.0
+      },
+      "maske_sonrasi_kullanilan_fark_j": {
+        "n": 1729,
+        "medyan_imzali_j": 443.6306046382506,
+        "p90_mutlak_j": 9822.485919204852,
+        "pozitif_oran": 1.0
+      }
+    },
+    {
+      "grup": "diger",
+      "uzunluk_sinifi_m": "200_500",
+      "profil_eksi_uc_nokta_ham_dem_j": {
+        "n": 393,
+        "medyan_imzali_j": 3925.551094038289,
+        "p90_mutlak_j": 24323.910061353883,
+        "pozitif_oran": 1.0
+      },
+      "maske_sonrasi_kullanilan_fark_j": {
+        "n": 393,
+        "medyan_imzali_j": 3925.551094038289,
+        "p90_mutlak_j": 24323.910061353883,
+        "pozitif_oran": 1.0
+      }
+    },
+    {
+      "grup": "diger",
+      "uzunluk_sinifi_m": "30_100",
+      "profil_eksi_uc_nokta_ham_dem_j": {
+        "n": 3180,
+        "medyan_imzali_j": 0.369407546309958,
+        "p90_mutlak_j": 1750.6220944088766,
+        "pozitif_oran": 1.0
+      },
+      "maske_sonrasi_kullanilan_fark_j": {
+        "n": 3180,
+        "medyan_imzali_j": 0.369407546309958,
+        "p90_mutlak_j": 1750.6220944088766,
+        "pozitif_oran": 1.0
+      }
+    },
+    {
+      "grup": "diger",
+      "uzunluk_sinifi_m": "500_plus",
+      "profil_eksi_uc_nokta_ham_dem_j": {
+        "n": 19,
+        "medyan_imzali_j": 8091.366810236126,
+        "p90_mutlak_j": 52543.92387766494,
+        "pozitif_oran": 1.0
+      },
+      "maske_sonrasi_kullanilan_fark_j": {
+        "n": 19,
+        "medyan_imzali_j": 8091.366810236126,
+        "p90_mutlak_j": 52543.92387766494,
+        "pozitif_oran": 1.0
+      }
+    },
+    {
+      "grup": "tunel_kopru",
+      "uzunluk_sinifi_m": "100_200",
+      "profil_eksi_uc_nokta_ham_dem_j": {
+        "n": 26,
+        "medyan_imzali_j": 4071.620170305312,
+        "p90_mutlak_j": 14433.462729475019,
+        "pozitif_oran": 1.0
+      },
+      "maske_sonrasi_kullanilan_fark_j": {
+        "n": 26,
+        "medyan_imzali_j": 0.0,
+        "p90_mutlak_j": 0.0,
+        "pozitif_oran": 0.0
+      }
+    },
+    {
+      "grup": "tunel_kopru",
+      "uzunluk_sinifi_m": "200_500",
+      "profil_eksi_uc_nokta_ham_dem_j": {
+        "n": 33,
+        "medyan_imzali_j": 8167.331605580291,
+        "p90_mutlak_j": 35031.70223949887,
+        "pozitif_oran": 1.0
+      },
+      "maske_sonrasi_kullanilan_fark_j": {
+        "n": 33,
+        "medyan_imzali_j": 0.0,
+        "p90_mutlak_j": 0.0,
+        "pozitif_oran": 0.0
+      }
+    },
+    {
+      "grup": "tunel_kopru",
+      "uzunluk_sinifi_m": "30_100",
+      "profil_eksi_uc_nokta_ham_dem_j": {
+        "n": 17,
+        "medyan_imzali_j": 0.40938561794609996,
+        "p90_mutlak_j": 2617.5649910807083,
+        "pozitif_oran": 1.0
+      },
+      "maske_sonrasi_kullanilan_fark_j": {
+        "n": 17,
+        "medyan_imzali_j": 0.0,
+        "p90_mutlak_j": 0.0,
+        "pozitif_oran": 0.0
+      }
+    },
+    {
+      "grup": "tunel_kopru",
+      "uzunluk_sinifi_m": "500_plus",
+      "profil_eksi_uc_nokta_ham_dem_j": {
+        "n": 5,
+        "medyan_imzali_j": 26631.45064817241,
+        "p90_mutlak_j": 61066.41192989132,
+        "pozitif_oran": 1.0
+      },
+      "maske_sonrasi_kullanilan_fark_j": {
+        "n": 5,
+        "medyan_imzali_j": 0.0,
+        "p90_mutlak_j": 0.0,
+        "pozitif_oran": 0.0
+      }
+    }
+  ],
+  "girdiler_sha256": {
+    "data\\processed\\kadikoy_enerji_dem30.pkl": "5e03f672f398000f352dfd9f3eaf0cd05e66174f37b8d195434fc12ebd3d0d06",
+    "data\\raw\\kadikoy_yol_agi.graphml": "a08a7d3fb7b8bb838da4aed9457212a63e88f923e23d0dd048945c6f30c3dc36"
+  },
+  "uyari": "Bu, model farkıdır; gerçek ölçüm hatası değildir. Tünel/köprü profil farkı maskelendi."
+}
