@@ -1,0 +1,34 @@
+{
+  "n_od": 12,
+  "n_sigma": 3,
+  "en_buyuk_guclu_bilesen_dugum": 5631,
+  "oracle_uyum": 6,
+  "oracle_test": 6,
+  "sigma_ozetleri": {
+    "0": {
+      "n_od": 12,
+      "tasarruf_wh_medyan": 117.13000329820147,
+      "tasarruf_wh_p90": 141.07420026250622,
+      "ek_sure_dk_medyan": 0.5946052994945018,
+      "hizli_eko_ayni_pay": 0.08333333333333333,
+      "kosullu_tasarruf_orani_hesaplanabilir_od": 10
+    },
+    "30": {
+      "n_od": 12,
+      "tasarruf_wh_medyan": 112.22710941974371,
+      "tasarruf_wh_p90": 153.73468225874208,
+      "ek_sure_dk_medyan": 0.5910393656143136,
+      "hizli_eko_ayni_pay": 0.0,
+      "kosullu_tasarruf_orani_hesaplanabilir_od": 10
+    },
+    "45": {
+      "n_od": 12,
+      "tasarruf_wh_medyan": 107.0750891930326,
+      "tasarruf_wh_p90": 157.67962726331302,
+      "ek_sure_dk_medyan": 0.5989847518874718,
+      "hizli_eko_ayni_pay": 0.0,
+      "kosullu_tasarruf_orani_hesaplanabilir_od": 10
+    }
+  },
+  "uyari": "KEŞİFSEL E1 ÖN-PİLOT. Saha ölçümü değildir. Model A, TOPLAMSAL; SoC ve şarj kısıtı optimize edilmedi."
+}

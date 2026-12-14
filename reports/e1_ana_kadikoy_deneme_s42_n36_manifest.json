@@ -1,0 +1,26 @@
+{
+  "asama": "E1 ana veri toplama (kesifsel tabakali)",
+  "ilce": "kadikoy",
+  "etiket": "deneme",
+  "n_od": 36,
+  "tohum": 42,
+  "sigmalar": [
+    0,
+    30,
+    45
+  ],
+  "ana_sigma_m": 30,
+  "model": "A-UC_NOKTA",
+  "optimizasyon": "TOPLAMSAL",
+  "arac": "Referans (genel, varsayımsal)",
+  "kaynak_sha256": {
+    "kadikoy_enerji_dem0.pkl": "4afa920b646187a34d917f3017b08655e9f0881af25a8f44ec99fe70ade05748",
+    "kadikoy_enerji_dem30.pkl": "5e03f672f398000f352dfd9f3eaf0cd05e66174f37b8d195434fc12ebd3d0d06",
+    "kadikoy_enerji_dem45.pkl": "248dec421dadd986a6c9fdc067ccc63099c9b851cba6c98f4396a92e3a310c1f"
+  },
+  "kod_sha256": "b9229b5b77a25612e988966f7d9f55a6a578284dea4c0da21157e83e9aa1ff23",
+  "orneklem_kod_sha256": "26ee41ffc527f7d3a8e89cb9f2eec6d2b2e376c450284d3663063ad523d0ef83",
+  "csv_sha256": "796779d0453a62ed8e4d430101e5ecef8923b610f74581ce1ac50ebf3cc16d43",
+  "ozet_sha256": "ec5a680a59561ef8435eea7fafd07a73c58e865b891555785f98fc1bf2b7e2f7",
+  "bitis_utc": "2026-12-14T21:57:08.279804+00:00"
+}

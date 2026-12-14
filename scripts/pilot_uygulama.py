@@ -1,7 +1,6 @@
 """EV-EcoRouting Streamlit v0.3 — model tabanlı rota karşılaştırma pilotu.
 
 Başlat: python -m streamlit run scripts/pilot_uygulama.py
-Mevcut graf/pickle/enerji motoru değiştirilmez; P0.5 ana model kararı bekleniyor.
 """
 from __future__ import annotations
 import sys

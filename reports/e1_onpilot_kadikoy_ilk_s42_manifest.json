@@ -1,0 +1,24 @@
+{
+  "asama": "E1 ön-pilot",
+  "etiket": "ilk",
+  "ad": "kadikoy",
+  "tohum": 42,
+  "n_cift": 12,
+  "sigmalar": [
+    0,
+    30,
+    45
+  ],
+  "arac": "Referans (genel, varsayımsal)",
+  "model": "A-UC_NOKTA",
+  "optimizasyon": "TOPLAMSAL",
+  "kaynaklar_sha256": {
+    "kadikoy_enerji_dem0.pkl": "4afa920b646187a34d917f3017b08655e9f0881af25a8f44ec99fe70ade05748",
+    "kadikoy_enerji_dem30.pkl": "5e03f672f398000f352dfd9f3eaf0cd05e66174f37b8d195434fc12ebd3d0d06",
+    "kadikoy_enerji_dem45.pkl": "248dec421dadd986a6c9fdc067ccc63099c9b851cba6c98f4396a92e3a310c1f"
+  },
+  "kod_sha256": "473dee457ad9be3e0c4760a7a7ef4d73afaabdaa5ee0e5ed5a574c68c27595d5",
+  "csv_sha256": "9af47153810aa680fd1f7e5c88b79fe11496e27ec023d08313c25b2fbe611722",
+  "rapor_sha256": "572a6ca1dc8f1b443559da28b694effc58ca835695a1259d5508c3dd57c476a1",
+  "olusturuldu_utc": "2026-12-14T21:44:03.870922+00:00"
+}

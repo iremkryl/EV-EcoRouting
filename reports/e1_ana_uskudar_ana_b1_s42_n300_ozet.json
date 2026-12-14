@@ -1,0 +1,117 @@
+{
+  "ana_sigma_m": 30,
+  "n_bagimsiz_cift": 150,
+  "n_od": 300,
+  "n_sigma": 3,
+  "ana_sigma_medyan_tasarruf_bootstrap_yuzde95_wh": [
+    16.65024051532091,
+    24.61080249362593
+  ],
+  "bootstrap_taban_birimi": "gidiş-dönüş çift grubu",
+  "bootstrap_tekrar": 800,
+  "bootstrap_etkin_tekrar": 800,
+  "bootstrap_durumu": "hesaplandi_tabakali_cift_bootstrap",
+  "bootstrap_tabaka_grup_sayilari": {
+    "mesafe0_kot0_dogu_bati": 9,
+    "mesafe0_kot0_kuzey_guney": 9,
+    "mesafe0_kot1_dogu_bati": 9,
+    "mesafe0_kot1_kuzey_guney": 9,
+    "mesafe0_kot2_dogu_bati": 9,
+    "mesafe0_kot2_kuzey_guney": 9,
+    "mesafe1_kot0_dogu_bati": 8,
+    "mesafe1_kot0_kuzey_guney": 8,
+    "mesafe1_kot1_dogu_bati": 8,
+    "mesafe1_kot1_kuzey_guney": 8,
+    "mesafe1_kot2_dogu_bati": 8,
+    "mesafe1_kot2_kuzey_guney": 8,
+    "mesafe2_kot0_dogu_bati": 8,
+    "mesafe2_kot0_kuzey_guney": 8,
+    "mesafe2_kot1_dogu_bati": 8,
+    "mesafe2_kot1_kuzey_guney": 8,
+    "mesafe2_kot2_dogu_bati": 8,
+    "mesafe2_kot2_kuzey_guney": 8
+  },
+  "bootstrap_notu": "Tabakalı ve çift-kümeli bootstrap; şehir yolculuklarını temsil eden güven aralığı değildir.",
+  "varyantlar_arasi_eko_yolu_degisen_od_sayi": 190,
+  "sigma_ozetleri": {
+    "0": {
+      "n_od": 300,
+      "tasarruf_medyan_wh": 24.219266519123273,
+      "tasarruf_ortalama_wh": 51.33743117591435,
+      "tasarruf_p90_wh": 127.46647572764307,
+      "duz_dunya_tasarruf_medyan_wh": 16.216451269182823,
+      "ek_sure_medyan_dk": 0.3163405110636925,
+      "ek_sure_p90_dk": 1.660535440557682,
+      "hizli_eko_ayni_sayi": 35,
+      "negatif_net_enerji_od_sayi": 14,
+      "kosullu_yuzde_gecerli_od_sayi": 279
+    },
+    "30": {
+      "n_od": 300,
+      "tasarruf_medyan_wh": 20.50211894869477,
+      "tasarruf_ortalama_wh": 49.565582696633086,
+      "tasarruf_p90_wh": 129.12733266111718,
+      "duz_dunya_tasarruf_medyan_wh": 16.216451269182823,
+      "ek_sure_medyan_dk": 0.25378300971906975,
+      "ek_sure_p90_dk": 1.7460028855575989,
+      "hizli_eko_ayni_sayi": 52,
+      "negatif_net_enerji_od_sayi": 18,
+      "kosullu_yuzde_gecerli_od_sayi": 272
+    },
+    "45": {
+      "n_od": 300,
+      "tasarruf_medyan_wh": 18.776473715722048,
+      "tasarruf_ortalama_wh": 48.695532015767476,
+      "tasarruf_p90_wh": 129.05551004285476,
+      "duz_dunya_tasarruf_medyan_wh": 16.216451269182823,
+      "ek_sure_medyan_dk": 0.27373714263084165,
+      "ek_sure_p90_dk": 1.794665832755424,
+      "hizli_eko_ayni_sayi": 48,
+      "negatif_net_enerji_od_sayi": 22,
+      "kosullu_yuzde_gecerli_od_sayi": 269
+    }
+  },
+  "uyari": "Keşifsel, kasıtlı dengelenmiş O-D örneklemi. Bootstrap aralığı İstanbul nüfusunu temsil etmez. SoC/doyum/şarj ve trafik modellenmez; tasarruflar gerçek ölçüm değildir. Düz-dünya medyanlarının farkı eğimin nedensel katkısı değildir.",
+  "orneklem_tasarimi": {
+    "secim_turu": "Yapay olarak dengelenmis tabakali, gidiş/dönüş eşli O-D örneklemi; kent popülasyonu temsil etmez",
+    "n_od": 300,
+    "n_bagimsiz_cift_grubu": 150,
+    "baslangic_hedef_aday_havuz": 12000,
+    "min_kus_ucusu_m": 800,
+    "mesafe_tertil_esikleri_m": [
+      2558.6746488858607,
+      4234.630890803864
+    ],
+    "mutlak_kot_farki_tertil_esikleri_m": [
+      31.333063940479555,
+      68.46250314570548
+    ],
+    "kat_dagilimi_cift": {
+      "mesafe0_kot0_dogu_bati": 9,
+      "mesafe0_kot0_kuzey_guney": 9,
+      "mesafe0_kot1_dogu_bati": 9,
+      "mesafe0_kot1_kuzey_guney": 9,
+      "mesafe0_kot2_dogu_bati": 9,
+      "mesafe0_kot2_kuzey_guney": 9,
+      "mesafe1_kot0_dogu_bati": 8,
+      "mesafe1_kot0_kuzey_guney": 8,
+      "mesafe1_kot1_dogu_bati": 8,
+      "mesafe1_kot1_kuzey_guney": 8,
+      "mesafe1_kot2_dogu_bati": 8,
+      "mesafe1_kot2_kuzey_guney": 8,
+      "mesafe2_kot0_dogu_bati": 8,
+      "mesafe2_kot0_kuzey_guney": 8,
+      "mesafe2_kot1_dogu_bati": 8,
+      "mesafe2_kot1_kuzey_guney": 8,
+      "mesafe2_kot2_dogu_bati": 8,
+      "mesafe2_kot2_kuzey_guney": 8
+    },
+    "hedeflenen_kat_sayisi": 18,
+    "ulasilda_kat_sayisi": 18,
+    "yonler_her_cift_icin": "ileri_ve_donus"
+  },
+  "oracle": {
+    "oracle_test": 24,
+    "oracle_uyum": 24
+  }
+}

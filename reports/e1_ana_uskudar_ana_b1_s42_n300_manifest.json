@@ -1,0 +1,26 @@
+{
+  "asama": "E1 ana veri toplama (kesifsel tabakali)",
+  "ilce": "uskudar",
+  "etiket": "ana_b1",
+  "n_od": 300,
+  "tohum": 42,
+  "sigmalar": [
+    0,
+    30,
+    45
+  ],
+  "ana_sigma_m": 30,
+  "model": "A-UC_NOKTA",
+  "optimizasyon": "TOPLAMSAL",
+  "arac": "Referans (genel, varsayımsal)",
+  "kaynak_sha256": {
+    "uskudar_enerji_dem0.pkl": "5190a979b2dab5725ccbc6c8f1d8f13056219b814c5f2b23941bc0edcb17f7cb",
+    "uskudar_enerji_dem30.pkl": "9294b770f0d8c655f69ed17c9385faaf23d1b5be9cbc089477ad83a5bb36a652",
+    "uskudar_enerji_dem45.pkl": "8354a29ae0e4ff37cee2bf8e0d76410d8f444376646f7de44ffe5aea56c29a9a"
+  },
+  "kod_sha256": "b9229b5b77a25612e988966f7d9f55a6a578284dea4c0da21157e83e9aa1ff23",
+  "orneklem_kod_sha256": "2d3d6284de457754060656401707fc3c062e61728fef46088ed7853f9c8bbfa9",
+  "csv_sha256": "dbf6167bcffbbea6e7bc12dc0eba2e6f7f7d51c26ac83ecd412e78c6ab9005bf",
+  "ozet_sha256": "a0f0d535d1c801caf47473e29a4e76a65a5f3563023704c7a180a6f127528aa9",
+  "bitis_utc": "2026-12-14T22:06:31.039861+00:00"
+}
