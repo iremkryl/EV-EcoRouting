@@ -13,13 +13,19 @@ ROTA_RENKLERI = {
     'hizli': '#D53D4B',
     'kisa': '#64748B',
     'eko': '#16803C',
+    'denge': '#7C3AED',
 }
+
+
+def rota_sirasi(sonuc: dict) -> tuple[str,...]:
+    # Üç rotalı eski sonuçlarla uyumlu; doğrulanan dengeli varsa dört rota.
+    return ROTA_SIRASI + (('denge',) if 'denge' in sonuc['rotalar'] else ())
 
 
 def karsilastirma_satirlari(sonuc: dict) -> list[dict]:
     """v0 ile birebir uyumlu fiziksel büyüklükleri CSV'de açık birimlerle verir."""
     satirlar = []
-    for ad in ROTA_SIRASI:
+    for ad in rota_sirasi(sonuc):
         r = sonuc['rotalar'][ad]
         km = float(r['mesafe_m']) / 1000.
         if not km > 0:
@@ -64,7 +70,7 @@ def profil_satirlari(sonuc: dict, tur: str) -> list[dict]:
     if tur not in alan:
         raise ValueError(f'Bilinmeyen profil türü: {tur}')
     satirlar = []
-    for ad in ROTA_SIRASI:
+    for ad in rota_sirasi(sonuc):
         r = sonuc['rotalar'][ad]
         mesafeler = r['mesafe_km']
         degerler = r[alan[tur]]
@@ -135,7 +141,7 @@ def od_etiketleri(senaryo: str, baslangic_koordinat=None, hedef_koordinat=None) 
 
 def odak_rota_kodu(oncelik: str) -> str:
     """Üç rota açıkken sağ panel varsayılan olarak ekonomik rotayı anlatır."""
-    if oncelik == 'Üç rota':
+    if oncelik in ('Üç rota', 'Tüm rotalar'):
         return 'eko'
     for kod, ad in ADLAR.items():
         if ad == oncelik:
@@ -144,7 +150,7 @@ def odak_rota_kodu(oncelik: str) -> str:
 
 
 def secili_rota_ozeti(sonuc: dict, kod: str) -> dict:
-    if kod not in ROTA_SIRASI:
+    if kod not in rota_sirasi(sonuc):
         raise ValueError(f'Bilinmeyen rota: {kod}')
     r = sonuc['rotalar'][kod]
     km = float(r['mesafe_m'])/1000.
@@ -188,8 +194,10 @@ def harita_ciz(G, r, s, t, hangi: str):
     bas = [float(G.nodes[s]['enlem']), float(G.nodes[s]['boylam'])]
     son = [float(G.nodes[t]['enlem']), float(G.nodes[t]['boylam'])]
     m = folium.Map(location=bas, zoom_start=12, tiles='OpenStreetMap', control_scale=True)
-    odak = None if hangi == 'Üç rota' else odak_rota_kodu(hangi)
+    odak = None if hangi in ('Üç rota', 'Tüm rotalar') else odak_rota_kodu(hangi)
     sira = ['kisa','hizli','eko']
+    if 'denge' in r['rotalar']:
+        sira.append('denge')
     if odak is not None:
         sira.remove(odak)
         sira.append(odak)  # odak rotayı en son çiz, üstte görünsün
@@ -206,7 +214,7 @@ def harita_ciz(G, r, s, t, hangi: str):
             color=ROTA_RENKLERI[ad],
             weight=kalinlik,
             opacity=opaklik,
-            dash_array='10,7' if ad == 'kisa' else None,
+            dash_array='10,7' if ad == 'kisa' else ('5,5' if ad == 'denge' else None),
             tooltip=(f"{ADLAR[ad]} | {info['mesafe_m']/1000.:.2f} km | "
                      f"{info['sure_s']/60.:.1f} dk | {info['enerji_wh']:.1f} Wh"),
         ).add_to(grup)

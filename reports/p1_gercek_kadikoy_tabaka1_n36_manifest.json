@@ -1,0 +1,17 @@
+{
+  "asama": "P1 gerçek ağ duman doğrulaması",
+  "durum": "TAMAMLANDI",
+  "ilce": "kadikoy",
+  "orneklem_turu": "E1 18 tabakalı stres seçimi",
+  "secim_turu": "tabakali",
+  "secim_tohum": 42,
+  "e1_csv_sha256": "45780055255e3ebe36f0261cc0ba65e9322fa82ef9adafca7e1cffdd7c15c91c",
+  "enerji_graf_sha256": "5e03f672f398000f352dfd9f3eaf0cd05e66174f37b8d195434fc12ebd3d0d06",
+  "kod_sha256": "1656c98ac42493fee707480ff1b2ad00198f1b5217a5cd03e0716fed105cdf5b",
+  "pareto_modul_sha256": "b338d7f8c54551a6ddf865984d65e995fe14fd45ac60af3b50aa91872678c55f",
+  "sonuc_sha256": "650bd286646ae0cab2d7ed605d77db2919c01149186cf45d505edeae8fc456a9",
+  "ozet_sha256": "29b8d8ce872d9b53922bd966b601857bd6a47b3d8992539089945538baf5606e",
+  "pareto_noktalar_sha256": "9145b21af2f12d9d9ec6fedd3c70149c7b15c4e11df257622c9b39f87584945d",
+  "zaman_utc": "2026-12-17T22:00:45.599268+00:00",
+  "uyari": "SoC, şarj, trafik ve saha doğrulaması yok; dengeli kuralı danışman onayı bekliyor."
+}

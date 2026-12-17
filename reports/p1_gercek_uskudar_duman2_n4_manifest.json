@@ -1,0 +1,15 @@
+{
+  "asama": "P1 gerçek ağ duman doğrulaması",
+  "durum": "TAMAMLANDI",
+  "ilce": "uskudar",
+  "orneklem_turu": "E1 300 OD içinden kısa/orta mesafe deterministik seçim",
+  "e1_csv_sha256": "dbf6167bcffbbea6e7bc12dc0eba2e6f7f7d51c26ac83ecd412e78c6ab9005bf",
+  "enerji_graf_sha256": "9294b770f0d8c655f69ed17c9385faaf23d1b5be9cbc089477ad83a5bb36a652",
+  "kod_sha256": "52260c4e30fd9326751bbc559346136ad07e906b4d614ffd8326d404a71d12b4",
+  "pareto_modul_sha256": "b338d7f8c54551a6ddf865984d65e995fe14fd45ac60af3b50aa91872678c55f",
+  "sonuc_sha256": "773a4e326bdef1dad59e6840838ec5b60fd1993a5ac896db323165a18693da6c",
+  "ozet_sha256": "46acdd9b6f5dbc43c3f64d8cc18d7624e7272a4492b2a7afae950a3634a31cbc",
+  "pareto_noktalar_sha256": "2d6b426879c60df1639ee2279c9f1a5292eec568504dde4786eea6ee04a795ef",
+  "zaman_utc": "2026-12-14T22:33:28.099314+00:00",
+  "uyari": "SoC, şarj, trafik ve saha doğrulaması yok; dengeli kuralı danışman onayı bekliyor."
+}

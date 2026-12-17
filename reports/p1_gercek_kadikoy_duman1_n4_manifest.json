@@ -1,0 +1,15 @@
+{
+  "asama": "P1 gerçek ağ duman doğrulaması",
+  "durum": "TAMAMLANDI",
+  "ilce": "kadikoy",
+  "orneklem_turu": "E1 300 OD içinden kısa/orta mesafe deterministik seçim",
+  "e1_csv_sha256": "45780055255e3ebe36f0261cc0ba65e9322fa82ef9adafca7e1cffdd7c15c91c",
+  "enerji_graf_sha256": "5e03f672f398000f352dfd9f3eaf0cd05e66174f37b8d195434fc12ebd3d0d06",
+  "kod_sha256": "52260c4e30fd9326751bbc559346136ad07e906b4d614ffd8326d404a71d12b4",
+  "pareto_modul_sha256": "9149a36de6b9f823202b8e10a1081592de8fd3abf1732b214a3a2bff1172d710",
+  "sonuc_sha256": "86275022bd97fc8ab735be39edf2ddb6b6d958c42fb6f6369a9aceab8a0326b8",
+  "ozet_sha256": "39484cf51d2075017f4270af7d7935486b6d38daaf50d5a8cebd1c1d60913983",
+  "pareto_noktalar_sha256": "856613f59ad0e22909038c211dcec6abd3a3bce3b507e58d15cec3771f677b68",
+  "zaman_utc": "2026-12-14T22:28:57.282031+00:00",
+  "uyari": "SoC, şarj, trafik ve saha doğrulaması yok; dengeli kuralı danışman onayı bekliyor."
+}

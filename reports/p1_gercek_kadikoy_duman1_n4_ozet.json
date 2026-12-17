@@ -1,0 +1,18 @@
+{
+  "test_edilen_od": 4,
+  "dogrulanan_od": 4,
+  "etiket_siniri": 0,
+  "zaman_siniri": 0,
+  "tam_kume_kapisi": "GECTI",
+  "pareto_rota_sayisi_medyan": 1.0,
+  "pareto_sure_s_medyan": 0.14329999999999998,
+  "dengeli_ek_sure_dk_medyan": 4.736951571734001e-16,
+  "dengeli_tasarruf_wh_medyan": 1.010549668636587e-14,
+  "uyari": "Model A, referans arac, TOPLAMSAL. SoC, sarj, trafik yok. Tam Pareto yalnızca sınır içinde doğrulanan OD için geçerli.",
+  "ilce": "kadikoy",
+  "sigma_m": 30,
+  "n_cift": 2,
+  "sinir_etiket": 25000,
+  "sinir_saniye": 30.0,
+  "toplam_pareto_yolu": 6
+}

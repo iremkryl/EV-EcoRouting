@@ -22,7 +22,7 @@ from evroute.rota_olcutleri import tasarruf_olcutleri
 from evroute.yol_algoritmalari import bellman_ford
 
 SIGMALAR=(0,30,45)
-ADLAR={"hizli":"En hızlı", "kisa":"En kısa", "eko":"En ekonomik"}
+ADLAR={"hizli":"En hızlı", "kisa":"En kısa", "eko":"En ekonomik", "denge":"Dengeli"}
 
 
 def graf_ac(yol: str | Path) -> nx.DiGraph:
