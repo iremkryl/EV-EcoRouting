@@ -1,0 +1,102 @@
+{
+  "asama": "P2.1.1",
+  "arac": "L1 deneysel referans (kullanılabilir 50 kWh)",
+  "model": "Model A; düğüm bazında SoC; şarj/trafik/kenar içi profil yok",
+  "n_ornek": 6,
+  "n_kosul": 36,
+  "soc_durumlari": {
+    "20.5": {
+      "n_od": 6,
+      "soc_opt_uygun": 0,
+      "soc_opt_rota_yok": 6,
+      "hizli_uygun": 0,
+      "kisa_uygun": 0,
+      "eko_uygun": 0,
+      "soc_opt_eko_ile_farkli": 0,
+      "soc_opt_uc_temelden_farkli": 0,
+      "depolanamayan_rejen_goruldu": 0,
+      "medyan_soc_opt_minimum_yuzde": null
+    },
+    "21": {
+      "n_od": 6,
+      "soc_opt_uygun": 1,
+      "soc_opt_rota_yok": 5,
+      "hizli_uygun": 1,
+      "kisa_uygun": 1,
+      "eko_uygun": 1,
+      "soc_opt_eko_ile_farkli": 0,
+      "soc_opt_uc_temelden_farkli": 0,
+      "depolanamayan_rejen_goruldu": 0,
+      "medyan_soc_opt_minimum_yuzde": 20.442044590506104
+    },
+    "21.1": {
+      "n_od": 6,
+      "soc_opt_uygun": 1,
+      "soc_opt_rota_yok": 5,
+      "hizli_uygun": 1,
+      "kisa_uygun": 1,
+      "eko_uygun": 1,
+      "soc_opt_eko_ile_farkli": 0,
+      "soc_opt_uc_temelden_farkli": 0,
+      "depolanamayan_rejen_goruldu": 0,
+      "medyan_soc_opt_minimum_yuzde": 20.5420445905061
+    },
+    "21.2": {
+      "n_od": 6,
+      "soc_opt_uygun": 2,
+      "soc_opt_rota_yok": 4,
+      "hizli_uygun": 1,
+      "kisa_uygun": 2,
+      "eko_uygun": 2,
+      "soc_opt_eko_ile_farkli": 0,
+      "soc_opt_uc_temelden_farkli": 0,
+      "depolanamayan_rejen_goruldu": 0,
+      "medyan_soc_opt_minimum_yuzde": 20.342392800455748
+    },
+    "25": {
+      "n_od": 6,
+      "soc_opt_uygun": 6,
+      "soc_opt_rota_yok": 0,
+      "hizli_uygun": 6,
+      "kisa_uygun": 6,
+      "eko_uygun": 6,
+      "soc_opt_eko_ile_farkli": 0,
+      "soc_opt_uc_temelden_farkli": 0,
+      "depolanamayan_rejen_goruldu": 0,
+      "medyan_soc_opt_minimum_yuzde": 23.36394206998601
+    },
+    "100": {
+      "n_od": 6,
+      "soc_opt_uygun": 6,
+      "soc_opt_rota_yok": 0,
+      "hizli_uygun": 6,
+      "kisa_uygun": 6,
+      "eko_uygun": 6,
+      "soc_opt_eko_ile_farkli": 1,
+      "soc_opt_uc_temelden_farkli": 1,
+      "depolanamayan_rejen_goruldu": 2,
+      "medyan_soc_opt_minimum_yuzde": 98.3624036772753
+    }
+  },
+  "uyari": "Keşifsel örnek taraması. İstanbul geneli tüketim ve gerçek araç doğrulaması değildir.",
+  "ilce": "uskudar",
+  "sigma_m": 30,
+  "rezerv_soc_yuzde": 20.0,
+  "soclar": [
+    20.5,
+    21.0,
+    21.1,
+    21.2,
+    25.0,
+    100.0
+  ],
+  "guzergahlar": [
+    "Batı → Doğu",
+    "Doğu → Batı",
+    "Güney → Kuzey",
+    "Kuzey → Güney",
+    "Alçak → Yüksek",
+    "Yüksek → Alçak"
+  ],
+  "csv_sha256": "e9b3efa2ce5f132f4028f23d603003c123f46c2beff34cf16d5e3c404ed58f09"
+}

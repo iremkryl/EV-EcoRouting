@@ -1,0 +1,61 @@
+{
+  "durum": "TAMAMLANDI",
+  "kaynak": "2246296630",
+  "hedef": "10769688292",
+  "dusuk_soc_yuzde": 25.0,
+  "yuksek_soc_yuzde": 100.0,
+  "rezerv_soc_yuzde": 20.0,
+  "kapasite_kwh": 50.0,
+  "yol_degisti": false,
+  "yorum": "YOL_AYNI",
+  "capraz": {
+    "dusuk_soc_opt": {
+      "yol_kimligi": "6bd6b552afa049a0",
+      "dugum_sayisi": 71,
+      "düşükte": {
+        "durum": "UYGUN",
+        "varis_soc_yuzde": 23.447783937275013,
+        "minimum_soc_yuzde": 23.42261107841623,
+        "model_net_enerji_wh": 776.1080313624998,
+        "batarya_farki_wh": 776.1080313624938,
+        "depolanamayan_rejen_wh": 0.0,
+        "ihlal_kenari": null
+      },
+      "yüksekte": {
+        "durum": "UYGUN",
+        "varis_soc_yuzde": 98.447783937275,
+        "minimum_soc_yuzde": 98.42261107841622,
+        "model_net_enerji_wh": 776.1080313624998,
+        "batarya_farki_wh": 776.1080313624973,
+        "depolanamayan_rejen_wh": 0.0,
+        "ihlal_kenari": null
+      }
+    },
+    "yuksek_soc_opt": {
+      "yol_kimligi": "6bd6b552afa049a0",
+      "dugum_sayisi": 71,
+      "düşükte": {
+        "durum": "UYGUN",
+        "varis_soc_yuzde": 23.447783937275013,
+        "minimum_soc_yuzde": 23.42261107841623,
+        "model_net_enerji_wh": 776.1080313624998,
+        "batarya_farki_wh": 776.1080313624938,
+        "depolanamayan_rejen_wh": 0.0,
+        "ihlal_kenari": null
+      },
+      "yüksekte": {
+        "durum": "UYGUN",
+        "varis_soc_yuzde": 98.447783937275,
+        "minimum_soc_yuzde": 98.42261107841622,
+        "model_net_enerji_wh": 776.1080313624998,
+        "batarya_farki_wh": 776.1080313624973,
+        "depolanamayan_rejen_wh": 0.0,
+        "ihlal_kenari": null
+      }
+    }
+  },
+  "sinir": "Model A, L1 referans; düğüm sonu SoC; kenar içi fizik ve gerçek araç doğrulaması yok.",
+  "ilce": "kadikoy",
+  "sigma_m": 30,
+  "ornek": "Alçak → Yüksek"
+}
