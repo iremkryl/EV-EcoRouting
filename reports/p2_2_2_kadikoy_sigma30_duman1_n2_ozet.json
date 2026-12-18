@@ -1,0 +1,235 @@
+{
+  "deney": "P2.2.2 / OAT fizik varsayimi duyarliligi; URETICI MODEL KALIBRASYONU DEGIL",
+  "n_od": 2,
+  "n_profil": 1,
+  "n_varyant": 11,
+  "n_satir": 22,
+  "katsayilar": [
+    {
+      "kod": "l1_baz",
+      "alan": null,
+      "deger": null,
+      "kaynak_notu": "L1 deneysel referans"
+    },
+    {
+      "kod": "crr_alt",
+      "alan": "yuvarlanma_katsayisi",
+      "deger": 0.008,
+      "kaynak_notu": "EPA PERE 0.008–0.013 kıyas aralığı"
+    },
+    {
+      "kod": "crr_ust",
+      "alan": "yuvarlanma_katsayisi",
+      "deger": 0.013,
+      "kaynak_notu": "EPA PERE 0.008–0.013 kıyas aralığı"
+    },
+    {
+      "kod": "cda_alt",
+      "alan": "cd_a_m2",
+      "deger": 0.52,
+      "kaynak_notu": "Keşifsel aralık; marka/model kaynağı değil"
+    },
+    {
+      "kod": "cda_ust",
+      "alan": "cd_a_m2",
+      "deger": 0.76,
+      "kaynak_notu": "Keşifsel aralık; marka/model kaynağı değil"
+    },
+    {
+      "kod": "tahrik_alt",
+      "alan": "tahrik_verimi",
+      "deger": 0.85,
+      "kaynak_notu": "Keşifsel etkin yol verimi senaryosu"
+    },
+    {
+      "kod": "tahrik_ust",
+      "alan": "tahrik_verimi",
+      "deger": 0.95,
+      "kaynak_notu": "Keşifsel etkin yol verimi senaryosu"
+    },
+    {
+      "kod": "rejen_alt",
+      "alan": "rejen_verimi",
+      "deger": 0.5,
+      "kaynak_notu": "Keşifsel rejenerasyon verimi senaryosu"
+    },
+    {
+      "kod": "rejen_ust",
+      "alan": "rejen_verimi",
+      "deger": 0.8,
+      "kaynak_notu": "Keşifsel rejenerasyon verimi senaryosu"
+    },
+    {
+      "kod": "yardimci_alt",
+      "alan": "yardimci_guc_w",
+      "deger": 300.0,
+      "kaynak_notu": "Keşifsel yardımcı güç senaryosu"
+    },
+    {
+      "kod": "yardimci_ust",
+      "alan": "yardimci_guc_w",
+      "deger": 900.0,
+      "kaynak_notu": "Keşifsel yardımcı güç senaryosu"
+    }
+  ],
+  "ozetler": [
+    {
+      "kutle_profili": "referans",
+      "toplam_kutle_kg": 1800.0,
+      "varyant": "l1_baz",
+      "degisen_katsayi": "yok",
+      "katsayi_degeri": null,
+      "medyan_optimum_wh": 634.9458198820473,
+      "medyan_sabit_yol_etkisi_wh": 0.0,
+      "rota_degisen_od": 0,
+      "yakin_esdeger_od": 0,
+      "esik_ustu_fark_od": 0,
+      "maks_optimizasyon_kazanci_wh": 0.0
+    },
+    {
+      "kutle_profili": "referans",
+      "toplam_kutle_kg": 1800.0,
+      "varyant": "crr_alt",
+      "degisen_katsayi": "yuvarlanma_katsayisi",
+      "katsayi_degeri": 0.008,
+      "medyan_optimum_wh": 569.5918856177216,
+      "medyan_sabit_yol_etkisi_wh": -65.35393426432577,
+      "rota_degisen_od": 0,
+      "yakin_esdeger_od": 0,
+      "esik_ustu_fark_od": 0,
+      "maks_optimizasyon_kazanci_wh": 0.0
+    },
+    {
+      "kutle_profili": "referans",
+      "toplam_kutle_kg": 1800.0,
+      "varyant": "crr_ust",
+      "degisen_katsayi": "yuvarlanma_katsayisi",
+      "katsayi_degeri": 0.013,
+      "medyan_optimum_wh": 733.849139972645,
+      "medyan_sabit_yol_etkisi_wh": 98.9033200905977,
+      "rota_degisen_od": 0,
+      "yakin_esdeger_od": 0,
+      "esik_ustu_fark_od": 0,
+      "maks_optimizasyon_kazanci_wh": 0.0
+    },
+    {
+      "kutle_profili": "referans",
+      "toplam_kutle_kg": 1800.0,
+      "varyant": "cda_alt",
+      "degisen_katsayi": "cd_a_m2",
+      "katsayi_degeri": 0.52,
+      "medyan_optimum_wh": 613.340445857116,
+      "medyan_sabit_yol_etkisi_wh": -19.73769496635407,
+      "rota_degisen_od": 1,
+      "yakin_esdeger_od": 0,
+      "esik_ustu_fark_od": 1,
+      "maks_optimizasyon_kazanci_wh": 3.7353581171543624
+    },
+    {
+      "kutle_profili": "referans",
+      "toplam_kutle_kg": 1800.0,
+      "varyant": "cda_ust",
+      "degisen_katsayi": "cd_a_m2",
+      "katsayi_degeri": 0.76,
+      "medyan_optimum_wh": 654.68361130292,
+      "medyan_sabit_yol_etkisi_wh": 19.73779142087261,
+      "rota_degisen_od": 0,
+      "yakin_esdeger_od": 0,
+      "esik_ustu_fark_od": 0,
+      "maks_optimizasyon_kazanci_wh": 0.0
+    },
+    {
+      "kutle_profili": "referans",
+      "toplam_kutle_kg": 1800.0,
+      "varyant": "tahrik_alt",
+      "degisen_katsayi": "tahrik_verimi",
+      "katsayi_degeri": 0.85,
+      "medyan_optimum_wh": 673.5153553656776,
+      "medyan_sabit_yol_etkisi_wh": 38.56953548363029,
+      "rota_degisen_od": 0,
+      "yakin_esdeger_od": 0,
+      "esik_ustu_fark_od": 0,
+      "maks_optimizasyon_kazanci_wh": 0.0
+    },
+    {
+      "kutle_profili": "referans",
+      "toplam_kutle_kg": 1800.0,
+      "varyant": "tahrik_ust",
+      "degisen_katsayi": "tahrik_verimi",
+      "katsayi_degeri": 0.95,
+      "medyan_optimum_wh": 600.4362355019572,
+      "medyan_sabit_yol_etkisi_wh": -34.50958438009016,
+      "rota_degisen_od": 0,
+      "yakin_esdeger_od": 0,
+      "esik_ustu_fark_od": 0,
+      "maks_optimizasyon_kazanci_wh": 0.0
+    },
+    {
+      "kutle_profili": "referans",
+      "toplam_kutle_kg": 1800.0,
+      "varyant": "rejen_alt",
+      "degisen_katsayi": "rejen_verimi",
+      "katsayi_degeri": 0.5,
+      "medyan_optimum_wh": 656.2319833517656,
+      "medyan_sabit_yol_etkisi_wh": 23.532972149797615,
+      "rota_degisen_od": 2,
+      "yakin_esdeger_od": 1,
+      "esik_ustu_fark_od": 1,
+      "maks_optimizasyon_kazanci_wh": 4.3419500308874035
+    },
+    {
+      "kutle_profili": "referans",
+      "toplam_kutle_kg": 1800.0,
+      "varyant": "rejen_ust",
+      "degisen_katsayi": "rejen_verimi",
+      "katsayi_degeri": 0.8,
+      "medyan_optimum_wh": 611.4128477322497,
+      "medyan_sabit_yol_etkisi_wh": -23.532972149797644,
+      "rota_degisen_od": 0,
+      "yakin_esdeger_od": 0,
+      "esik_ustu_fark_od": 0,
+      "maks_optimizasyon_kazanci_wh": 0.0
+    },
+    {
+      "kutle_profili": "referans",
+      "toplam_kutle_kg": 1800.0,
+      "varyant": "yardimci_alt",
+      "degisen_katsayi": "yardimci_guc_w",
+      "katsayi_degeri": 300.0,
+      "medyan_optimum_wh": 602.4498481582648,
+      "medyan_sabit_yol_etkisi_wh": -32.49597172378256,
+      "rota_degisen_od": 0,
+      "yakin_esdeger_od": 0,
+      "esik_ustu_fark_od": 0,
+      "maks_optimizasyon_kazanci_wh": 0.0
+    },
+    {
+      "kutle_profili": "referans",
+      "toplam_kutle_kg": 1800.0,
+      "varyant": "yardimci_ust",
+      "degisen_katsayi": "yardimci_guc_w",
+      "katsayi_degeri": 900.0,
+      "medyan_optimum_wh": 696.3224549781418,
+      "medyan_sabit_yol_etkisi_wh": 64.99194344756498,
+      "rota_degisen_od": 2,
+      "yakin_esdeger_od": 1,
+      "esik_ustu_fark_od": 1,
+      "maks_optimizasyon_kazanci_wh": 7.1137283482078715
+    }
+  ],
+  "yaklasik_esdeger_esigi": {
+    "mutlak_wh": 0.5,
+    "goreli_oran": 0.001
+  },
+  "uyari": "Kütle dışındaki parametre aralıkları kısmen keşifsel varsayımdır. Togg/Tesla üreticiye özgü CdA/verim/Crr olduğu iddia EDİLMEZ. 50 kWh kapasite yer tutucu; SoC ve şarj değerlendirmesi YOK. OAT etkileşimleri ölçmez. Trafik ve gerçek tüketim kalibrasyonu YOK.",
+  "ilce": "kadikoy",
+  "sigma_m": 30,
+  "ornekler": [
+    "Batı → Doğu",
+    "Doğu → Batı"
+  ],
+  "kutle_profilleri": [
+    "referans"
+  ],
+  "sonuc_sha256": "cd8ee0569fb539e5c71a652e879cb7d91ca15532ed903de383a2566350a03658"
+}

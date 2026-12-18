@@ -1,0 +1,100 @@
+{
+  "kaynak": "10699325299",
+  "hedef": "6872603061",
+  "fizik_deneyi": "YALNIZCA_KUTLE_DUYARLILIGI_ORTAK_L1_KATSAYILARI",
+  "enerji_modeli": "Model A / TOPLAMSAL / Serbest akış, trafik yok",
+  "sabit_karsilastirma_yolu": "L1 referansın ekonomik yolu",
+  "sonuclar": [
+    {
+      "kod": "referans",
+      "profil": {
+        "kod": "referans",
+        "ad": "Deneysel referans araç (L1)",
+        "kaynak_kutle_kg": 1800.0,
+        "toplam_senaryo_kutle_kg": 1800.0,
+        "katalog_kutle_secimi": "Katalogda belirtilen tek değer",
+        "ek_yuk_kg": 0.0,
+        "kaynak": "src/evroute/enerji_modeli.py (proje varsayımı)",
+        "soc_icin_hazir": true,
+        "ortak_fizik_varsayimlari": {
+          "crr": 0.01,
+          "cda_m2": 0.64,
+          "tahrik_verimi": 0.9,
+          "rejen_verimi": 0.65,
+          "yardimci_w": 500.0
+        },
+        "notlar": "Üretici enerji modeli veya gerçek tüketim iddiası DEĞİL. Kütle dışındaki Crr, CdA, verimler ve yardımcı güç referans L1 varsayımlarıdır. AracParametreleri içindeki 50 kWh batarya, yalnızca yer tutucudur; bu gerçek araca ait kullanılabilir kapasite değildir. SoC için KULLANILMAZ. Togg ve Tesla boş kütle tanımları doğrudan karşılaştırılabilir olmayabilir."
+      },
+      "en_hizli_wh": 653.248937191829,
+      "en_hizli_dk": 7.375761704345512,
+      "ref_eko_yolda_wh": 540.8419628356238,
+      "yeniden_optimize_eko_wh": 540.8419628356238,
+      "yeniden_optimize_eko_km": 6.088086756602755,
+      "yeniden_optimize_eko_dk": 10.363332330705587,
+      "ref_eko_yoldan_farkli": false,
+      "ref_eko_yola_gore_yeniden_optimizasyon_kazanci_wh": 0.0
+    },
+    {
+      "kod": "togg_t10x_v2_2025",
+      "profil": {
+        "kod": "togg_t10x_v2_2025",
+        "ad": "Togg T10X V2 RWD Uzun Menzil (2025 katalog)",
+        "kaynak_kutle_kg": 2144.0,
+        "toplam_senaryo_kutle_kg": 2144.0,
+        "katalog_kutle_secimi": "Katalog aralığı 2126–2162 kg; orta seçildi",
+        "ek_yuk_kg": 0.0,
+        "kaynak": "https://trumore-cdn.togg.cloud/ToggT10XKatalog_en.pdf",
+        "soc_icin_hazir": false,
+        "ortak_fizik_varsayimlari": {
+          "crr": 0.01,
+          "cda_m2": 0.64,
+          "tahrik_verimi": 0.9,
+          "rejen_verimi": 0.65,
+          "yardimci_w": 500.0
+        },
+        "notlar": "Üretici enerji modeli veya gerçek tüketim iddiası DEĞİL. Kütle dışındaki Crr, CdA, verimler ve yardımcı güç referans L1 varsayımlarıdır. AracParametreleri içindeki 50 kWh batarya, yalnızca yer tutucudur; bu gerçek araca ait kullanılabilir kapasite değildir. SoC için KULLANILMAZ. Togg ve Tesla boş kütle tanımları doğrudan karşılaştırılabilir olmayabilir."
+      },
+      "en_hizli_wh": 728.8391267268781,
+      "en_hizli_dk": 7.375761704345512,
+      "ref_eko_yolda_wh": 615.8885188885016,
+      "yeniden_optimize_eko_wh": 615.8885188885016,
+      "yeniden_optimize_eko_km": 6.088086756602755,
+      "yeniden_optimize_eko_dk": 10.363332330705587,
+      "ref_eko_yoldan_farkli": false,
+      "ref_eko_yola_gore_yeniden_optimizasyon_kazanci_wh": 0.0
+    },
+    {
+      "kod": "tesla_modely_rwd_2026",
+      "profil": {
+        "kod": "tesla_modely_rwd_2026",
+        "ad": "Tesla Model Y Arkadan Çekiş (Türkiye 2026)",
+        "kaynak_kutle_kg": 1906.0,
+        "toplam_senaryo_kutle_kg": 1906.0,
+        "katalog_kutle_secimi": "Katalogda belirtilen tek değer",
+        "ek_yuk_kg": 0.0,
+        "kaynak": "https://www.tesla.com/tr_TR/modely",
+        "soc_icin_hazir": false,
+        "ortak_fizik_varsayimlari": {
+          "crr": 0.01,
+          "cda_m2": 0.64,
+          "tahrik_verimi": 0.9,
+          "rejen_verimi": 0.65,
+          "yardimci_w": 500.0
+        },
+        "notlar": "Üretici enerji modeli veya gerçek tüketim iddiası DEĞİL. Kütle dışındaki Crr, CdA, verimler ve yardımcı güç referans L1 varsayımlarıdır. AracParametreleri içindeki 50 kWh batarya, yalnızca yer tutucudur; bu gerçek araca ait kullanılabilir kapasite değildir. SoC için KULLANILMAZ. Togg ve Tesla boş kütle tanımları doğrudan karşılaştırılabilir olmayabilir."
+      },
+      "en_hizli_wh": 676.4687553507277,
+      "en_hizli_dk": 7.375761704345512,
+      "ref_eko_yolda_wh": 563.9667737123826,
+      "yeniden_optimize_eko_wh": 563.9667737123826,
+      "yeniden_optimize_eko_km": 6.088086756602755,
+      "yeniden_optimize_eko_dk": 10.363332330705587,
+      "ref_eko_yoldan_farkli": false,
+      "ref_eko_yola_gore_yeniden_optimizasyon_kazanci_wh": 0.0
+    }
+  ],
+  "uyari": "Bu Togg/Tesla üretici enerji kalibrasyonu DEĞİL. Bilinmeyen CdA, Crr, tahrik/rejen verimleri L1 varsayımıdır. Kapasite sadece yer tutucu; SoC ve şarj optimizasyonu bu raporda YOK. WLTP ile kalibre edilmedi.",
+  "ilce": "uskudar",
+  "sigma_m": 30,
+  "ornek": "Doğu → Batı"
+}

@@ -1,0 +1,86 @@
+{
+  "deney": "P2.2.1 / YALNIZCA KUTLE ve EK YUK / ortak L1 fizik varsayimlari",
+  "n_od": 6,
+  "n_senaryo": 8,
+  "n_satir": 48,
+  "yakin_esdeger_mutlak_wh": 0.5,
+  "yakin_esdeger_goreli_oran": 0.001,
+  "ozetler": [
+    {
+      "senaryo": "referans",
+      "kutle_kg": 1800.0,
+      "medyan_eko_wh": 552.7803299629492,
+      "rota_degisen_od": 0,
+      "yakin_esdeger_od": 0,
+      "anlamli_model_farki_od": 0
+    },
+    {
+      "senaryo": "referans_yuk75",
+      "kutle_kg": 1875.0,
+      "medyan_eko_wh": 569.6113301539376,
+      "rota_degisen_od": 1,
+      "yakin_esdeger_od": 1,
+      "anlamli_model_farki_od": 0
+    },
+    {
+      "senaryo": "tesla",
+      "kutle_kg": 1906.0,
+      "medyan_eko_wh": 576.5681435662129,
+      "rota_degisen_od": 1,
+      "yakin_esdeger_od": 1,
+      "anlamli_model_farki_od": 0
+    },
+    {
+      "senaryo": "tesla_yuk75",
+      "kutle_kg": 1981.0,
+      "medyan_eko_wh": 593.3991437572015,
+      "rota_degisen_od": 1,
+      "yakin_esdeger_od": 1,
+      "anlamli_model_farki_od": 0
+    },
+    {
+      "senaryo": "togg_alt",
+      "kutle_kg": 2126.0,
+      "medyan_eko_wh": 625.9390774597794,
+      "rota_degisen_od": 1,
+      "yakin_esdeger_od": 1,
+      "anlamli_model_farki_od": 0
+    },
+    {
+      "senaryo": "togg_orta",
+      "kutle_kg": 2144.0,
+      "medyan_eko_wh": 629.9785175056165,
+      "rota_degisen_od": 2,
+      "yakin_esdeger_od": 2,
+      "anlamli_model_farki_od": 0
+    },
+    {
+      "senaryo": "togg_ust",
+      "kutle_kg": 2162.0,
+      "medyan_eko_wh": 634.0179575514538,
+      "rota_degisen_od": 2,
+      "yakin_esdeger_od": 2,
+      "anlamli_model_farki_od": 0
+    },
+    {
+      "senaryo": "togg_orta_yuk75",
+      "kutle_kg": 2219.0,
+      "medyan_eko_wh": 646.8119562475538,
+      "rota_degisen_od": 2,
+      "yakin_esdeger_od": 1,
+      "anlamli_model_farki_od": 1
+    }
+  ],
+  "uyari": "Bu gerçek Togg/Tesla tüketim kıyaslaması değildir. Katalog kütleleri dışında bütün katsayılar L1 varsayımı; 75 kg ek yük deney varsayımıdır. Kapasite yer tutucu; SoC/şarj yok. YAKIN_ESDEGER etiketi araştırma amaçlı eşiktir, ölçüm hatası sınırı değildir.",
+  "ilce": "kadikoy",
+  "sigma_m": 30,
+  "ornekler": [
+    "Batı → Doğu",
+    "Doğu → Batı",
+    "Güney → Kuzey",
+    "Kuzey → Güney",
+    "Alçak → Yüksek",
+    "Yüksek → Alçak"
+  ],
+  "sonuc_sha256": "264ac5cdf4c6137976581b2057c4b15526f1477507ccf71284ab717b8ff3d66e"
+}

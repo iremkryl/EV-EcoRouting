@@ -1,4 +1,4 @@
-"""EV-EcoRouting Streamlit v0.4.2 — model tabanlı rota karşılaştırma pilotu.
+"""EV-EcoRouting Streamlit v0.5.2 — model tabanlı rota karşılaştırma pilotu.
 
 Başlat: python -m streamlit run scripts/pilot_uygulama.py
 Mevcut graf/pickle/enerji motoru değiştirilmez; P0.5 ana model kararı bekleniyor.
@@ -18,6 +18,7 @@ from streamlit_folium import st_folium
 
 from evroute.kenar_profili import ham_geometri_indeksi
 from evroute.pilot_dengeli import dengeli_rota_hesapla
+from evroute.pilot_yon_secimi import ters_ornek_indeksi
 from evroute.pilot_servis import (ADLAR, SIGMALAR, DugumIndeksi,
     ana_bilesen_dugumleri, graf_ac, ornek_odler, rota_hesapla, oracle_dogrula)
 from evroute.pilot_gorseller import (
@@ -26,7 +27,7 @@ from evroute.pilot_gorseller import (
     harita_ciz, od_etiketleri, odak_rota_kodu, secili_rota_ozeti, rota_dugum_satirlari,
     sade_nokta_adi)
 
-st.set_page_config(page_title='EV-EcoRouting | Pilot v0.4.2', page_icon='⚡', layout='wide')
+st.set_page_config(page_title='EV-EcoRouting | Pilot v0.5.1', page_icon='⚡', layout='wide')
 
 @st.cache_resource(show_spinner='Enerji grafları yükleniyor…')
 def yukle(ad: str, sigma: int):
@@ -80,10 +81,23 @@ def profil_grafigi(sonuc, tur: str):
     ).properties(height=265))
 
 st.title('⚡ EV-EcoRouting | Elektrikli araç rota karşılaştırması')
-st.caption('Üsküdar · OpenStreetMap yol ağı · Copernicus GLO-30 yükseklik verisi · Referans araç · Uç-nokta modeli')
+# Yalnızca yerel grafı ve OSM yol geometrisi bulunan ilçeler listelenir.
+uygun_ilceler = [x for x in ('uskudar','kadikoy')
+                if (ROOT/'data'/'processed'/f'{x}_enerji_dem0.pkl').exists()
+                and (ROOT/'data'/'raw'/f'{x}_yol_agi.graphml').exists()]
+if not uygun_ilceler:
+    uygun_ilceler=['uskudar']
+def ilce_degisti():
+    for k in ('pilot_son_secim','pilot_son_etiketler','pilot_son_oracle','p24_rapor'):
+        st.session_state.pop(k,None)
+    st.session_state['pilot_ters_yon']=False
+ad = st.sidebar.selectbox('Pilot ilçe', uygun_ilceler,
+        format_func=lambda x:{'uskudar':'Üsküdar','kadikoy':'Kadıköy'}[x],
+        key='pilot_ilce',on_change=ilce_degisti)
+st.caption(f'{ad.title()} · OpenStreetMap yol ağı · Copernicus GLO-30 · '
+           'Ana rota paneli L1 referans araç; araç/SoC senaryoları ayrı sekmede')
 
 try:
-    ad = 'uskudar'
     scc, idx = scc_ve_indeks(ad)
     G0 = yukle(ad, 0)
     examples = ornek_odler(G0, scc)
@@ -101,7 +115,17 @@ with st.sidebar:
     def yon_degistir():
         # Callback, sayfa yeniden çizilmeden önce çalışır. Eski rotayı
         # geçersiz kılıp ters yönde yeni hesaplamayı başlatır.
-        st.session_state['pilot_ters_yon'] = not st.session_state.get('pilot_ters_yon', False)
+        # Hazır senaryonun ters eşi varsa menüyü de onunla senkronize et.
+        # Serbest koordinat seçiminde veya ters eş yoksa eski tersleme çalışır.
+        secili = st.session_state.get('pilot_ornek_senaryo')
+        ters_indeks = None
+        if 'examples' in globals() and not st.session_state.get('pilot_serbest_secim'):
+            ters_indeks = ters_ornek_indeksi(examples, secili)
+        if ters_indeks is not None:
+            st.session_state['pilot_ornek_senaryo'] = ters_indeks
+            st.session_state['pilot_ters_yon'] = False
+        else:
+            st.session_state['pilot_ters_yon'] = not st.session_state.get('pilot_ters_yon', False)
         st.session_state['pilot_yon_hesapla'] = True
         for anahtar in ('pilot_son_secim', 'pilot_son_etiketler', 'pilot_son_oracle'):
             st.session_state.pop(anahtar, None)
@@ -155,7 +179,7 @@ with st.sidebar:
     goster = hesapla_basildi or yon_degisim_istegi
     iste_pareto = st.checkbox('Dengeli rotayı hesapla (deneysel)', value=False,
                              help='İki amaçlı Pareto kümesinden dengeli seçenek seçilir. Sınır aşılırsa rota gösterilmez.')
-    st.caption('Batarya doluluğuna göre yönlendirme ve şarj durağı planlama henüz eklenmedi.')
+    st.caption('Bu bölüm L1 referans rota motorudur. SoC, trafik ve şarj adayı deneyleri için 🔋 sekmesini açın.')
 
 if goster:
     st.session_state['pilot_son_secim'] = (ad, s, t, sigma)
@@ -252,7 +276,7 @@ with sag:
     k1.metric('Mesafe', f"{secili['mesafe_km']:.2f} km")
     k2.metric('Süre', f"{secili['sure_dk']:.2f} dk")
     k3, k4 = st.columns(2)
-    k3.metric('Enerji / km', f"{secili['wh_km']:.1f} Wh/km")
+    k3.metric('Enerji (Wh/km)', f"{secili['wh_km']:.1f}")
     k4.metric('En yüksek eğim', f"%{secili['max_egim_yuzde']:.1f}")
     ziyaret_etiketi = 'Pareto aramasında genişleyen etiket' if odak=='denge' else 'A* tarafından incelenen düğüm'
     st.caption(f"Geri kazanım hesaplanan kenar: {secili['negatif_kenar']} · {ziyaret_etiketi}: {secili['ziyaret_edilen']:,}")
@@ -272,9 +296,9 @@ st.download_button(f'{ADLAR[odak]} rota noktalarını indir (CSV)',
                    file_name=f'evroute_{ad}_{odak}_dem{sigma}_dugumler.csv',
                    mime='text/csv')
 
-sek_graf, sek_pareto, sek_dem, sek_oracle, sek_uyari = st.tabs([
+sek_graf, sek_pareto, sek_dem, sek_oracle, sek_uyari, sek_p24 = st.tabs([
     '📈 Grafikler', '⚖️ Zaman–enerji dengesi', '🌄 Yükseklik verisi',
-    '✓ Algoritma kontrolü', 'ℹ️ Yöntem ve sınırlamalar'])
+    '✓ Algoritma kontrolü', 'ℹ️ Yöntem ve sınırlamalar', '🔋 Araç–SoC–trafik'])
 
 with sek_graf:
     st.markdown('**Yol boyunca yükseklik**')
@@ -355,13 +379,225 @@ with sek_uyari:
     st.markdown('''
 - **Enerji hesabı:** Yol bölümlerinin tahmini batarya enerjileri toplanır. Kullanılan araç parametreleri referans değerlerdir.
 - **Yükseklik:** Copernicus GLO-30 kentsel yüzey verisidir. Yol kotunu, özellikle köprü ve tünellerde, kesin olarak göstermeyebilir.
-- **Hız:** Yol sınıfına göre belirlenen tahmini hızlar kullanılır. Trafik yoğunluğu, trafik ışıkları ve beklemeler hesaba katılmaz.
-- **Batarya:** Doluluk sınırı, başlangıç şarj seviyesi ve şarj durağı bu sürümde rota seçimini etkilemez.
+- **Hız:** Ana rota görünümünde serbest akış tahmini hızları kullanılır. Deney sekmesindeki trafik katsayıları canlı trafik veya dur-kalk modeli değildir.
+- **Batarya:** Ana rota sekmesindeki üç temel yol SoC kullanmaz. 🔋 deney sekmesinde SoC-farkında rota seçimi ve tek şarj adayı karşılaştırması vardır.
 - **Model seçimi:** Şimdilik uç-nokta enerji modeli kullanılır. Profil modelleriyle karşılaştırma deneyleri tamamlanmış, ana modelin nihai seçimi yapılmamıştır.
 - **Farklı yükseklik seçenekleri:** Görülen min–maks değerler veri duyarlılığıdır; istatistiksel güven aralığı değildir.
 - **Algoritma kontrolü:** Bellman-Ford eşleşmesi hesaplanan minimumu doğrular; bir elektrikli araçta ölçülen tüketimi değil.
 - **Dengeli rota (deneysel):** Tam Pareto kümesinden seçilir; 25.000 etiket veya 30 saniye sınırı aşılırsa eksik rota gösterilmez. Seçim kuralı danışman onayı bekler.
-- **Geliştirilmekte olanlar:** Batarya doluluğuna göre planlama, şarj durağı ve birleşik İstanbul yol ağı.
+- **Geliştirilmekte olanlar:** Gerçek istasyon uygunluğu ve güç eğrileri, doğrulanmış araç tüketimi, dur-kalk ve genişletilmiş İstanbul ağı.
 ''')
 
-st.caption('EV-EcoRouting pilot v0.4.2 · Rotalar bilgisayarında hesaplanır. Harita altlığı için internet gerekir.')
+st.caption('EV-EcoRouting pilot v0.5.2 · Hesaplama yerel; harita altlığı ve isteğe bağlı OSM istasyon sorgusu internet ister.')
+
+
+# P2.5: bağımsız senaryo sekmesi; ana referans rotalara dokunmaz.
+with sek_p24:
+    import hashlib
+    from evroute.p2_4_entegrasyon import (KAPASITELER, TRAFIK, arac_olustur,
+         trafik_senaryosu_grafi, senaryo_grafi_od, istasyon_eslestir, osm_indir)
+    from evroute.p2_5_sarj_karar import (sarj_ve_direkt_karsilastir,
+         sentetik_demo_istasyonu, soc_profil_noktalari,sarj_modeli_degistir, sarj_suresi_dk)
+    from evroute.p2_6_saglamlik import rota_soc_dayaniklilik
+    st.subheader('Araç, SoC, trafik ve şarj durağı senaryoları')
+    st.warning('Bu sekme araştırma prototipidir: canlı trafik, gerçek Togg/Tesla verimleri '
+               'veya istasyon müsaitliği sağlamaz. Kullanılabilir kapasite ve şarj eğrisi varsayımsaldır.')
+
+    @st.cache_resource(show_spinner='Senaryo enerji grafı oluşturuluyor…',max_entries=24)
+    def p25_graf(ad_,sigma_,arac_kodu_,kapasite_,trafik_):
+        return trafik_senaryosu_grafi(yukle(ad_,sigma_),
+              arac_olustur(arac_kodu_,kapasite_),trafik_)
+
+    a1,a2,a3=st.columns(3)
+    with a1:
+        p25_arac=st.selectbox('Araç kütlesi senaryosu',list(KAPASITELER),
+                   format_func=lambda c:{'referans':'Referans (1.800 kg)',
+                     'tesla':'Tesla kütlesi (1.906 kg)',
+                     'togg':'Togg kütlesi (2.144 kg)'}[c],key='p25_arac')
+    with a2:
+        p25_kap=st.selectbox('Kullanılabilir batarya (kWh; varsayım)',
+                KAPASITELER[p25_arac],key='p25_kapasite')
+    with a3:
+        p25_trafik=st.selectbox('Trafik (varsayımsal)',list(TRAFIK),key='p25_trafik')
+    b1,b2=st.columns(2)
+    with b1:p25_soc=st.slider('Başlangıç SoC (%)',0.,100.,25.,0.1,key='p25_soc')
+    with b2:p25_rez=st.slider('Minimum rezerv (%)',0.,30.,20.,1.,key='p25_rezerv')
+    st.caption('Trafik: serbest 1×; orta ana yollar 0,85× / yerel 0,70×; '
+               'yoğun ana yollar 0,65× / yerel 0,45×. Dur-kalk yok.')
+
+    st.markdown('**Şarj istasyonu ve şarj modeli**')
+    c1,c2,c3=st.columns(3)
+    with c1:p25_model=st.selectbox('Şarj eğrisi (deneysel)',('kademeli','sabit'),key='p25_egri')
+    with c2:p25_baglanti=st.number_input('İstasyon bağlantı süresi (dk)',
+                                   min_value=0.,max_value=60.,value=4.,step=1.,key='p25_baglanti')
+    with c3:p25_demo=st.checkbox('Sentetik istasyon demosu',value=False,
+                               help='Gerçek istasyon değildir; ekonomik yolun orta düğümü kullanılır.',
+                               key='p25_demo')
+    st.caption('Kademeli güç senaryosu: SoC %0–50 tam güç, %50–80 %65 güç, '
+               '%80–100 %25 güç. Gerçek üretici şarj eğrisi değildir.')
+    p25_path=ROOT/'data'/'charging'/f'{ad}_osm_sarj.csv'
+    if not p25_path.exists():
+        if st.button('Bu ilçe için OSM şarj adaylarını indir (internet gerekir)',key='p25_indir'):
+            try:
+                with st.spinner('OpenStreetMap adayları indiriliyor…'):
+                    n=osm_indir(ad,p25_path)
+                st.success(f'{n} OSM şarj adayı kaydedildi; soket/erişim doğrulanacak.')
+                st.rerun()
+            except Exception as exc:
+                st.error(f'OSM sorgusu başarısız: {exc}. İstersen CSV yükleyebilir '
+                         'veya sentetik demo kullanabilirsin.')
+    else:
+        st.caption(f'Yerel OSM aday snapshot: {p25_path.name}. '
+                   'Verilerin güncelliği, erişimi ve müsaitliği doğrulanmamıştır.')
+    p25_upload=st.file_uploader('OSM aday CSV (isteğe bağlı)',type=['csv'],key='p25_csv')
+    if p25_upload is not None:
+        p25_csv=p25_upload.getvalue().decode('utf-8-sig')
+    elif p25_path.exists():
+        p25_csv=p25_path.read_text(encoding='utf-8-sig')
+    else:p25_csv=None
+    p25_imza=hashlib.sha256(p25_csv.encode('utf-8')).hexdigest() if p25_csv else ''
+    p25_anahtar=(ad,sigma,s,t,p25_arac,p25_kap,p25_trafik,p25_soc,
+                 p25_rez,p25_model,p25_baglanti,p25_demo,p25_imza)
+
+    if st.button('Enerji + SoC + trafik + şarj karşılaştırmasını hesapla',
+                 type='primary',key='p25_hesapla'):
+        if p25_soc < p25_rez:
+            st.error('Başlangıç doluluğu rezervin altında olamaz.')
+        else:
+            try:
+                with st.spinner('SoC rotası, şarj adayları ve model karşılaştırılıyor…'):
+                    arac=p25_arac_obj=arac_olustur(p25_arac,p25_kap)
+                    H=p25_graf(ad,sigma,p25_arac,p25_kap,p25_trafik)
+                    r=senaryo_grafi_od(H,s,t,arac,p25_soc,p25_rez)
+                    if r['durum']!='TAMAMLANDI':raise ValueError('Yönlü rota bulunamadı')
+                    # Gerçek OSM adayları, CSV yoksa açıkça sentetik deney istasyonu.
+                    if p25_demo:
+                        fake=sentetik_demo_istasyonu(H,r['eko']['yol'])
+                        stations=(fake,) if fake else ()
+                    else:
+                        stations=istasyon_eslestir(H,p25_csv) if p25_csv else ()
+                    p=sarj_ve_direkt_karsilastir(H,s,t,kapasite_kwh=p25_kap,
+                         soc=p25_soc,rezerv=p25_rez,kutle_kg=arac.kutle_kg,
+                         istasyonlar=stations,baz_yol=r['eko']['yol'],model='sabit',
+                         baglanti_dk=p25_baglanti,azami_istasyon=5,
+                         on_hesaplanmis_soc=r['soc_opt'],
+                         direkt_alternatifler=({'tur':'en_hizli','uygun':r['hizli']['uygun'],
+                                                 'yol':r['hizli']['yol'],
+                                                 'varis_soc_yuzde':r['hizli']['varis_soc']},
+                                                {'tur':'eko','uygun':r['eko']['uygun'],
+                                                 'yol':r['eko']['yol'],
+                                                 'varis_soc_yuzde':r['eko']['varis_soc']}))
+                    p=sarj_modeli_degistir(p,p25_kap,model=p25_model,baglanti_dk=p25_baglanti)
+                    ist_ozet=[(a.kod,getattr(a,'durum','SENTETIK_DEMO'),
+                                getattr(a,'mesafe_m',None)) for a in stations]
+                st.session_state['p25_rapor']=(p25_anahtar,r,p,ist_ozet)
+            except Exception as exc:
+                st.error('Senaryo hesabı tamamlanamadı: '+str(exc))
+    p25_result=st.session_state.get('p25_rapor')
+    if p25_result:
+        son_anahtar,r,plan,ist_ozet=p25_result
+        if son_anahtar!=p25_anahtar:
+            st.info('Ayarlar veya güzergâh değişti. Güncel değerlerle tekrar hesapla.')
+        else:
+            e,h,opt=r['eko'],r['hizli'],r['soc_opt']
+            x1,x2,x3=st.columns(3)
+            x1.metric('Ekonomik rota, enerji',f"{e['enerji_wh']:.1f} Wh")
+            x2.metric('Ekonomik rota, süre',f"{e['sure_dk']:.2f} dk")
+            x3.metric('SoC-farkında rota','Uygun' if opt['durum']=='UYGUN' else 'Bulunamadı')
+            st.write('En hızlı rota:', 'Uygun' if h['uygun'] else 'Rezerv ihlali',
+                     '· Ekonomik rota:', 'Uygun' if e['uygun'] else 'Rezerv ihlali')
+            if opt['durum']=='UYGUN':
+                st.write(f"SoC-optimum varış: **%{opt['varis_soc_yuzde']:.3f}** · "
+                         f"Süre: **{opt['sure_dk']:.2f} dk** · Ekonomik yol ile aynı: "
+                         f"**{'Evet' if opt['eko_yoluyla_ayni'] else 'Hayır'}**")
+                if opt['marj_durumu']=='SINIRDA_50WH_ALTI':
+                    st.warning(f"En düşük SoC'nin rezerv üzerinde kalan marjı: "
+                               f"{opt['rezerv_marji_wh']:.2f} Wh. Bu, gerçek sürüşte güvenli marj kanıtı değildir.")
+                prof=soc_profil_noktalari(p25_graf(ad,sigma,p25_arac,p25_kap,p25_trafik),
+                    opt['yol'],kapasite_kwh=p25_kap,baslangic_soc=p25_soc,rezerv_soc=p25_rez)
+                st.line_chart(pd.DataFrame(prof).set_index('Mesafe (km)')[['SoC (%)','Rezerv (%)']])
+                st.caption('SoC çizgisi yalnızca yol düğümleri sonunda hesaplandı; '
+                           'kenar içi en düşük doluluk gösterilmiyor.')
+                st.markdown('**Enerji belirsizliğine karşı SoC dayanıklılığı**')
+                stres=rota_soc_dayaniklilik(p25_graf(ad,sigma,p25_arac,p25_kap,p25_trafik),
+                    opt['yol'],kapasite_kwh=p25_kap,baslangic_soc=p25_soc,rezerv_soc=p25_rez)
+                st.dataframe(pd.DataFrame(stres),hide_index=True,use_container_width=True)
+                if any(x['durum']!='UYGUN' for x in stres[1:]):
+                    st.warning('Nominal rota uygun, ancak keşifsel muhafazakâr enerji senaryolarının '
+                               'bazılarında rezerv ihlal ediliyor. Gerçek yol güvenliği kanıtlanmış değildir.')
+                st.caption('Enerji sapmaları (+%10/+%20 tüketim, azaltılmış rejenerasyon) '
+                           'ölçülmüş hata aralığı değil, keşifsel stres senaryosudur.')
+            st.markdown('**Tek şarj duraklı aday planı**')
+            adlandirma={'DIREKT_UYGUN':'Şarjsız rota uygun',
+             'SARJLI_ADAY_SURE_AVANTAJLI':'Şarjlı aday incelenen şarjsız yollardan kısa',
+             'YALNIZ_SARJLI_ADAY':'Yalnız şarjlı aday bulundu',
+             'ROTA_BULUNAMADI':'Verilen istasyonlarla uygulanabilir yol bulunamadı'}
+            st.write('Değerlendirme:',adlandirma.get(plan['durum'],plan['durum']),
+                     '· Denenen şarj hedefi sayısı:',plan['denenen_hedef_sayisi'])
+            secim=plan['secim']
+            if secim:
+                if plan['direkt']['uygun']:
+                    delta_dk=secim['toplam_dakika']-plan['direkt']['sure_dk']
+                    if delta_dk >= -1e-8:
+                        st.info(f'Bilinen şarjsız uygulanabilir rota {plan["direkt"]["sure_dk"]:.2f} dk; '
+                                f'bu şarjlı aday +{max(0.,delta_dk):.2f} dk daha uzun. '
+                                'Şarj eklemek bu karşılaştırmada gerekli/avantajlı değil.')
+                    else:
+                        st.info(f'Şarjlı aday, incelenen şarjsız adaydan {-delta_dk:.2f} dk kısa. '
+                                'Bu küresel en hızlı rota kanıtı değildir.')
+                if secim['kaynak'].startswith('SENTETIK'):
+                    st.warning('Gösterilen şarj noktası SENTETİKTİR. Gerçekte bir istasyon bulunduğu anlamına gelmez.')
+                else:
+                    st.warning('OSM istasyon konumu doğrulanmamış adaydır; erişim, soket ve müsaitlik teyidi gerekir.')
+                y1,y2,y3=st.columns(3)
+                y1.metric('Şarjlı aday, toplam',f"{secim['toplam_dakika']:.2f} dk")
+                y2.metric('Şarj süresi',f"{secim['sarj_dakika']:.2f} dk")
+                y3.metric('Şarj sonrası hedef SoC',f"%{secim['sarj_hedef_soc']:.1f}")
+                st.caption(f"Aday kimliği: {secim['istasyon']} · Yol süresi: "
+                           f"{secim['yol_dakika']:.2f} dk · Hedefe varış: "
+                           f"%{secim['hedefe_varis_soc']:.2f} · "
+                           'Sabit/örnek şarj eğrisi, tek durak ve enerji-optimum bacaklar kullanılır.')
+                # Aynı seçilmiş bacak ve hedef SoC üzerinden şarj eğrisi etkisi.
+                # Rota yeniden optimize edilmez; yalnız süre karşılaştırılır.
+                st.markdown('**Aynı şarj hedefi için süre karşılaştırması**')
+                sarj_karsilastirma=[]
+                for kars_model in ('sabit','kademeli'):
+                    model_dk=sarj_suresi_dk(p25_kap,secim['istasyona_varis_soc'],
+                        secim['sarj_hedef_soc'],secim['sarj_gucu_kw'],
+                        model=kars_model,baglanti_dk=p25_baglanti)
+                    sarj_karsilastirma.append({'Şarj modeli':kars_model,
+                        'Şarj süresi (dk)':round(model_dk,3),
+                        'Toplam aday süresi (dk)':round(secim['yol_dakika']+model_dk,3)})
+                st.dataframe(pd.DataFrame(sarj_karsilastirma),hide_index=True,
+                             use_container_width=True)
+                if abs(sarj_karsilastirma[0]['Şarj süresi (dk)']-
+                       sarj_karsilastirma[1]['Şarj süresi (dk)'])<1e-6:
+                    st.caption('Bu şarj aralığında model güç azaltma eşikleri aşılmadığı '
+                               'için iki senaryo aynı süreyi üretiyor.')
+            elif not p25_csv and not p25_demo:
+                st.info('OSM şarj adayı bulunamadı. OSM sorgusu yapabilir, CSV ekleyebilir '
+                        'veya sentetik istasyon demosunu açabilirsin.')
+            # Karşılaştırma haritası hem doğrudan hem şarjlı aday yollarını gösterir.
+            import folium
+            from evroute.pilot_servis import geometri_yolu
+            H=p25_graf(ad,sigma,p25_arac,p25_kap,p25_trafik)
+            konum=[float(H.nodes[s]['enlem']),float(H.nodes[s]['boylam'])]
+            harita=folium.Map(location=konum,zoom_start=12,tiles='OpenStreetMap')
+            for yol,color,ad_r in ((e['yol'],'green','Ekonomik'),
+                         (opt.get('yol') if opt['durum']=='UYGUN' else None,'purple','SoC-optimum'),
+                         (secim['rota1'] if secim else None,'orange','Şarj öncesi'),
+                         (secim['rota2'] if secim else None,'blue','Şarj sonrası')):
+                if yol:
+                    folium.PolyLine(geometri_yolu(H,yol,geometri_indeksi(ad)),
+                          color=color,weight=5,tooltip=ad_r).add_to(harita)
+            if secim:
+                n=secim['istasyon_dugumu']
+                folium.Marker([float(H.nodes[n]['enlem']),float(H.nodes[n]['boylam'])],
+                    tooltip='Şarj adayı (yola eşleştirilmiş konum)',
+                    icon=folium.Icon(color='orange',icon='flash')).add_to(harita)
+            st_folium(harita,height=400,returned_objects=[],
+                 key='p25_map_'+hashlib.sha256(str(p25_anahtar).encode()).hexdigest()[:12])
+            if ist_ozet:
+                st.dataframe(pd.DataFrame(ist_ozet,columns=['İstasyon kimliği','OSM durumu','Yola uzaklık (m)']),
+                             hide_index=True,use_container_width=True)
+            st.caption('Şarj adayı sonucu gerçek servis/müsaitlik veya küresel en hızlı rota garantisi değildir.')
