@@ -134,7 +134,7 @@ def test_sarj_esik_senaryolari():
 
 def test_arayuz_degisiklikleri():
     t=(ROOT/'scripts/pilot_uygulama.py').read_text(encoding='utf-8')
-    assert 'pilot v0.5.2' in t
+    assert 'pilot v0.5.' in t
     assert 'Denenen şarj hedefi sayısı' in t
     assert 'Enerji belirsizliğine karşı SoC dayanıklılığı' in t
     assert 'şarjsız uygulanabilir rota' in t

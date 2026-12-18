@@ -1,4 +1,4 @@
-"""EV-EcoRouting Streamlit v0.5.2 — model tabanlı rota karşılaştırma pilotu.
+"""EV-EcoRouting Streamlit v0.5.5 — model tabanlı rota karşılaştırma pilotu.
 
 Başlat: python -m streamlit run scripts/pilot_uygulama.py
 Mevcut graf/pickle/enerji motoru değiştirilmez; P0.5 ana model kararı bekleniyor.
@@ -388,10 +388,10 @@ with sek_uyari:
 - **Geliştirilmekte olanlar:** Gerçek istasyon uygunluğu ve güç eğrileri, doğrulanmış araç tüketimi, dur-kalk ve genişletilmiş İstanbul ağı.
 ''')
 
-st.caption('EV-EcoRouting pilot v0.5.2 · Hesaplama yerel; harita altlığı ve isteğe bağlı OSM istasyon sorgusu internet ister.')
+st.caption('EV-EcoRouting pilot v0.5.5 · Hesaplama yerel; harita altlığı ve isteğe bağlı OSM istasyon sorgusu internet ister.')
 
 
-# P2.5: bağımsız senaryo sekmesi; ana referans rotalara dokunmaz.
+# pilot v0.5.3 -> v0.5.4: bağımsız senaryo sekmesi; ana referans rotalara dokunmaz.
 with sek_p24:
     import hashlib
     from evroute.p2_4_entegrasyon import (KAPASITELER, TRAFIK, arac_olustur,
@@ -399,6 +399,12 @@ with sek_p24:
     from evroute.p2_5_sarj_karar import (sarj_ve_direkt_karsilastir,
          sentetik_demo_istasyonu, soc_profil_noktalari,sarj_modeli_degistir, sarj_suresi_dk)
     from evroute.p2_6_saglamlik import rota_soc_dayaniklilik
+    from evroute.p2_7_robust_plan import (stres_altinda_yeniden_rota,
+         sarjli_aday_stres_kontrol, istasyon_csv_kalite)
+    from evroute.p2_8_zaman_soc import soc_en_hizli_rota
+    from evroute.p2_8_karsilastirma import (iki_hedef_stres_karsilastir,
+         sarj_alternatiflerini_streste_sec)
+    from evroute.p2_9_karsilastirma import uc_hedef_stres_karsilastir
     st.subheader('Araç, SoC, trafik ve şarj durağı senaryoları')
     st.warning('Bu sekme araştırma prototipidir: canlı trafik, gerçek Togg/Tesla verimleri '
                'veya istasyon müsaitliği sağlamaz. Kullanılabilir kapasite ve şarj eğrisi varsayımsaldır.')
@@ -455,6 +461,15 @@ with sek_p24:
     elif p25_path.exists():
         p25_csv=p25_path.read_text(encoding='utf-8-sig')
     else:p25_csv=None
+    if p25_csv:
+        try:
+            audit=istasyon_csv_kalite(p25_csv)
+            st.caption(f"İstasyon CSV metadata: {audit['kayit']} kayıt · "
+                       f"{audit['tum_taglar_mevcut']} kayıtta konum/erişim/CCS2/güç etiketleri tam · "
+                       f"{audit['eski_snapshot']} kayıt 180 günden eski. "
+                       'Etiket varlığı gerçek istasyon erişimini/müsaitliğini kanıtlamaz.')
+        except ValueError as exc:
+            st.warning(f'İstasyon CSV kalite bilgisi okunamadı: {exc}')
     p25_imza=hashlib.sha256(p25_csv.encode('utf-8')).hexdigest() if p25_csv else ''
     p25_anahtar=(ad,sigma,s,t,p25_arac,p25_kap,p25_trafik,p25_soc,
                  p25_rez,p25_model,p25_baglanti,p25_demo,p25_imza)
@@ -527,6 +542,124 @@ with sek_p24:
                                'bazılarında rezerv ihlal ediliyor. Gerçek yol güvenliği kanıtlanmış değildir.')
                 st.caption('Enerji sapmaları (+%10/+%20 tüketim, azaltılmış rejenerasyon) '
                            'ölçülmüş hata aralığı değil, keşifsel stres senaryosudur.')
+            st.markdown('**🛡️ Stres altında yeniden rota ve şarj planı kontrolü (P2.7)**')
+            st.caption('Burada enerji sapması biliniyor varsayılarak aynı başlangıç–hedef için '
+                       'SoC araması yeniden çalıştırılır. Gerçek yol güvenliği garantisi değildir.')
+            if st.button('Stres altında yeniden rota ara ve şarj adayını denetle',key='p27_hesapla'):
+                try:
+                    with st.spinner('Nominal, %10 ve %20 sapmada SoC-optimum yollar aranıyor…'):
+                        Hg=p25_graf(ad,sigma,p25_arac,p25_kap,p25_trafik)
+                        arac=p25_arac_obj=arac_olustur(p25_arac,p25_kap)
+                        robust=stres_altinda_yeniden_rota(Hg,s,t,kapasite_kwh=p25_kap,
+                            baslangic_soc=p25_soc,rezerv_soc=p25_rez,kutle_kg=arac.kutle_kg,
+                            nominal_sonuc=opt,yollar_dahil=True)
+                        charge=sarjli_aday_stres_kontrol(Hg,plan['secim'],kapasite_kwh=p25_kap,
+                            baslangic_soc=p25_soc,rezerv_soc=p25_rez,model=p25_model,
+                            baglanti_dk=p25_baglanti) if plan['secim'] else ()
+                        st.session_state['p27_rapor']=(p25_anahtar,robust,charge)
+                except Exception as exc:
+                    st.error('P2.7 stres kontrolü tamamlanamadı: '+str(exc))
+            p27_rapor=st.session_state.get('p27_rapor')
+            p27_goster=None
+            if p27_rapor and p27_rapor[0]==p25_anahtar:
+                _,robust,charge=p27_rapor
+                p27_goster=robust
+                p27_rows=[]
+                for z in robust['sonuclar']:
+                    p27_rows.append({'Enerji sapması (%)':z['sapma_yuzde'],
+                        'Eski yol uygun':z['nominal_yol_streste_uygun'],
+                        'Yeni yol uygun':z['yeniden_opt_uygun'],
+                        'Yol değişti':z['nominal_yoldan_farkli'],
+                        'Yeni yol min. rezerv marjı (Wh)':z['yeniden_opt_rezerv_marji_wh'],
+                        'Yeni yol süresi (dk)':z['yeniden_opt_sure_dk']})
+                st.dataframe(pd.DataFrame(p27_rows),hide_index=True,use_container_width=True)
+                p27_son=robust['sonuclar'][-1]
+                if p27_son['yeniden_yol_kurtardi']:
+                    st.info('Eski yol stres altında rezervi ihlal ediyor; yeniden arama '
+                            'bu senaryoda başka bir SoC-uygun yol buldu.')
+                elif not p27_son['yeniden_opt_uygun']:
+                    st.warning('Bu stres senaryosunda şarjsız SoC-uygun yol bulunamadı. '
+                               'Bu, gerçek ulaşımın olanaksızlığı kanıtı değildir.')
+                if charge:
+                    st.markdown('**Aynı tek şarj durağı ve hedef SoC altında dayanıklılık**')
+                    st.dataframe(pd.DataFrame([{'Enerji sapması (%)':x['sapma_yuzde'],
+                        'İlk bacak uygun':x['sarj_oncesi_uygun'],
+                        'İkinci bacak uygun':x['sarj_sonrasi_uygun'],
+                        'Plan uygun':x['uygun'],
+                        'Güncel şarj süresi (dk)':x['sarj_dk'],
+                        'Toplam süre (dk)':x['toplam_dk']} for x in charge]),
+                        hide_index=True,use_container_width=True)
+                    st.caption('İstasyon yeri ve şarj hedefi sabit tutulur; daha düşük varış '
+                               'SoC’si şarj süresini uzatabilir. Şarj kuyruğu/erişim hesaba katılmaz.')
+            st.markdown('**⏱️ SoC kısıtlı en hızlı rota — A* (P2.9)**')
+            st.caption('Normal en hızlı yol yalnızca SoC bakımından kontrol ediliyordu. '
+                       'Bu arama, rezervi koruyan yollar arasında süresi en kısa olanı bulur. '
+                       'P2.9 ters-Dijkstra zaman alt sınırı ve doğrulanmış enerji-uygun yol üst sınırı kullanır. '
+                       'Düğüm-sonu SoC ve pozitif kenar süresi varsayılır; şarjsızdır.')
+            if st.button('En hızlı SoC-uygun yolu ve stresli şarj adaylarını hesapla',
+                         key='p28_hesapla'):
+                try:
+                    with st.spinner('Zaman-optimum SoC rotaları ve şarj adayları karşılaştırılıyor…'):
+                        H28=p25_graf(ad,sigma,p25_arac,p25_kap,p25_trafik)
+                        arac28=arac_olustur(p25_arac,p25_kap)
+                        p28=uc_hedef_stres_karsilastir(H28,s,t,
+                            kapasite_kwh=p25_kap,baslangic_soc=p25_soc,
+                            rezerv_soc=p25_rez,kutle_kg=arac28.kutle_kg,
+                            enerji_nominal=opt)
+                        p28_sarj=sarj_alternatiflerini_streste_sec(
+                            H28,plan.get('alternatifler',()),kapasite_kwh=p25_kap,
+                            baslangic_soc=p25_soc,rezerv_soc=p25_rez,
+                            model=p25_model,baglanti_dk=p25_baglanti)
+                        st.session_state['p28_rapor']=(p25_anahtar,'P2.9',p28,p28_sarj)
+                except Exception as exc:
+                    st.error('P2.9 A* hesabı tamamlanamadı: '+str(exc))
+            p28_goster=None
+            p28_rapor=st.session_state.get('p28_rapor')
+            if p28_rapor and len(p28_rapor)==4 and p28_rapor[0]==p25_anahtar and p28_rapor[1]=='P2.9':
+                _,_,p28_data,p28_sarj=p28_rapor
+                p28_goster=p28_data
+                st.dataframe(pd.DataFrame([{
+                    'Enerji sapması (%)':r28['sapma_yuzde'],
+                    'En hızlı SoC durumu':r28['hizli_durum'],
+                    'En hızlı SoC rota (dk)':r28['hizli_dk'],
+                    'Enerji-optimum rota (dk)':r28['enerji_dk'],
+                    'Kazanılan süre (dk)':r28['kazanilan_dakika'],
+                    'Hız için ek batarya kaybı (Wh)':r28.get('ek_batarya_kaybi_wh'),
+                    'Dakika başına ek Wh':r28.get('dakika_basina_ek_wh'),
+                    'En hızlı rota min. rezerv marjı (Wh)':r28['hizli_marj_wh'],
+                    'Aranan etiket':r28['hizli_etiket_sayisi'],
+                    'Genişletilen etiket':r28.get('hizli_ziyaret_edilen'),
+                    'Optimumluk kanıtı':r28.get('hizli_kanit'),
+                    'Optimum kanıtlandı':r28.get('hizli_optimal_kanitli')
+                } for r28 in p28_data['sonuclar']]),
+                    hide_index=True,use_container_width=True)
+                if any(r28['hizli_durum']=='LIMIT_ASILDI' for r28 in p28_data['sonuclar']):
+                    st.warning('Bazı koşullarda arama bütçesi aşıldı. '
+                               'Bu koşullar için uygun rota yok veya zaman optimumu '
+                               'sonucu çıkarmıyoruz.')
+                else:
+                    one28=p28_data['sonuclar'][0]
+                    if one28['hizli_durum']=='UYGUN' and one28['kazanilan_dakika'] is not None:
+                        st.info(f'Nominal koşulda SoC-uygun en hızlı rota, '
+                                f'enerji-optimum rotadan {max(0.,one28["kazanilan_dakika"]):.2f} dk '
+                                'daha hızlı. Aynı araç ve enerji varsayımları kullanıldı.')
+                if plan.get('alternatifler'):
+                    st.markdown('**Önceden bulunan tek durak adaylarının stres altında yeniden sıralanması**')
+                    st.dataframe(pd.DataFrame([{
+                        'Enerji sapması (%)':rr['sapma_yuzde'],
+                        'İncelenen aday':rr['aday_sayisi'],
+                        'Uygun kalan aday':rr['uygun_aday_sayisi'],
+                        'Seçilen istasyon':rr['secim_istasyon'],
+                        'Şarj hedef SoC (%)':rr['secim_sarj_hedef_soc'],
+                        'Toplam süre (dk)':rr['secim_toplam_dk']
+                    } for rr in p28_sarj]),hide_index=True,use_container_width=True)
+                    st.caption('Burada YENİ şarj bacakları ve istasyonlar aranmıyor; '
+                               'önceden bulunan adaylar aynı rota ve şarj hedefleriyle '
+                               'yeniden simüle edilip sıralanıyor. Küresel en hızlı '
+                               'şarjlı rota ve gerçek istasyon doğrulaması değildir.')
+                st.caption('P2.9 A* şarjsız zaman-optimum araması yalnızca mevcut '
+                           'deneysel enerji grafında tamlık iddiası taşır; etiket '
+                           'limiti aşılırsa sonuç eksiktir.')
             st.markdown('**Tek şarj duraklı aday planı**')
             adlandirma={'DIREKT_UYGUN':'Şarjsız rota uygun',
              'SARJLI_ADAY_SURE_AVANTAJLI':'Şarjlı aday incelenen şarjsız yollardan kısa',
@@ -583,10 +716,16 @@ with sek_p24:
             H=p25_graf(ad,sigma,p25_arac,p25_kap,p25_trafik)
             konum=[float(H.nodes[s]['enlem']),float(H.nodes[s]['boylam'])]
             harita=folium.Map(location=konum,zoom_start=12,tiles='OpenStreetMap')
+            p27_robust_yol=(p27_goster['yollar'].get(0.2)
+                              if p27_goster else None)
+            p28_hizli_yol=(p28_goster['hizli_yollar'].get(0.)
+                             if p28_goster else None)
             for yol,color,ad_r in ((e['yol'],'green','Ekonomik'),
                          (opt.get('yol') if opt['durum']=='UYGUN' else None,'purple','SoC-optimum'),
                          (secim['rota1'] if secim else None,'orange','Şarj öncesi'),
-                         (secim['rota2'] if secim else None,'blue','Şarj sonrası')):
+                         (secim['rota2'] if secim else None,'blue','Şarj sonrası'),
+                         (p27_robust_yol,'black','%20 stres - yeniden SoC-optimum'),
+                         (p28_hizli_yol,'darkred','SoC-uygun en hızlı (P2.9 A*)')):
                 if yol:
                     folium.PolyLine(geometri_yolu(H,yol,geometri_indeksi(ad)),
                           color=color,weight=5,tooltip=ad_r).add_to(harita)
