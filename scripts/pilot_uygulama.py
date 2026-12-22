@@ -22,7 +22,8 @@ from streamlit_folium import st_folium
 
 from evroute.kenar_profili import ham_geometri_indeksi
 from evroute.istanbul_kapsam import veri_hazir, sigma_secenekleri, konum_cifti, sehir_ornekleri, konum_esle
-from evroute.pilot_dengeli import dengeli_rota_hesapla
+from evroute.hizli_rota_motoru import HizliRotaMotoru
+from evroute.hizli_dengeli import hizli_dengeli_rota
 from evroute.rota_motoru import RotaMotoru
 from evroute.pilot_yon_secimi import ters_ornek_indeksi
 from evroute.pilot_servis import (ADLAR, SIGMALAR, DugumIndeksi,
@@ -33,7 +34,7 @@ from evroute.pilot_gorseller import (
     harita_ciz, od_etiketleri, odak_rota_kodu, secili_rota_ozeti, rota_dugum_satirlari,
     sade_nokta_adi)
 
-st.set_page_config(page_title='EV-EcoRouting | İstanbul v0.12.1', page_icon='⚡', layout='wide')
+st.set_page_config(page_title='EV-EcoRouting | İstanbul v0.12.2', page_icon='⚡', layout='wide')
 
 @st.cache_resource(show_spinner='Enerji grafları yükleniyor…')
 def yukle(ad: str, sigma: int):
@@ -60,7 +61,7 @@ def hazir_senaryolar(ad):
 
 @st.cache_resource(show_spinner=False)
 def hazir_rota_motoru(ad,sigma):
-    return RotaMotoru(yukle(ad,sigma))
+    return (HizliRotaMotoru if ad=='istanbul' else RotaMotoru)(yukle(ad,sigma))
 
 @st.cache_data(show_spinner=False, max_entries=100)
 def hesapla(ad: str, sigma: int, s, t, geometri: bool):
@@ -76,9 +77,14 @@ def oracle_hesapla(ad: str, sigma: int, s, t, yol: tuple, tam=True):
 
 
 @st.cache_data(show_spinner=False, max_entries=40)
-def dengeli_hesapla(ad: str, sigma: int, s, t):
+def dengeli_hesapla(ad: str, sigma: int, s, t, geometri=True):
+    idx=geometri_indeksi(ad) if geometri else None
+    if ad=='istanbul':
+        return hizli_dengeli_rota(yukle(ad,sigma),s,t,hazir_rota_motoru(ad,sigma),idx,
+                                 temel=hesapla(ad,sigma,s,t,geometri)['rotalar'])
+    from evroute.pilot_dengeli import dengeli_rota_hesapla
     return dengeli_rota_hesapla(
-        yukle(ad, sigma), s, t, geometri_indeksi(ad),
+        yukle(ad, sigma), s, t, idx,
         en_fazla_etiket=25_000, zaman_siniri_s=30.0)
 
 
@@ -110,7 +116,7 @@ if not uygun_ilceler:
     st.error('Pilot yol ağı verileri bulunamadı. Önce veri dosyalarını hazırlayın.')
     st.stop()
 def ilce_degisti():
-    for k in ('pilot_son_secim','pilot_son_etiketler','pilot_son_oracle','p24_rapor','kolay_sonuc'):
+    for k in ('pilot_son_secim','pilot_son_etiketler','pilot_son_oracle','p24_rapor','kolay_sonuc','kolay_graf_motor'):
         st.session_state.pop(k,None)
     st.session_state['pilot_ters_yon']=False
     st.session_state.pop('pilot_ornek_senaryo',None)
@@ -250,8 +256,10 @@ with st.sidebar:
     yon_degisim_istegi = st.session_state.pop('pilot_yon_hesapla', False)
     hesapla_basildi = st.button('Rotaları hesapla', type='primary', use_container_width=True)
     goster = hesapla_basildi or yon_degisim_istegi
+    detay_geometri = st.checkbox('Ayrıntılı yol çizimi (daha yavaş)', value=False,
+                                help='Kapalıyken rota düğümleri çizilir; hesaplanan yol ve maliyet değişmez.') if ad=='istanbul' else True
     iste_pareto = st.checkbox('Dengeli rotayı hesapla (deneysel)', value=False,
-                             help='İki amaçlı Pareto kümesinden dengeli seçenek seçilir. Sınır aşılırsa rota gösterilmez.')
+                             help='İstanbul: hızlı ağırlıklı adaylar; pilot ilçeler: tam Pareto araması.')
     st.caption('Batarya ve şarj seçenekleri için 🔋 Batarya ve SoC sekmesini açın.')
 
 if goster:
@@ -274,7 +282,7 @@ gorunen_baslangic, gorunen_hedef = st.session_state.get(
 try:
     G = yukle(ad, sigma)
     with st.spinner('Rotalar hesaplanıyor…'):
-        sonuc = hesapla(ad, sigma, s, t, True)
+        sonuc = hesapla(ad, sigma, s, t, detay_geometri)
     if (sonuc.get('baslangic'), sonuc.get('hedef')) != (s, t):
         st.error('Hesaplanan güzergâhın başlangıç ve varış düğümleri seçiminizle uyuşmuyor.')
         st.stop()
@@ -291,8 +299,8 @@ yon_etiketi_alani.caption(
 if iste_pareto:
     try:
         with st.spinner('Dengeli rota ve Pareto kümesi doğrulanıyor…'):
-            pareto_bilgi = dengeli_hesapla(ad, sigma, s, t)
-        if pareto_bilgi['durum'] == 'DOGRULANDI':
+            pareto_bilgi = dengeli_hesapla(ad, sigma, s, t, detay_geometri)
+        if pareto_bilgi['durum'] == 'DOGRULANDI' or pareto_bilgi['durum']=='HIZLI_ADAY':
             sonuc = {**sonuc, 'rotalar': {**sonuc['rotalar'],
                                         'denge': pareto_bilgi['rota']}}
         else:
@@ -334,7 +342,7 @@ with sol:
               key=f'pilot_v04_{s}_{t}_{sigma}_{oncelik}')
     st.caption('Kırmızı: en hızlı · Gri kesikli: en kısa · Yeşil: en ekonomik'
                + (' · Mor: dengeli.' if 'denge' in routes else '.')
-               + ' Çizimler OpenStreetMap geometrilerini izler.')
+               + (' Çizimler OpenStreetMap geometrilerini izler.' if detay_geometri else ' Hızlı çizim: yol düğümleri arası doğrular.'))
 with sag:
     st.subheader('Seçilen rota')
     odak = odak_rota_kodu(oncelik)
@@ -351,8 +359,8 @@ with sag:
     k3, k4 = st.columns(2)
     k3.metric('Enerji (Wh/km)', f"{secili['wh_km']:.1f}")
     k4.metric('En yüksek eğim', f"%{secili['max_egim_yuzde']:.1f}")
-    ziyaret_etiketi = 'Pareto aramasında genişleyen etiket' if odak=='denge' else 'A* tarafından incelenen düğüm'
-    st.caption(f"Geri kazanım hesaplanan kenar: {secili['negatif_kenar']} · {ziyaret_etiketi}: {secili['ziyaret_edilen']:,}")
+    ziyaret_etiketi = 'Erişilen düğüm (CSR Dijkstra)' if ad=='istanbul' else ('Pareto aramasında genişleyen etiket' if odak=='denge' else 'A* tarafından incelenen düğüm')
+    st.caption(f"Geri kazanım hesaplanan kenar: {secili['negatif_kenar']}" + ('' if ad=='istanbul' and odak=='denge' else f" · {ziyaret_etiketi}: {secili['ziyaret_edilen']:,}"))
     st.caption(f"Yükseklik verisi: {'Ham DEM' if sigma==0 else f'{sigma} m yumuşatma'} · Model: uç-nokta")
     with st.expander('Teknik düğüm kimlikleri'):
         st.code(f'Başlangıç: {s}\nHedef: {t}')
@@ -360,6 +368,10 @@ with sag:
 
 st.subheader('Temel rota karşılaştırması')
 st.caption('Referans araç · Serbest akış · Batarya rezervi ve kavşak beklemesi hariç.')
+if ad=='istanbul':
+    st.caption('Temel rotalar: yönlü CSR Dijkstra (enerji potansiyelle düzeltilir). A* ve Bellman-Ford algoritma kontrolünde korunur.')
+    if 'denge' in routes:
+        st.caption('Dengeli: ağırlıklı adaylardan seçilen zaman–enerji uzlaşması; tam Pareto garantisi yok.')
 if tuple(routes['kisa']['yol']) == tuple(routes['eko']['yol']):
     st.caption('En kısa ve en ekonomik rota bu sorguda aynı güzergâhı kullanıyor.')
 tablo = pd.DataFrame(karsilastirma_satirlari(sonuc))
@@ -385,13 +397,13 @@ with sek_graf:
     st.caption('Eğrinin aşağı indiği bölümlerde model net enerji geri kazanımı hesaplar. Bataryanın doluluk sınırı bu hesapta yoktur.')
 
 with sek_pareto:
-    if pareto_bilgi and pareto_bilgi['durum'] == 'DOGRULANDI':
-        st.metric('Doğrulanan Pareto seçenekleri', pareto_bilgi['pareto_adet'])
+    if pareto_bilgi and (pareto_bilgi['durum'] == 'DOGRULANDI' or pareto_bilgi['durum']=='HIZLI_ADAY'):
+        st.metric('Bulunan baskın olmayan adaylar' if ad=='istanbul' else 'Doğrulanan Pareto seçenekleri', pareto_bilgi['pareto_adet'])
         p1, p2 = st.columns(2)
         p1.metric('Dengeli rotanın enerji farkı', f"{pareto_bilgi['dengeli_tasarruf_wh']:.1f} Wh")
         p2.metric('En hızlıya göre ek süre', f"{pareto_bilgi['dengeli_ek_sure_dk']*60:.1f} sn")
         if pareto_bilgi['tek_secenek']:
-            st.info('Bu başlangıç ve hedef için Pareto kümesinde tek seçenek var. '
+            st.info(('Hızlı aday havuzunda tek seçenek var. ' if ad=='istanbul' else 'Bu başlangıç ve hedef için Pareto kümesinde tek seçenek var. ') +
                     'Dengeli, en hızlı ve en ekonomik rota aynı olabilir.')
         elif tuple(routes['denge']['yol']) in (tuple(routes['hizli']['yol']), tuple(routes['eko']['yol'])):
             st.info('Dengeli seçilen rota, uç seçeneklerden biriyle çakışıyor.')
@@ -399,13 +411,13 @@ with sek_pareto:
         grafik = (alt.Chart(points).mark_circle(size=95).encode(
             x=alt.X('Süre (dk):Q', scale=alt.Scale(zero=False)),
             y=alt.Y('Enerji (Wh):Q', scale=alt.Scale(zero=False)),
-            color=alt.Color('Tür:N', scale=alt.Scale(domain=['Dengeli rota', 'Diğer Pareto rotası'],
+            color=alt.Color('Tür:N', scale=alt.Scale(domain=['Dengeli rota', 'Diğer ağırlıklı aday' if ad=='istanbul' else 'Diğer Pareto rotası'],
                 range=[ROTA_RENKLERI['denge'], '#94A3B8']), title=None),
             tooltip=['Tür:N', alt.Tooltip('Süre (dk):Q', format='.3f'),
                      alt.Tooltip('Enerji (Wh):Q', format='.2f')]
         ).properties(height=330))
         st.altair_chart(grafik, width='stretch')
-        st.caption('Dengeli seçenek, normalize zaman ve enerji pişmanlığını eşit önemseyen '
+        st.caption('İstanbul: en fazla beş ağırlıklı arama ve iki uç optimum; tam Pareto kümesi değil. Normalize edilmiş en büyük zaman/enerji kaybı en küçük aday seçilir.' if ad=='istanbul' else 'Dengeli seçenek, normalize zaman ve enerji pişmanlığını eşit önemseyen '
                    'geçici uzlaşma kuralıyla seçilir; nihai ağırlık tercihi değildir.')
     else:
         st.info('Pareto seçeneklerini görmek için sol taraftan “Dengeli rotayı hesapla” seçimini aç.')
@@ -479,11 +491,11 @@ with sek_uyari:
 - **Model seçimi:** Şimdilik uç-nokta enerji modeli kullanılır. Profil modelleriyle karşılaştırma deneyleri tamamlanmış, ana modelin nihai seçimi yapılmamıştır.
 - **Farklı yükseklik seçenekleri:** Görülen min–maks değerler veri duyarlılığıdır; istatistiksel güven aralığı değildir.
 - **Algoritma kontrolü:** Bellman-Ford eşleşmesi hesaplanan minimumu doğrular; bir elektrikli araçta ölçülen tüketimi değil.
-- **Dengeli rota (deneysel):** Tam Pareto kümesinden seçilir; 25.000 etiket veya 30 saniye sınırı aşılırsa eksik rota gösterilmez. Seçim kuralı danışman onayı bekler.
+- **Dengeli rota (deneysel):** İstanbul’da ağırlıklı maliyet adaylarından seçilir (tam Pareto garantisi yok). Pilot ilçelerde tam Pareto araması 25.000 etiket veya 30 saniye ile sınırlıdır. Seçim kuralı danışman onayı bekler.
 - **Geliştirilmekte olanlar:** Gerçek istasyon uygunluğu ve güç eğrileri, doğrulanmış araç tüketimi, ölçülmüş kavşak süreleri ve saha doğrulaması.
 ''')
 
-st.caption('EV-EcoRouting v0.12.1 · Hesaplama yerel; harita altlığı ve isteğe bağlı OSM istasyon sorgusu internet ister.')
+st.caption('EV-EcoRouting v0.12.2 · Hesaplama yerel; harita altlığı ve isteğe bağlı OSM istasyon sorgusu internet ister.')
 
 
 # pilot v0.5.3 -> v0.5.4: bağımsız senaryo sekmesi; ana referans rotalara dokunmaz.
@@ -493,7 +505,7 @@ with sek_p24:
         @getattr(st,'fragment',lambda f:f)
         def soc_panel():
             kolay_soc_panel(ad=ad, sigma=sigma, kaynak=s, hedef=t, root=ROOT,
-                            graf_yukle=yukle, geometri_al=geometri_indeksi,
+                            graf_yukle=yukle, geometri_al=geometri_indeksi if detay_geometri else lambda _: None,
                             baslangic_adi=gorunen_baslangic, varis_adi=gorunen_hedef,
                             st_folium=st_folium)
         soc_panel()

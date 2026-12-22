@@ -67,7 +67,6 @@ def soc_en_hizli_astar(G,s,t,*,kapasite_kwh=50.,baslangic_soc_yuzde=25.,
     cap=kapasite_kwh*1000.
     floor=cap*rezerv_soc_yuzde/100.
     q0=cap*baslangic_soc_yuzde/100.
-    h=zaman_hazirligi(G,t)
 
     nlabels=0
     npops=0
@@ -94,9 +93,6 @@ def soc_en_hizli_astar(G,s,t,*,kapasite_kwh=50.,baslangic_soc_yuzde=25.,
                 'depolanamayan_rejen_wh':ctrl.toplam_depolanan_rejen_kaybi_wh})
         return out
 
-    if s not in h:
-        return _result('ROTA_YOK',cert='YONLU_ERISILEMEZ')
-
     incumbent=None
     if uygun_referans_yol is not None:
         p=tuple(uygun_referans_yol)
@@ -118,6 +114,9 @@ def soc_en_hizli_astar(G,s,t,*,kapasite_kwh=50.,baslangic_soc_yuzde=25.,
         soc=baslangic_soc_yuzde,reserve=rezerv_soc_yuzde)
     if check.durum=='UYGUN':
         return _result('UYGUN',unconstrained,shortest_t,'KISITSIZ_EN_HIZLI_S0C_UYGUN')
+    h=zaman_hazirligi(G,t)
+    if s not in h:
+        return _result('ROTA_YOK',cert='YONLU_ERISILEMEZ')
     if incumbent is not None and incumbent[0] <= h[s]+1e-7:
         return _result('UYGUN',incumbent[1],incumbent[0],'REFERANS_ALT_SINIRA_ESIT')
 

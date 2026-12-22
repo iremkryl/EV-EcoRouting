@@ -189,8 +189,19 @@ def kolay_soc_panel(*, ad, sigma, kaynak, hedef, root, graf_yukle,
             try:
                 with st.spinner('Uygun yollar aranıyor…'):
                     arac=arac_olustur(arac_kodu,kapasite)
-                    H=dur_kalk_senaryosu_grafi(graf_yukle(ad,sigma),arac,trafik,etkin=etkin)
-                    ana=senaryo_grafi_od(H,kaynak,hedef,arac,soc,rezerv)
+                    senaryo_key=(ad,sigma,arac_kodu,kapasite,trafik,etkin)
+                    once=st.session_state.get('kolay_graf_motor')
+                    if once is not None and once[0]==senaryo_key:
+                        _,H,motor=once
+                    else:
+                        # Tek senaryo tutulur; büyük İstanbul kopyalarını biriktirme.
+                        st.session_state.pop('kolay_graf_motor',None)
+                        del once
+                        H=dur_kalk_senaryosu_grafi(graf_yukle(ad,sigma),arac,trafik,etkin=etkin)
+                        from evroute.hizli_rota_motoru import HizliRotaMotoru
+                        motor=HizliRotaMotoru(H,arac) if ad=='istanbul' else None
+                        st.session_state['kolay_graf_motor']=(senaryo_key,H,motor)
+                    ana=senaryo_grafi_od(H,kaynak,hedef,arac,soc,rezerv,motor=motor)
                     if ana['durum']!='TAMAMLANDI':
                         raise ValueError('Başlangıç ve hedef arasında yönlü yol bulunamadı.')
                     fast=uc_hedef_stres_karsilastir(H,kaynak,hedef,
@@ -303,6 +314,8 @@ def kolay_soc_panel(*, ad, sigma, kaynak, hedef, root, graf_yukle,
             G=graf_yukle(ad,sigma)
             coords=[float(G.nodes[kaynak]['enlem']),float(G.nodes[kaynak]['boylam'])]
             geo=geometri_al(ad)
+            if geo is None:
+                st.caption('Hızlı harita: yol düğümleri arası çizim; rota hesabı değişmez.')
             m=folium.Map(location=coords,zoom_start=12,tiles='OpenStreetMap')
             bounds=[]
             for p,color,ad_p in paths:

@@ -242,8 +242,11 @@ def tek_od_hesapla(G,s,t,*,arac_kodu='referans',kapasite_kwh=50.,baslangic_soc=2
     return senaryo_grafi_od(H,s,t,arac,baslangic_soc,rezerv_soc), H
 
 
-def senaryo_grafi_od(H,s,t,arac,soc,rezerv):
-    motor=RotaMotoru(H,arac=arac)
+def senaryo_grafi_od(H,s,t,arac,soc,rezerv,*,motor=None):
+    if motor is None:
+        motor=RotaMotoru(H,arac=arac)
+    elif motor.G is not H or motor.arac!=arac:
+        raise ValueError('Senaryo motoru farklı graf/araca ait')
     eko=motor.en_ekonomik(s,t)
     hizli=motor.en_hizli(s,t)
     if eko is None or hizli is None:
@@ -256,8 +259,21 @@ def senaryo_grafi_od(H,s,t,arac,soc,rezerv):
                 'sure_dk':sum(H[u][v]['sure_s'] for u,v in zip(yol[:-1],yol[1:]))/60.,
                 'yol':tuple(yol)}
     e=_baz(eko.yol);h=_baz(hizli.yol)
-    opt=soc_en_iyi_rota(H,s,t,baslangic_soc_yuzde=soc,rezerv_soc_yuzde=rezerv,
-                        kapasite_kwh=arac.kullanilabilir_kapasite_kwh,kutle_kg=arac.kutle_kg)
+    # Tam graf doğrulamalı CSR optimumu rezervi koruyor ve doyum kaybı
+    # yaşamıyorsa hiçbir alternatif daha fazla varış şarjı sağlayamaz:
+    # varış = başlangıç - net enerji - depolanamayan rejenerasyon.
+    from evroute.hizli_rota_motoru import HizliRotaMotoru
+    kontrol=yol_soc_kontrolu(H,eko.yol,kullanilabilir_kapasite_kwh=arac.kullanilabilir_kapasite_kwh,
+                            baslangic_soc_yuzde=soc,rezerv_soc_yuzde=rezerv) if isinstance(motor,HizliRotaMotoru) else None
+    if kontrol is not None and kontrol.tamamlandi and kontrol.toplam_depolanan_rejen_kaybi_wh==0:
+        opt={'durum':'UYGUN','yol':tuple(eko.yol),'varis_soc_yuzde':kontrol.varis_soc_yuzde,
+             'en_dusuk_soc_yuzde':kontrol.en_dusuk_soc_yuzde,
+             'depolanamayan_rejen_wh':0.,'model_net_enerji_wh':kontrol.toplam_model_net_enerji_wh,
+             'ziyaret_edilen':eko.ziyaret_edilen,'uyari':'Kısıtsız enerji optimumu rezervi korudu; doyum kaybı yok.',
+             'kanit':'KISITSIZ_ENERJI_OPTIMUMU_SOC_UYGUN'}
+    else:
+        opt=soc_en_iyi_rota(H,s,t,baslangic_soc_yuzde=soc,rezerv_soc_yuzde=rezerv,
+                           kapasite_kwh=arac.kullanilabilir_kapasite_kwh,kutle_kg=arac.kutle_kg)
     if opt['durum']=='UYGUN':
         opt['sure_dk']=sum(H[u][v]['sure_s'] for u,v in zip(opt['yol'][:-1],opt['yol'][1:]))/60.
         opt['eko_yoluyla_ayni']=tuple(opt['yol'])==tuple(eko.yol)
