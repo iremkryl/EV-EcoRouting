@@ -1,6 +1,6 @@
 """Tek İstanbul il ağı: OSM, DEM, enerji, şarj ve gerçek rota kabulü.
 
-Mevcut pilot verilerine dokunmaz. İndirme yalnız --hazirla ile başlar.
+Mevcut pilot verilerine dokunmaz. İndirme yalnız --hazirla veya --sadece-sarj ile başlar.
 """
 from __future__ import annotations
 import argparse
@@ -33,6 +33,23 @@ def atomik_yaz(path, yaz):
             tmp.unlink()
 
 
+def sarj_hazirla(root=ROOT):
+    from shapely import wkt
+    from evroute.istanbul_sarj_indir import indir
+    from evroute.p2_4_entegrasyon import csv_metni
+    root=Path(root)
+    path=root/'data'/'charging'/'istanbul_osm_sarj.csv'
+    if path.exists():
+        print(f'OSM şarj listesi zaten var: {path}',flush=True)
+        return
+    sinir=json.loads((root/'data'/'raw'/'istanbul_il_siniri.json').read_text(encoding='utf-8'))
+    polygon=il_siniri_dogrula(wkt.loads(sinir['wkt']))
+    rows,url=indir(sinir,polygon)
+    atomik_yaz(path,lambda f:f.write_text(csv_metni(rows),encoding='utf-8-sig'))
+    print(f'OSM: {len(rows)} kayıt | {url} | {path}',flush=True)
+    print('Way/relation koordinatları yaklaşıktır; gerçek giriş, güç ve erişim doğrulaması değildir.',flush=True)
+
+
 def hazirla(root=ROOT):
     import osmnx as ox
     from shapely import wkt
@@ -42,7 +59,6 @@ def hazirla(root=ROOT):
     from evroute.enerji_grafi import enerji_ozniteliklerini_ekle
     from evroute.enerji_modeli import REFERANS_ARAC
     from evroute.sentetik_ikiz import varyant_grafi
-    from evroute.p2_4_entegrasyon import osm_kayitlarini_csvye,csv_metni
     import numpy as np
     root=Path(root)
     raw=root/'data'/'raw'/'istanbul_yol_agi.graphml'
@@ -105,14 +121,9 @@ def hazirla(root=ROOT):
     if not sarj.exists():
         print('5/5 — İl genelindeki OSM şarj kayıtları alınıyor',flush=True)
         try:
-            ox.settings.overpass_url = 'https://overpass.private.coffee/api'
-            ox.settings.requests_timeout = 90
-            ox.settings.log_console = True
-            features=ox.features_from_polygon(p,tags={'amenity':'charging_station'})
-            rows=osm_kayitlarini_csvye(features)
-            atomik_yaz(sarj,lambda f:f.write_text(csv_metni(rows),encoding='utf-8-sig'))
+            sarj_hazirla(root)
         except Exception as exc:
-            print(f'OSM şarj listesi hazırlanamadı: {exc}. Rota verileri korunuyor; --hazirla ile yeniden deneyin.',flush=True)
+            print(f'OSM şarj listesi hazırlanamadı: {exc}. Rota verileri korunuyor; --sadece-sarj ile yeniden deneyin.',flush=True)
     print('İstanbul veri hazırlığı tamamlandı; aşağıdaki kabul sonucu esas alınır.',flush=True)
 
 
@@ -173,7 +184,16 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--hazirla',action='store_true')
     ap.add_argument('--sadece-hazirla',action='store_true')
+    ap.add_argument('--sadece-sarj',action='store_true',help='Yalnız OSM şarj listesi; graf ve DEM değiştirilmez.')
     args=ap.parse_args()
+    if args.sadece_sarj:
+        if args.hazirla or args.sadece_hazirla:
+            ap.error('--sadece-sarj tek başına kullanılmalı')
+        try:
+            sarj_hazirla()
+        except Exception as exc:
+            raise SystemExit(f'OSM şarj listesi hazırlanamadı: {exc}. Rota verileri korunuyor.') from None
+        return
     if args.sadece_hazirla and not args.hazirla:ap.error('--sadece-hazirla için --hazirla gerekli')
     if args.hazirla:hazirla()
     if not args.sadece_hazirla:kabul()

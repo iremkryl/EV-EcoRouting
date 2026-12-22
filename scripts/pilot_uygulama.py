@@ -23,6 +23,7 @@ from streamlit_folium import st_folium
 from evroute.kenar_profili import ham_geometri_indeksi
 from evroute.istanbul_kapsam import veri_hazir, sigma_secenekleri, konum_cifti, sehir_ornekleri, konum_esle
 from evroute.pilot_dengeli import dengeli_rota_hesapla
+from evroute.rota_motoru import RotaMotoru
 from evroute.pilot_yon_secimi import ters_ornek_indeksi
 from evroute.pilot_servis import (ADLAR, SIGMALAR, DugumIndeksi,
     ana_bilesen_dugumleri, graf_ac, ornek_odler, rota_hesapla, oracle_dogrula)
@@ -32,7 +33,7 @@ from evroute.pilot_gorseller import (
     harita_ciz, od_etiketleri, odak_rota_kodu, secili_rota_ozeti, rota_dugum_satirlari,
     sade_nokta_adi)
 
-st.set_page_config(page_title='EV-EcoRouting | İstanbul v0.12.0', page_icon='⚡', layout='wide')
+st.set_page_config(page_title='EV-EcoRouting | İstanbul v0.12.1', page_icon='⚡', layout='wide')
 
 @st.cache_resource(show_spinner='Enerji grafları yükleniyor…')
 def yukle(ad: str, sigma: int):
@@ -48,16 +49,30 @@ def scc_ve_indeks(ad: str):
     scc = ana_bilesen_dugumleri(G)
     return scc, DugumIndeksi.olustur(G, None if ad=='istanbul' else scc)
 
+@st.cache_resource(show_spinner=False)
+def hazir_senaryolar(ad):
+    G=yukle(ad,30 if ad=='istanbul' else 0)
+    scc,_=scc_ve_indeks(ad)
+    if ad=='istanbul':
+        examples=sehir_ornekleri(DugumIndeksi.olustur(G,scc))
+        return examples or ornek_odler(G,scc)
+    return ornek_odler(G,scc)
+
+@st.cache_resource(show_spinner=False)
+def hazir_rota_motoru(ad,sigma):
+    return RotaMotoru(yukle(ad,sigma))
+
 @st.cache_data(show_spinner=False, max_entries=100)
 def hesapla(ad: str, sigma: int, s, t, geometri: bool):
     """Harita görünürlüğü ve grafik seçimlerinde A* hesaplarını tekrarlama."""
     G = yukle(ad, sigma)
     idx = geometri_indeksi(ad) if geometri else None
-    return rota_hesapla(G, s, t, idx)
+    return rota_hesapla(G, s, t, idx,motor=hazir_rota_motoru(ad,sigma))
 
-def oracle_hesapla(ad: str, sigma: int, s, t, yol: tuple):
+@st.cache_data(show_spinner=False,max_entries=30)
+def oracle_hesapla(ad: str, sigma: int, s, t, yol: tuple, tam=True):
     from evroute.algoritma_karsilastirma import enerji_algoritmalarini_karsilastir
-    return enerji_algoritmalarini_karsilastir(yukle(ad, sigma), s, t, ekrandaki_yol=yol)
+    return enerji_algoritmalarini_karsilastir(yukle(ad, sigma), s, t, ekrandaki_yol=yol,bellman_ford_dahil=tam)
 
 
 @st.cache_data(show_spinner=False, max_entries=40)
@@ -100,6 +115,7 @@ def ilce_degisti():
     st.session_state['pilot_ters_yon']=False
     st.session_state.pop('pilot_ornek_senaryo',None)
 ad = st.sidebar.selectbox('Çalışma bölgesi', uygun_ilceler,
+        help='Pilot ilçe veya tüm İstanbul yol ağı seçilebilir.',
         format_func=lambda x:{'istanbul':'Tüm İstanbul','uskudar':'Üsküdar','kadikoy':'Kadıköy',
                         'besiktas':'Beşiktaş','kartal':'Kartal'}[x],
         key='pilot_ilce',on_change=ilce_degisti)
@@ -109,9 +125,7 @@ st.caption(f'{ad.title()} · OpenStreetMap yol ağı · Copernicus GLO-30 · '
 try:
     scc, idx = scc_ve_indeks(ad)
     G0 = yukle(ad, 30 if ad=='istanbul' else 0)
-    examples = sehir_ornekleri(DugumIndeksi.olustur(G0,scc)) if ad=='istanbul' else ornek_odler(G0,scc)
-    if ad=='istanbul' and not examples:
-        examples=ornek_odler(G0,scc)
+    examples = hazir_senaryolar(ad)
 except Exception as exc:
     st.error(f'Gerekli pilot graf dosyaları yüklenemedi: {exc}')
     st.code('python scripts\\gercek_enerji_grafi_olustur.py --ad uskudar')
@@ -399,7 +413,7 @@ with sek_pareto:
 with sek_dem:
     if ad=='istanbul':
         st.info('İstanbul genelinde pilot deneylerden seçilen 30 m yumuşatma kullanılıyor. Üç DEM duyarlılık varyantı dört pilot ilçede korunuyor.')
-    else:
+    elif st.checkbox('Üç DEM varyantını karşılaştır',key='dem_karsilastir'):
         st.markdown('**Aynı güzergâh üç farklı yükseklik verisiyle hesaplandı.**')
         try:
             tum = {sm: hesapla(ad, sm, s, t, False) for sm in SIGMALAR}
@@ -419,32 +433,41 @@ with sek_dem:
             st.error(f'DEM varyantları hesaplanamadı: {exc}')
 
 with sek_oracle:
-    st.caption('Aynı temel enerji grafında dört bağımsız arama. Ham enerji Bellman-Ford; diğerleri potansiyelle yeniden ağırlıklandırılmıştır.')
-    if st.button('Ekonomik rotayı Bellman-Ford ile kontrol et ve algoritmaları karşılaştır', key='oracle_v03'):
-        st.session_state.pop('pilot_son_oracle', None)
-        with st.spinner('Dört algoritma ayrı ayrı çalışıyor…'):
-            try:
-                oracle = oracle_hesapla(ad, sigma, s, t, tuple(routes['eko']['yol']))
-                st.session_state['pilot_son_oracle'] = (ad, s, t, sigma, oracle)
-            except Exception as exc:
-                st.error(f'Algoritma doğrulaması başarısız: {exc}')
-    if 'pilot_son_oracle' in st.session_state:
-        ada, sa, ta, sm, oracle = st.session_state['pilot_son_oracle']
-        if (ada, sa, ta, sm) == (ad, s, t, sigma) and 'satirlar' in oracle:
-            if oracle['durum'] == 'DOGRULANDI':
-                st.success('Dört algoritmanın minimum enerji maliyeti ve ekrandaki ekonomik rota uyuşuyor.')
-            elif oracle['durum'] == 'ROTA_YOK':
-                st.info('Dört algoritma da yönlü yol bulamadı.')
-            else:
-                st.error('Algoritma veya ekran maliyeti uyuşmuyor; rota doğrulanmadı.')
-            tablo_alg = pd.DataFrame([{
-                'Algoritma':r['algoritma'], 'Enerji (Wh)':round(r['enerji_wh'],5) if r['enerji_wh'] is not None else None,
-                'Arama (ms)':round(r['sure_ms'],3), 'Düğüm':r['dugum'], 'Düğüm ölçüsü':r['dugum_turu']
-            } for r in oracle['satirlar']])
-            st.dataframe(tablo_alg,hide_index=True,use_container_width=True)
-            st.caption(f"Ortak ön hazırlık: {oracle['hazirlik_ms']:.2f} ms (arama süreleri dışında). "
-                       'Bellman-Ford erişilen düğümleri, diğerleri genişletilen düğümleri sayar. '
-                       'Çift yönlü aramada iki yönün toplamı alınır. Tek çalıştırma süresi donanıma bağlıdır.')
+    @getattr(st,'fragment',lambda f:f)
+    def oracle_panel():
+        st.caption('Ham enerji Bellman-Ford; diğer algoritmalar potansiyelle yeniden ağırlıklandırılmış aynı şehir grafını kullanır.')
+        col1,col2=st.columns(2)
+        with col1:
+            hizli=st.button('Hızlı kontrol (3 algoritma)',key='oracle_hizli')
+        with col2:
+            tam=st.button('Bellman-Ford ile kontrol et (4 algoritma)',key='oracle_v03')
+        st.caption('Tam kontrol tüm erişilebilir ağı tarar; kısa güzergâhlarda bile uzun sürebilir. Hızlı kontrolde Bellman-Ford çalıştırılmaz.')
+        if hizli or tam:
+            st.session_state.pop('pilot_son_oracle',None)
+            with st.spinner('Algoritmalar ayrı ayrı çalışıyor…'):
+                try:
+                    oracle=oracle_hesapla(ad,sigma,s,t,tuple(routes['eko']['yol']),tam)
+                    st.session_state['pilot_son_oracle']=(ad,s,t,sigma,oracle)
+                except Exception as exc:
+                    st.error(f'Algoritma doğrulaması başarısız: {exc}')
+        if 'pilot_son_oracle' in st.session_state:
+            ada,sa,ta,sm,oracle=st.session_state['pilot_son_oracle']
+            if (ada,sa,ta,sm)==(ad,s,t,sigma) and 'satirlar' in oracle:
+                if oracle['durum']=='DOGRULANDI':
+                    st.success('Dört algoritmanın minimum enerji maliyeti ve ekrandaki ekonomik rota uyuşuyor.')
+                elif oracle['durum']=='UC_ALGORITMA_ESIT':
+                    st.success('Üç algoritma ve ekrandaki ekonomik rota uyuşuyor. Bellman-Ford çalıştırılmadı.')
+                elif oracle['durum']=='ROTA_YOK':
+                    st.info('Çalıştırılan algoritmalar yönlü yol bulamadı.')
+                else:
+                    st.error('Algoritma veya ekran maliyeti uyuşmuyor; rota doğrulanmadı.')
+                tablo_alg=pd.DataFrame([{
+                    'Algoritma':r['algoritma'],'Enerji (Wh)':round(r['enerji_wh'],5) if r['enerji_wh'] is not None else None,
+                    'Arama (ms)':round(r['sure_ms'],3),'Düğüm':r['dugum'],'Düğüm ölçüsü':r['dugum_turu']
+                    } for r in oracle['satirlar']])
+                st.dataframe(tablo_alg,hide_index=True,use_container_width=True)
+                st.caption(f"Ortak ön hazırlık: {oracle['hazirlik_ms']:.2f} ms. Arama sürelerine dahil değil. Bellman-Ford erişilen düğümleri, diğerleri genişletilen düğümleri sayar; çift yönlü aramada iki yön toplamı alınır. Tek çalıştırma süresi donanıma bağlıdır.")
+    oracle_panel()
 
 with sek_uyari:
     st.markdown('**Hesaplama yöntemi ve sınırlar**')
@@ -460,17 +483,20 @@ with sek_uyari:
 - **Geliştirilmekte olanlar:** Gerçek istasyon uygunluğu ve güç eğrileri, doğrulanmış araç tüketimi, ölçülmüş kavşak süreleri ve saha doğrulaması.
 ''')
 
-st.caption('EV-EcoRouting v0.12.0 · Hesaplama yerel; harita altlığı ve isteğe bağlı OSM istasyon sorgusu internet ister.')
+st.caption('EV-EcoRouting v0.12.1 · Hesaplama yerel; harita altlığı ve isteğe bağlı OSM istasyon sorgusu internet ister.')
 
 
 # pilot v0.5.3 -> v0.5.4: bağımsız senaryo sekmesi; ana referans rotalara dokunmaz.
 with sek_p24:
     if '--teknik-arsiv' not in sys.argv:
         from evroute.soc_kolay_ui import kolay_soc_panel
-        kolay_soc_panel(ad=ad, sigma=sigma, kaynak=s, hedef=t, root=ROOT,
-                        graf_yukle=yukle, geometri_al=geometri_indeksi,
-                        baslangic_adi=gorunen_baslangic, varis_adi=gorunen_hedef,
-                        st_folium=st_folium)
+        @getattr(st,'fragment',lambda f:f)
+        def soc_panel():
+            kolay_soc_panel(ad=ad, sigma=sigma, kaynak=s, hedef=t, root=ROOT,
+                            graf_yukle=yukle, geometri_al=geometri_indeksi,
+                            baslangic_adi=gorunen_baslangic, varis_adi=gorunen_hedef,
+                            st_folium=st_folium)
+        soc_panel()
     else:
         st.caption("Teknik arşiv · Önceki hız senaryoları, kavşak ek modeli olmadan.")
         if st.checkbox('Gelişmiş araştırma ekranını aç (yalnızca teknik arşiv)',

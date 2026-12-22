@@ -7,13 +7,15 @@ SoC, kapasite/doyum ve şarj kısıtları bu karşılaştırmanın dışında.
 from __future__ import annotations
 
 import heapq
+from collections import deque
+import networkx as nx
 import itertools
 import math
 from time import perf_counter
 
 from evroute.enerji_modeli import REFERANS_ARAC
 from evroute.yol_algoritmalari import (YolSonucu, bellman_ford, dijkstra, astar,
-    yukseklik_potansiyeli, indirgenmis_agirlik, NegatifKenarHatasi)
+    yukseklik_potansiyeli, indirgenmis_agirlik, NegatifKenarHatasi, NegatifCevrimHatasi)
 
 
 def cift_yonlu_astar(G, s, t, w, h_ileri, h_geri):
@@ -88,8 +90,32 @@ def cift_yonlu_astar(G, s, t, w, h_ileri, h_geri):
     return YolSonucu(value,path,len(settled[0])+len(settled[1]),relax)
 
 
+def bellman_ford_kuyruk(G,s,t):
+    """Ham negatif maliyetlerle kuyruklu Bellman-Ford (NetworkX SPFA).
+    Tüm erişilen mesafeler hesaplanır; her hedef için yol listesi üretilmez.
+    Eşit maliyetli sıfır çevrimlerinde predecessor BFS tek basit yol kurar.
+    """
+    try:
+        pred, dist=nx.bellman_ford_predecessor_and_distance(G,s,weight='batarya_j')
+    except nx.NetworkXUnbounded as exc:
+        raise NegatifCevrimHatasi('Erişilebilir negatif çevrim var') from exc
+    if t not in dist:
+        return None
+    q=deque([t]); ileri={}; gorulen={t}
+    while q and s not in gorulen:
+        v=q.popleft()
+        for u in pred.get(v,()):
+            if u not in gorulen:
+                gorulen.add(u); ileri[u]=v; q.append(u)
+    if s not in gorulen:
+        raise AssertionError('Bellman-Ford öncüllerinden yol kurulamadı')
+    yol=[s]
+    while yol[-1]!=t: yol.append(ileri[yol[-1]])
+    return YolSonucu(dist[t],tuple(yol),len(dist),0)
+
+
 def enerji_algoritmalarini_karsilastir(G,s,t,*,kutle_kg=REFERANS_ARAC.kutle_kg,
-                                      ekrandaki_yol=None):
+                                      ekrandaki_yol=None, bellman_ford_dahil=True):
     """Her algoritmayı ayrı çalıştır; gerçek kenar toplamını bağımsız doğrula."""
     if s not in G or t not in G:
         raise ValueError('Düğüm bulunamadı')
@@ -120,10 +146,12 @@ def enerji_algoritmalarini_karsilastir(G,s,t,*,kutle_kg=REFERANS_ARAC.kutle_kg,
     ht,hs=heuristic(t),heuristic(s)
     setup=(perf_counter()-start)*1000
     methods=(
-        ('Bellman-Ford',lambda:bellman_ford(G,s,t,'batarya_j'),False),
+        ('Bellman-Ford',lambda:bellman_ford_kuyruk(G,s,t),False),
         ('Dijkstra',lambda:dijkstra(G,s,t,w),True),
         ('A*',lambda:astar(G,s,t,w,ht),True),
         ('Çift yönlü A*',lambda:cift_yonlu_astar(G,s,t,w,ht,hs),True))
+    if not bellman_ford_dahil:
+        methods=methods[1:]
     rows=[]; costs=[]
     for name,fn,reduced in methods:
         start=perf_counter(); result=fn(); ms=(perf_counter()-start)*1000
@@ -157,5 +185,5 @@ def enerji_algoritmalarini_karsilastir(G,s,t,*,kutle_kg=REFERANS_ARAC.kutle_kg,
         screen=sum(float(G[u][v]['batarya_j']) for u,v in zip(path,path[1:]))
         screen_equal=ref is not None and math.isclose(screen,ref,rel_tol=1e-9,abs_tol=1e-5)
     return {'satirlar':rows,'esit':equal,'ekrandaki_esit':screen_equal,'hazirlik_ms':setup,
-            'sezgisel_katsayi':lam,'durum':'ROTA_YOK' if ref is None and equal else
-            'DOGRULANDI' if equal and screen_equal is not False else 'UYUSMAZLIK'}
+            'bellman_ford_dahil':bellman_ford_dahil,'sezgisel_katsayi':lam,'durum':'ROTA_YOK' if ref is None and equal else
+            ('DOGRULANDI' if bellman_ford_dahil else 'UC_ALGORITMA_ESIT') if equal and screen_equal is not False else 'UYUSMAZLIK'}

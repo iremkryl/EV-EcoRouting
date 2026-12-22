@@ -143,6 +143,8 @@ def kolay_soc_panel(*, ad, sigma, kaynak, hedef, root, graf_yukle,
     st.caption('Burada bataryayı en çok koruyan ve rezervi sağlayan en hızlı yollar gösterilir; üst tablo temel modeldir.')
 
     csv_path=Path(root)/'data'/'charging'/f'{ad}_osm_sarj.csv'
+    if not csv_path.is_file():
+        st.caption('OSM şarj listesi henüz indirilemedi; şarjsız rota hesabı kullanılabilir.')
     # Araç değiştiğinde kapasite seçenekleri anında güncellensin; hesap
     # yalnızca formun gönderilmesiyle başlar.
     c1,c2,c3=st.columns(3)
@@ -206,7 +208,7 @@ def kolay_soc_panel(*, ad, sigma, kaynak, hedef, root, graf_yukle,
                             istasyonlar=istasyon_eslestir(H,csv_path.read_text(encoding='utf-8-sig'))
                         else:
                             istasyonlar=()
-                            sarj_notu='Bu ilçede kayıtlı OSM şarj listesi yok.'
+                            sarj_notu='Bu bölgede kayıtlı OSM şarj listesi yok.'
                         if not sarj_notu:
                             # En hızlı SoC yolu da karşılaştırma adaylarına dahil edilir.
                             nom=fast['sonuclar'][0]
@@ -245,6 +247,7 @@ def kolay_soc_panel(*, ad, sigma, kaynak, hedef, root, graf_yukle,
 
     kayit=st.session_state.get('kolay_sonuc')
     if not kayit:
+        st.caption('Henüz hesaplanmadı. Rotamı hesapla düğmesine bas.')
         return
     if kayit[0]!=imza:
         st.info('Güncel ayarlar için tekrar Rotamı hesapla.')

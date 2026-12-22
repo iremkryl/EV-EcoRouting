@@ -51,6 +51,12 @@ def ana_bilesen_dugumleri(G: nx.DiGraph)->set:
     return set(max(nx.strongly_connected_components(G), key=len))
 
 
+@lru_cache(maxsize=1)
+def _utm_transformer():
+    from pyproj import Transformer
+    return Transformer.from_crs('EPSG:4326','EPSG:32635',always_xy=True)
+
+
 @dataclass
 class DugumIndeksi:
     nodes: tuple
@@ -69,10 +75,9 @@ class DugumIndeksi:
         return self.nodes[int(i)], float(dist)
 
     def en_yakin_latlon(self,lat,lon):
-        from pyproj import Transformer
         if not (math.isfinite(lat) and math.isfinite(lon) and 40<lat<42 and 27.5<lon<31):
             raise ValueError('Geçerli İstanbul koordinatları girilmeli')
-        x,y=Transformer.from_crs('EPSG:4326','EPSG:32635',always_xy=True).transform(lon,lat)
+        x,y=_utm_transformer().transform(lon,lat)
         return self.en_yakin_utm(x,y)
 
 
@@ -129,10 +134,13 @@ def yol_profilleri(G,yol):
             'cikis_m':asc,'inis_m':desc,'max_mutlak_egim_yuzde':max_grade}
 
 
-def rota_hesapla(G,s,t,idx=None):
+def rota_hesapla(G,s,t,idx=None,*,motor=None):
     if s==t: raise ValueError('Başlangıç ve hedef farklı olmalı')
     if s not in G or t not in G: raise ValueError('Düğüm ağda bulunmuyor')
-    motor=RotaMotoru(G)
+    if motor is None:
+        motor=RotaMotoru(G)
+    elif motor.G is not G:
+        raise ValueError('Rota motoru başka grafa ait')
     raw={'hizli':motor.en_hizli(s,t),'kisa':motor.en_kisa(s,t),'eko':motor.en_ekonomik(s,t)}
     if any(v is None for v in raw.values()):
         raise ValueError('Seçilen düğümler arasında yönlü yol yok')
