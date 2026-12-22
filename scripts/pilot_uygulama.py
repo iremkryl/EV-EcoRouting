@@ -16,10 +16,12 @@ if str(ROOT / 'src') not in sys.path:
 
 import altair as alt
 import pandas as pd
+import folium
 import streamlit as st
 from streamlit_folium import st_folium
 
 from evroute.kenar_profili import ham_geometri_indeksi
+from evroute.istanbul_kapsam import veri_hazir, sigma_secenekleri, konum_cifti, sehir_ornekleri, konum_esle
 from evroute.pilot_dengeli import dengeli_rota_hesapla
 from evroute.pilot_yon_secimi import ters_ornek_indeksi
 from evroute.pilot_servis import (ADLAR, SIGMALAR, DugumIndeksi,
@@ -30,7 +32,7 @@ from evroute.pilot_gorseller import (
     harita_ciz, od_etiketleri, odak_rota_kodu, secili_rota_ozeti, rota_dugum_satirlari,
     sade_nokta_adi)
 
-st.set_page_config(page_title='EV-EcoRouting | Pilot v0.9.0', page_icon='⚡', layout='wide')
+st.set_page_config(page_title='EV-EcoRouting | İstanbul v0.12.0', page_icon='⚡', layout='wide')
 
 @st.cache_resource(show_spinner='Enerji grafları yükleniyor…')
 def yukle(ad: str, sigma: int):
@@ -42,9 +44,9 @@ def geometri_indeksi(ad: str):
 
 @st.cache_resource(show_spinner=False)
 def scc_ve_indeks(ad: str):
-    G = yukle(ad, 0)
+    G = yukle(ad, 30 if ad=='istanbul' else 0)
     scc = ana_bilesen_dugumleri(G)
-    return scc, DugumIndeksi.olustur(G, scc)
+    return scc, DugumIndeksi.olustur(G, None if ad=='istanbul' else scc)
 
 @st.cache_data(show_spinner=False, max_entries=100)
 def hesapla(ad: str, sigma: int, s, t, geometri: bool):
@@ -85,10 +87,10 @@ def profil_grafigi(sonuc, tur: str):
 
 st.title('⚡ EV-EcoRouting | Elektrikli araç rota karşılaştırması')
 # Yalnızca yerel grafı ve OSM yol geometrisi bulunan ilçeler listelenir.
-uygun_ilceler = [x for x in ('uskudar','kadikoy','besiktas','kartal')
-                if all((ROOT/'data'/'processed'/f'{x}_enerji_dem{sigma}.pkl').exists()
-                       for sigma in (0, 30, 45))
-                and (ROOT/'data'/'raw'/f'{x}_yol_agi.graphml').exists()]
+pilot_ilceler=('uskudar','kadikoy','besiktas','kartal')
+uygun_ilceler=[x for x in ('istanbul',*pilot_ilceler) if veri_hazir(ROOT,x)]
+if 'istanbul' not in uygun_ilceler:
+    st.info('İstanbul ağı henüz hazır değil. Dört pilot ilçe kullanılabilir. Şehir hazırlığı: scripts/p3_4_istanbul_veri_kabul.py --hazirla')
 if not uygun_ilceler:
     st.error('Pilot yol ağı verileri bulunamadı. Önce veri dosyalarını hazırlayın.')
     st.stop()
@@ -96,8 +98,9 @@ def ilce_degisti():
     for k in ('pilot_son_secim','pilot_son_etiketler','pilot_son_oracle','p24_rapor','kolay_sonuc'):
         st.session_state.pop(k,None)
     st.session_state['pilot_ters_yon']=False
-ad = st.sidebar.selectbox('Pilot ilçe', uygun_ilceler,
-        format_func=lambda x:{'uskudar':'Üsküdar','kadikoy':'Kadıköy',
+    st.session_state.pop('pilot_ornek_senaryo',None)
+ad = st.sidebar.selectbox('Çalışma bölgesi', uygun_ilceler,
+        format_func=lambda x:{'istanbul':'Tüm İstanbul','uskudar':'Üsküdar','kadikoy':'Kadıköy',
                         'besiktas':'Beşiktaş','kartal':'Kartal'}[x],
         key='pilot_ilce',on_change=ilce_degisti)
 st.caption(f'{ad.title()} · OpenStreetMap yol ağı · Copernicus GLO-30 · '
@@ -105,13 +108,16 @@ st.caption(f'{ad.title()} · OpenStreetMap yol ağı · Copernicus GLO-30 · '
 
 try:
     scc, idx = scc_ve_indeks(ad)
-    G0 = yukle(ad, 0)
-    examples = ornek_odler(G0, scc)
+    G0 = yukle(ad, 30 if ad=='istanbul' else 0)
+    examples = sehir_ornekleri(DugumIndeksi.olustur(G0,scc)) if ad=='istanbul' else ornek_odler(G0,scc)
+    if ad=='istanbul' and not examples:
+        examples=ornek_odler(G0,scc)
 except Exception as exc:
     st.error(f'Gerekli pilot graf dosyaları yüklenemedi: {exc}')
     st.code('python scripts\\gercek_enerji_grafi_olustur.py --ad uskudar')
     st.stop()
 
+konum_alani=st.container()
 with st.sidebar:
     st.header('Güzergâh')
     def yon_sifirla():
@@ -136,29 +142,76 @@ with st.sidebar:
         for anahtar in ('pilot_son_secim', 'pilot_son_etiketler', 'pilot_son_oracle'):
             st.session_state.pop(anahtar, None)
 
-    sec = st.selectbox('Hazır güzergâh', range(len(examples)),
-        format_func=lambda i: examples[i][0], key='pilot_ornek_senaryo',
-        on_change=yon_sifirla) if examples else None
-    serbest = st.checkbox('Koordinat girerek seç', value=False,
-                          key='pilot_serbest_secim', on_change=yon_sifirla)
+    mod=st.radio('Konum seçimi',('Hazır güzergâh','Haritadan seç','Koordinat gir'),
+                 key='pilot_konum_modu',on_change=yon_sifirla)
+    serbest=mod!='Hazır güzergâh'
+    st.session_state['pilot_serbest_secim']=serbest
+    sec=None
+    if not serbest and examples:
+        sec=st.selectbox('Hazır güzergâh',range(len(examples)),format_func=lambda i:examples[i][0],
+                         key='pilot_ornek_senaryo',on_change=yon_sifirla)
     if serbest:
-        st.caption('Girilen konumlar yol ağındaki en yakın düğümle eşleştirilir. Adres sorgulaması yapılmaz.')
-        lat1 = st.number_input('Başlangıç enlemi', value=41.025, format='%.6f')
-        lon1 = st.number_input('Başlangıç boylamı', value=29.030, format='%.6f')
-        lat2 = st.number_input('Hedef enlemi', value=41.015, format='%.6f')
-        lon2 = st.number_input('Hedef boylamı', value=29.080, format='%.6f')
+        if mod=='Haritadan seç':
+            rol=st.radio('Haritada işaretle',('Başlangıç','Hedef'),key=f'konum_rol_{ad}')
+            nokta_key=f'konum_noktalar_{ad}'
+            surum_key=f'konum_surum_{ad}'
+            if st.button('Noktaları temizle',key=f'konum_temizle_{ad}'):
+                st.session_state.pop(nokta_key,None)
+                st.session_state[surum_key]=st.session_state.get(surum_key,0)+1
+                yon_sifirla()
+            noktalar=dict(st.session_state.get(nokta_key,{}))
+            with konum_alani:
+                st.subheader('Başlangıç ve hedef konumunu seç')
+                st.caption('Sol panelden Başlangıç veya Hedef seç, ardından haritada istediğin noktaya tıkla.')
+                merkez=[41.035,29.0] if ad=='istanbul' else [
+                    sum(float(G0.nodes[n]['enlem']) for n in scc)/len(scc),
+                    sum(float(G0.nodes[n]['boylam']) for n in scc)/len(scc)]
+                m=folium.Map(location=merkez,zoom_start=10 if ad=='istanbul' else 13)
+                for r,coord in noktalar.items():
+                    folium.Marker(coord,tooltip=r,icon=folium.Icon(color='green' if r=='Başlangıç' else 'red')).add_to(m)
+                if len(noktalar)==2:
+                    m.fit_bounds(list(noktalar.values()),max_zoom=15)
+                elif noktalar:
+                    m.location=list(noktalar.values())[0]
+                clicked=st_folium(m,height=420,width=None,returned_objects=['last_clicked'],
+                    key=f'konum_harita_{ad}_{rol}_{st.session_state.get(surum_key,0)}')
+                if clicked and clicked.get('last_clicked'):
+                    c=clicked['last_clicked']
+                    coord=(float(c['lat']),float(c['lng']))
+                    if noktalar.get(rol)!=coord:
+                        try:
+                            konum_esle(idx,*coord)
+                        except ValueError as exc:
+                            st.warning(str(exc))
+                            # Geçersiz yeni tıklamadan sonra eski noktayla hesaplama yapılmaz.
+                            noktalar.pop(rol,None)
+                            st.session_state[nokta_key]=noktalar
+                        else:
+                            noktalar[rol]=coord
+                            st.session_state[nokta_key]=noktalar
+                            yon_sifirla()
+                            st.rerun()
+                st.caption(' · '.join(f'{r}: {c[0]:.5f}, {c[1]:.5f}' for r,c in noktalar.items()) or 'Henüz konum seçilmedi.')
+            if not {'Başlangıç','Hedef'}.issubset(noktalar):
+                st.info('Haritadan iki konumu da seç.')
+                st.stop()
+            lat1,lon1=noktalar['Başlangıç'];lat2,lon2=noktalar['Hedef']
+        else:
+            st.caption('Girilen koordinatlar en yakın yol düğümüne eşleştirilir; adres sorgusu yapılmaz.')
+            _,a0,b0=examples[0]
+            lat1=st.number_input('Başlangıç enlemi',value=float(G0.nodes[a0]['enlem']),format='%.6f',key=f'lat1_{ad}',on_change=yon_sifirla)
+            lon1=st.number_input('Başlangıç boylamı',value=float(G0.nodes[a0]['boylam']),format='%.6f',key=f'lon1_{ad}',on_change=yon_sifirla)
+            lat2=st.number_input('Hedef enlemi',value=float(G0.nodes[b0]['enlem']),format='%.6f',key=f'lat2_{ad}',on_change=yon_sifirla)
+            lon2=st.number_input('Hedef boylamı',value=float(G0.nodes[b0]['boylam']),format='%.6f',key=f'lon2_{ad}',on_change=yon_sifirla)
         try:
-            s, ds = idx.en_yakin_latlon(lat1, lon1)
-            t, dt = idx.en_yakin_latlon(lat2, lon2)
-            st.caption(f'En yakın düğüme mesafe: {ds:.0f} m / {dt:.0f} m')
-            if max(ds, dt) > 1000:
-                st.warning('En az bir koordinat çalışma bölgesinden uzak.')
+            s,t,ds,dt=konum_cifti(idx,(lat1,lon1),(lat2,lon2))
+            st.caption(f'Yol düğümüne uzaklık: {ds:.0f} m / {dt:.0f} m')
         except ValueError as exc:
-            st.error(str(exc)); st.stop()
+            st.error(str(exc));st.stop()
     elif sec is not None:
-        _, s, t = examples[sec]
+        _,s,t=examples[sec]
     else:
-        st.warning('Örnek rota bulunamadı.'); st.stop()
+        st.warning('Örnek rota bulunamadı.');st.stop()
     if serbest:
         bas_etiket, hedef_etiket = od_etiketleri(
             'Serbest seçim',
@@ -177,7 +230,7 @@ with st.sidebar:
     # Geçerli rota doğrulanana dek eski bir etiket göstermemek için yer tutucu.
     yon_etiketi_alani = st.empty()
 
-    sigma = st.selectbox('Yükseklik verisi', SIGMALAR, index=1,
+    sigma = st.selectbox('Yükseklik verisi', sigma_secenekleri(ad), index=0 if ad=='istanbul' else 1, key=f'dem_{ad}',
         format_func=lambda x: 'Ham yükseklik verisi' if x == 0 else f'{x} m yumuşatma')
     st.caption('Yumuşatma mesafesi bir veri işleme ayarıdır; doğruluk ölçüsü değildir.')
     yon_degisim_istegi = st.session_state.pop('pilot_yon_hesapla', False)
@@ -212,7 +265,7 @@ try:
         st.error('Hesaplanan güzergâhın başlangıç ve varış düğümleri seçiminizle uyuşmuyor.')
         st.stop()
 except Exception as exc:
-    st.error(f'Rota hesabı başarısız: {exc}')
+    st.error(f'Rota hesabı tamamlanamadı: {exc}. Farklı yol noktaları seçmeyi deneyin; bağlantısız bileşenler arasında araç rotası bulunmayabilir.')
     st.stop()
 
 pareto_bilgi = None
@@ -344,23 +397,26 @@ with sek_pareto:
         st.info('Pareto seçeneklerini görmek için sol taraftan “Dengeli rotayı hesapla” seçimini aç.')
 
 with sek_dem:
-    st.markdown('**Aynı güzergâh üç farklı yükseklik verisiyle hesaplandı.**')
-    try:
-        tum = {sm: hesapla(ad, sm, s, t, False) for sm in SIGMALAR}
-        dem_tablo = pd.DataFrame(dem_satirlari(tum, sigma))
-        st.dataframe(dem_tablo, hide_index=True, use_container_width=True)
-        band = dem_aralik_ozeti(tum)
-        st.metric('Hesaplanan enerji farkı aralığı',
-                  f"{band['min_wh']:.1f} – {band['max_wh']:.1f} Wh")
-        if band['tumunde_pozitif']:
-            st.success('Üç yükseklik verisi seçeneğinde de ekonomik rota daha az enerji tüketiyor olarak hesaplandı.')
-        elif band['tumunde_ayni']:
-            st.info('Üç yükseklik verisi seçeneğinde de hesaplanan enerji farkı sıfır.')
-        else:
-            st.warning('Yükseklik verisi değiştiğinde hesaplanan enerji farkının yönü veya büyüklüğü değişiyor.')
-        st.caption('Bu aralık bir güven aralığı değildir. Her yükseklik seçeneğinde rotalar yeniden hesaplanmıştır.')
-    except Exception as exc:
-        st.error(f'DEM varyantları hesaplanamadı: {exc}')
+    if ad=='istanbul':
+        st.info('İstanbul genelinde pilot deneylerden seçilen 30 m yumuşatma kullanılıyor. Üç DEM duyarlılık varyantı dört pilot ilçede korunuyor.')
+    else:
+        st.markdown('**Aynı güzergâh üç farklı yükseklik verisiyle hesaplandı.**')
+        try:
+            tum = {sm: hesapla(ad, sm, s, t, False) for sm in SIGMALAR}
+            dem_tablo = pd.DataFrame(dem_satirlari(tum, sigma))
+            st.dataframe(dem_tablo, hide_index=True, use_container_width=True)
+            band = dem_aralik_ozeti(tum)
+            st.metric('Hesaplanan enerji farkı aralığı',
+                      f"{band['min_wh']:.1f} – {band['max_wh']:.1f} Wh")
+            if band['tumunde_pozitif']:
+                st.success('Üç yükseklik verisi seçeneğinde de ekonomik rota daha az enerji tüketiyor olarak hesaplandı.')
+            elif band['tumunde_ayni']:
+                st.info('Üç yükseklik verisi seçeneğinde de hesaplanan enerji farkı sıfır.')
+            else:
+                st.warning('Yükseklik verisi değiştiğinde hesaplanan enerji farkının yönü veya büyüklüğü değişiyor.')
+            st.caption('Bu aralık bir güven aralığı değildir. Her yükseklik seçeneğinde rotalar yeniden hesaplanmıştır.')
+        except Exception as exc:
+            st.error(f'DEM varyantları hesaplanamadı: {exc}')
 
 with sek_oracle:
     st.caption('Aynı temel enerji grafında dört bağımsız arama. Ham enerji Bellman-Ford; diğerleri potansiyelle yeniden ağırlıklandırılmıştır.')
@@ -401,10 +457,10 @@ with sek_uyari:
 - **Farklı yükseklik seçenekleri:** Görülen min–maks değerler veri duyarlılığıdır; istatistiksel güven aralığı değildir.
 - **Algoritma kontrolü:** Bellman-Ford eşleşmesi hesaplanan minimumu doğrular; bir elektrikli araçta ölçülen tüketimi değil.
 - **Dengeli rota (deneysel):** Tam Pareto kümesinden seçilir; 25.000 etiket veya 30 saniye sınırı aşılırsa eksik rota gösterilmez. Seçim kuralı danışman onayı bekler.
-- **Geliştirilmekte olanlar:** Gerçek istasyon uygunluğu ve güç eğrileri, doğrulanmış araç tüketimi, ölçülmüş kavşak süreleri ve genişletilmiş İstanbul ağı.
+- **Geliştirilmekte olanlar:** Gerçek istasyon uygunluğu ve güç eğrileri, doğrulanmış araç tüketimi, ölçülmüş kavşak süreleri ve saha doğrulaması.
 ''')
 
-st.caption('EV-EcoRouting pilot v0.9.0 · Hesaplama yerel; harita altlığı ve isteğe bağlı OSM istasyon sorgusu internet ister.')
+st.caption('EV-EcoRouting v0.12.0 · Hesaplama yerel; harita altlığı ve isteğe bağlı OSM istasyon sorgusu internet ister.')
 
 
 # pilot v0.5.3 -> v0.5.4: bağımsız senaryo sekmesi; ana referans rotalara dokunmaz.

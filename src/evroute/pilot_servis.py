@@ -70,7 +70,7 @@ class DugumIndeksi:
 
     def en_yakin_latlon(self,lat,lon):
         from pyproj import Transformer
-        if not (math.isfinite(lat) and math.isfinite(lon) and 40<lat<42 and 28<lon<31):
+        if not (math.isfinite(lat) and math.isfinite(lon) and 40<lat<42 and 27.5<lon<31):
             raise ValueError('Geçerli İstanbul koordinatları girilmeli')
         x,y=Transformer.from_crs('EPSG:4326','EPSG:32635',always_xy=True).transform(lon,lat)
         return self.en_yakin_utm(x,y)

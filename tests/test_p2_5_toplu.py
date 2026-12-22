@@ -128,7 +128,7 @@ def test_dolu_bataryada_spark_soh_chart():
 
 def test_pilot_v051_yeni_ekranlar_ve_eskiler():
     text=(ROOT/'scripts'/'pilot_uygulama.py').read_text(encoding='utf-8')
-    assert 'Pilot ilçe' in text and "'kadikoy'" in text
+    assert 'Çalışma bölgesi' in text and "'kadikoy'" in text
     assert 'sentetik_demo_istasyonu' in text
     assert 'OSM şarj adaylarını indir' in text
     assert 'soc_profil_noktalari' in text

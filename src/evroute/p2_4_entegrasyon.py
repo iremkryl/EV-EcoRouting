@@ -188,7 +188,7 @@ def istasyon_eslestir(G, csv_icerigi: str, *, azami_mesafe_m=150., sadece_scc=Tr
     reader=csv.DictReader(StringIO(csv_icerigi.lstrip('\ufeff')))
     if reader.fieldnames is None or not {'kimlik','enlem','boylam','erisim','soket','dc_guc_kw','kaynak'}.issubset(reader.fieldnames):
         raise ValueError('İstasyon CSV kolonları eksik')
-    izinli=ana_bilesen_dugumleri(G) if sadece_scc else set(G.nodes)
+    izinli=ana_bilesen_dugumleri(G) if sadece_scc and G.graph.get('kapsam')!='istanbul' else None
     idx=DugumIndeksi.olustur(G, izinli)
     son=[];ids=set()
     for row in reader:
@@ -197,7 +197,7 @@ def istasyon_eslestir(G, csv_icerigi: str, *, azami_mesafe_m=150., sadece_scc=Tr
         ids.add(kod)
         lat=_sayi(row.get('enlem'));lon=_sayi(row.get('boylam'))
         guc=_sayi(row.get('dc_guc_kw'))
-        if lat is None or lon is None or not 40<lat<42 or not 28<lon<31:
+        if lat is None or lon is None or not 40<lat<42 or not 27.5<lon<31:
             durum='GECERSIZ_KONUM';dugum=None;mesafe=None
         else:
             dugum,mesafe=idx.en_yakin_latlon(lat,lon)
