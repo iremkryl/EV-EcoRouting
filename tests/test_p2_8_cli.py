@@ -8,7 +8,7 @@ sys.path.insert(0,str(ROOT/'src'))
 
 
 def mod():
-    spec=importlib.util.spec_from_file_location('p28cli',ROOT/'scripts/p2_8_hepsi.py')
+    spec=importlib.util.spec_from_file_location('p28cli',ROOT/'scripts/p2_8_soc_kisitli_en_hizli_rota_deneyi.py')
     m=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m

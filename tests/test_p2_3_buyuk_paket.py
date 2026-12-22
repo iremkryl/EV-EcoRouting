@@ -90,7 +90,7 @@ def test_gecersiz_soc_and_duplicate():
 
 def test_toplu_cli_sentetik_iki_ilce(tmp_path,monkeypatch):
     import importlib.util,hashlib,csv,zipfile
-    p=Path(__file__).resolve().parents[1]/'scripts'/'p2_3_hepsi.py'
+    p=Path(__file__).resolve().parents[1]/'scripts'/'p2_3_batarya_kapasite_soc_deneyi.py'
     spec=importlib.util.spec_from_file_location('p23cli_test',p)
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     G=_road_graph()

@@ -1,0 +1,187 @@
+{
+  "model": "Varsayımsal L1 kavşak senaryosu; saha ölçümü değil.",
+  "sentetik": [
+    {
+      "ilce": "sentetik",
+      "trafik": "serbest",
+      "kenar": 4,
+      "kavsak_etkili_kenar": 1,
+      "temel_hizli_dk": 0.333,
+      "kavsakli_hizli_dk": 0.343,
+      "sabit_eko_yolda_ek_bekleme_dk": 0.01,
+      "sabit_eko_yolda_ek_enerji_wh": 1.812,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "sentetik",
+      "trafik": "orta",
+      "kenar": 4,
+      "kavsak_etkili_kenar": 1,
+      "temel_hizli_dk": 0.476,
+      "kavsakli_hizli_dk": 0.5,
+      "sabit_eko_yolda_ek_bekleme_dk": 0.07,
+      "sabit_eko_yolda_ek_enerji_wh": 2.56,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "sentetik",
+      "trafik": "yogun",
+      "kenar": 4,
+      "kavsak_etkili_kenar": 1,
+      "temel_hizli_dk": 0.741,
+      "kavsakli_hizli_dk": 0.778,
+      "sabit_eko_yolda_ek_bekleme_dk": 0.271,
+      "sabit_eko_yolda_ek_enerji_wh": 3.774,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    }
+  ],
+  "pilot": [
+    {
+      "ilce": "uskudar",
+      "trafik": "serbest",
+      "kenar": 14626,
+      "kavsak_etkili_kenar": 13730,
+      "temel_hizli_dk": 7.15,
+      "kavsakli_hizli_dk": 7.8,
+      "sabit_eko_yolda_ek_bekleme_dk": 0.79,
+      "sabit_eko_yolda_ek_enerji_wh": 196.411,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "uskudar",
+      "trafik": "orta",
+      "kenar": 14626,
+      "kavsak_etkili_kenar": 13730,
+      "temel_hizli_dk": 8.728,
+      "kavsakli_hizli_dk": 13.131,
+      "sabit_eko_yolda_ek_bekleme_dk": 5.74,
+      "sabit_eko_yolda_ek_enerji_wh": 350.757,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "uskudar",
+      "trafik": "yogun",
+      "kenar": 14626,
+      "kavsak_etkili_kenar": 13730,
+      "temel_hizli_dk": 11.859,
+      "kavsakli_hizli_dk": 28.225,
+      "sabit_eko_yolda_ek_bekleme_dk": 22.208,
+      "sabit_eko_yolda_ek_enerji_wh": 491.587,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "kadikoy",
+      "trafik": "serbest",
+      "kenar": 6440,
+      "kavsak_etkili_kenar": 6111,
+      "temel_hizli_dk": 8.507,
+      "kavsakli_hizli_dk": 8.887,
+      "sabit_eko_yolda_ek_bekleme_dk": 0.78,
+      "sabit_eko_yolda_ek_enerji_wh": 219.244,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "kadikoy",
+      "trafik": "orta",
+      "kenar": 6440,
+      "kavsak_etkili_kenar": 6111,
+      "temel_hizli_dk": 10.538,
+      "kavsakli_hizli_dk": 13.198,
+      "sabit_eko_yolda_ek_bekleme_dk": 5.39,
+      "sabit_eko_yolda_ek_enerji_wh": 395.645,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "kadikoy",
+      "trafik": "yogun",
+      "kenar": 6440,
+      "kavsak_etkili_kenar": 6111,
+      "temel_hizli_dk": 14.526,
+      "kavsakli_hizli_dk": 24.818,
+      "sabit_eko_yolda_ek_bekleme_dk": 20.854,
+      "sabit_eko_yolda_ek_enerji_wh": 549.286,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "besiktas",
+      "trafik": "serbest",
+      "kenar": 6039,
+      "kavsak_etkili_kenar": 5456,
+      "temel_hizli_dk": 7.688,
+      "kavsakli_hizli_dk": 8.34,
+      "sabit_eko_yolda_ek_bekleme_dk": 0.71,
+      "sabit_eko_yolda_ek_enerji_wh": 164.757,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "besiktas",
+      "trafik": "orta",
+      "kenar": 6039,
+      "kavsak_etkili_kenar": 5456,
+      "temel_hizli_dk": 9.588,
+      "kavsakli_hizli_dk": 14.141,
+      "sabit_eko_yolda_ek_bekleme_dk": 4.97,
+      "sabit_eko_yolda_ek_enerji_wh": 290.394,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "besiktas",
+      "trafik": "yogun",
+      "kenar": 6039,
+      "kavsak_etkili_kenar": 5456,
+      "temel_hizli_dk": 13.302,
+      "kavsakli_hizli_dk": 29.679,
+      "sabit_eko_yolda_ek_bekleme_dk": 18.958,
+      "sabit_eko_yolda_ek_enerji_wh": 418.612,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "kartal",
+      "trafik": "serbest",
+      "kenar": 14360,
+      "kavsak_etkili_kenar": 13820,
+      "temel_hizli_dk": 9.529,
+      "kavsakli_hizli_dk": 10.211,
+      "sabit_eko_yolda_ek_bekleme_dk": 0.75,
+      "sabit_eko_yolda_ek_enerji_wh": 205.651,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "kartal",
+      "trafik": "orta",
+      "kenar": 14360,
+      "kavsak_etkili_kenar": 13820,
+      "temel_hizli_dk": 11.96,
+      "kavsakli_hizli_dk": 16.69,
+      "sabit_eko_yolda_ek_bekleme_dk": 5.25,
+      "sabit_eko_yolda_ek_enerji_wh": 343.988,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    },
+    {
+      "ilce": "kartal",
+      "trafik": "yogun",
+      "kenar": 14360,
+      "kavsak_etkili_kenar": 13820,
+      "temel_hizli_dk": 16.438,
+      "kavsakli_hizli_dk": 34.908,
+      "sabit_eko_yolda_ek_bekleme_dk": 20.312,
+      "sabit_eko_yolda_ek_enerji_wh": 471.22,
+      "soc_eko": "UYGUN",
+      "soc_hizli": "UYGUN"
+    }
+  ]
+}

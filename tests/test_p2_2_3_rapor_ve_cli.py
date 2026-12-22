@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from p2_2_3_toplu_deney import calistir
 from p2_2_3_iki_ilce_raporu import rapor_yaz
-from p2_2_3_hepsi import _dogrulanmis_eski_rapor
+from p2_2_3_iki_ilce_deney_paketleme import _dogrulanmis_eski_rapor
 from test_p2_2_ortak_senaryolar import graf
 
 

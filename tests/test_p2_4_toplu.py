@@ -158,7 +158,7 @@ def test_osm_aday_sarj_bolum():
 
 
 def test_rapor_cli_ziplendi(tmp_path,monkeypatch):
-    spec=importlib.util.spec_from_file_location('p24cli',ROOT/'scripts'/'p2_4_hepsi.py')
+    spec=importlib.util.spec_from_file_location('p24cli',ROOT/'scripts'/'p2_4_trafik_soc_sarj_deneyi.py')
     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     G=_graf()
     monkeypatch.setattr(m,'graf_ac',lambda path:G)

@@ -51,18 +51,18 @@ KATALOG = {
         wltp_menzil_km=None, wltp_tuketim_kwh_100km=None,
         notlar='Gerçek marka/model değildir; tüm fizik katsayıları deneysel varsayımdır.'),
     'togg_t10x_v2_2025': AracKatalogKaydi(
-        kod='togg_t10x_v2_2025', ad='Togg T10X V2 RWD Uzun Menzil (2025 katalog)',
-        kaynak='https://trumore-cdn.togg.cloud/ToggT10XKatalog_en.pdf',
-        veri_etiketi='2025 katalog, teknik tablo, sayfa 27-28',
+        kod='togg_t10x_v2_2025', ad='Togg T10X V2 RWD Uzun Menzil (2025 AB katalogu)',
+        kaynak='https://trumore-cdn.togg.cloud/eu_catalog/T10X_eu_catalog_de.pdf#page=27',
+        veri_etiketi='2025 AB katalogu (Almanca), teknik tablo, sayfa 27-28',
         brut_batarya_kwh=88.5, kullanilabilir_batarya_kwh=None,
         bos_kutle_kg=None, bos_kutle_araligi_kg=(2126.0, 2162.0),
         wltp_menzil_km=523.0, wltp_tuketim_kwh_100km=19.1,
-        notlar='88,5 kWh BRÜT; sürüm ve yeni katalog revizyonlarında rakamlar değişebilir. '
+        notlar='88,5 kWh BRÜT; 2025 AB varyantına aittir. Türkiye katalog revizyonlarıyla karıştırılmamalıdır. '
                 'Boş kütle sürücü hariç aralıktır. Kullanılabilir kapasite, CdA ve gerçek verimler belirsiz.'),
     'tesla_modely_rwd_2026': AracKatalogKaydi(
         kod='tesla_modely_rwd_2026', ad='Tesla Model Y Arkadan Çekiş (Türkiye 2026)',
         kaynak='https://www.tesla.com/tr_TR/modely',
-        veri_etiketi='Tesla Türkiye, 18.12.2026 erişim',
+        veri_etiketi='Tesla Türkiye, 22.12.2026 kaynak kontrolü',
         brut_batarya_kwh=None, kullanilabilir_batarya_kwh=None,
         bos_kutle_kg=1906.0, bos_kutle_araligi_kg=None,
         wltp_menzil_km=534.0, wltp_tuketim_kwh_100km=13.1,

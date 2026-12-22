@@ -137,7 +137,7 @@ def test_osm_tekrarlı_id_reddedilir():
 
 
 def _module():
-    spec=importlib.util.spec_from_file_location('p27',ROOT/'scripts/p2_7_hepsi.py')
+    spec=importlib.util.spec_from_file_location('p27',ROOT/'scripts/p2_7_stres_altinda_soc_rota_arama.py')
     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     return m
 

@@ -1,0 +1,156 @@
+{
+  "model": "L1, TOPLAMSAL + ayrı SoC kontrolü; gerçek tüketim doğrulaması değil",
+  "tamamlanan_ilce": 4,
+  "beklenen_ilce": 4,
+  "durum": "DORT_ILCE_HAZIR",
+  "sonuclar": [
+    {
+      "ilce": "uskudar",
+      "dosya_hazir": true,
+      "eksik": [],
+      "veri_hazirlama": null,
+      "durum": "GRAF_VE_ROTA_DOGRULANDI",
+      "graf": {
+        "dugum": 5696,
+        "kenar": 14626,
+        "en_buyuk_scc_dugum": 5631,
+        "scc_payi": 0.988588,
+        "negatif_enerji_kenari": 6123,
+        "eksik_veya_gecersiz_kenar": 0,
+        "yuzde25_ustu_egim_kenari": 141,
+        "en_buyuk_mutlak_egim_yuzde": 40.389
+      },
+      "dem_topolojisi_ayni": true,
+      "rotalar": [
+        {
+          "etiket": "Batı → Doğu",
+          "enerji_hizli_wh": 899.204,
+          "enerji_eko_wh": 743.394,
+          "sure_hizli_dk": 7.15,
+          "sure_eko_dk": 9.078,
+          "soc_yuzde25_rezerv20": "UYGUN"
+        },
+        {
+          "etiket": "Doğu → Batı",
+          "enerji_hizli_wh": 653.249,
+          "enerji_eko_wh": 540.842,
+          "sure_hizli_dk": 7.376,
+          "sure_eko_dk": 10.363,
+          "soc_yuzde25_rezerv20": "UYGUN"
+        }
+      ],
+      "uyari": "%25 üzeri eğim kenarları var; DEM/köprü kalite incelemesi gerekir."
+    },
+    {
+      "ilce": "kadikoy",
+      "dosya_hazir": true,
+      "eksik": [],
+      "veri_hazirlama": null,
+      "durum": "GRAF_VE_ROTA_DOGRULANDI",
+      "graf": {
+        "dugum": 3104,
+        "kenar": 6440,
+        "en_buyuk_scc_dugum": 3061,
+        "scc_payi": 0.986147,
+        "negatif_enerji_kenari": 2049,
+        "eksik_veya_gecersiz_kenar": 0,
+        "yuzde25_ustu_egim_kenari": 1,
+        "en_buyuk_mutlak_egim_yuzde": 25.489
+      },
+      "dem_topolojisi_ayni": true,
+      "rotalar": [
+        {
+          "etiket": "Batı → Doğu",
+          "enerji_hizli_wh": 1199.331,
+          "enerji_eko_wh": 914.834,
+          "sure_hizli_dk": 8.507,
+          "sure_eko_dk": 9.341,
+          "soc_yuzde25_rezerv20": "UYGUN"
+        },
+        {
+          "etiket": "Doğu → Batı",
+          "enerji_hizli_wh": 360.612,
+          "enerji_eko_wh": 355.058,
+          "sure_hizli_dk": 8.256,
+          "sure_eko_dk": 10.156,
+          "soc_yuzde25_rezerv20": "UYGUN"
+        }
+      ],
+      "uyari": "%25 üzeri eğim kenarları var; DEM/köprü kalite incelemesi gerekir."
+    },
+    {
+      "ilce": "besiktas",
+      "dosya_hazir": true,
+      "eksik": [],
+      "veri_hazirlama": null,
+      "durum": "GRAF_VE_ROTA_DOGRULANDI",
+      "graf": {
+        "dugum": 2714,
+        "kenar": 6039,
+        "en_buyuk_scc_dugum": 2626,
+        "scc_payi": 0.967576,
+        "negatif_enerji_kenari": 2446,
+        "eksik_veya_gecersiz_kenar": 0,
+        "yuzde25_ustu_egim_kenari": 58,
+        "en_buyuk_mutlak_egim_yuzde": 40.13
+      },
+      "dem_topolojisi_ayni": true,
+      "rotalar": [
+        {
+          "etiket": "Batı → Doğu",
+          "enerji_hizli_wh": 868.172,
+          "enerji_eko_wh": 848.57,
+          "sure_hizli_dk": 7.688,
+          "sure_eko_dk": 8.464,
+          "soc_yuzde25_rezerv20": "UYGUN"
+        },
+        {
+          "etiket": "Doğu → Batı",
+          "enerji_hizli_wh": 756.204,
+          "enerji_eko_wh": 563.041,
+          "sure_hizli_dk": 11.137,
+          "sure_eko_dk": 11.948,
+          "soc_yuzde25_rezerv20": "UYGUN"
+        }
+      ],
+      "uyari": "%25 üzeri eğim kenarları var; DEM/köprü kalite incelemesi gerekir."
+    },
+    {
+      "ilce": "kartal",
+      "dosya_hazir": true,
+      "eksik": [],
+      "veri_hazirlama": null,
+      "durum": "GRAF_VE_ROTA_DOGRULANDI",
+      "graf": {
+        "dugum": 5426,
+        "kenar": 14360,
+        "en_buyuk_scc_dugum": 5365,
+        "scc_payi": 0.988758,
+        "negatif_enerji_kenari": 5142,
+        "eksik_veya_gecersiz_kenar": 0,
+        "yuzde25_ustu_egim_kenari": 20,
+        "en_buyuk_mutlak_egim_yuzde": 30.239
+      },
+      "dem_topolojisi_ayni": true,
+      "rotalar": [
+        {
+          "etiket": "Batı → Doğu",
+          "enerji_hizli_wh": 1127.457,
+          "enerji_eko_wh": 966.379,
+          "sure_hizli_dk": 9.529,
+          "sure_eko_dk": 9.619,
+          "soc_yuzde25_rezerv20": "UYGUN"
+        },
+        {
+          "etiket": "Doğu → Batı",
+          "enerji_hizli_wh": 579.42,
+          "enerji_eko_wh": 396.397,
+          "sure_hizli_dk": 8.916,
+          "sure_eko_dk": 10.702,
+          "soc_yuzde25_rezerv20": "UYGUN"
+        }
+      ],
+      "uyari": "%25 üzeri eğim kenarları var; DEM/köprü kalite incelemesi gerekir."
+    }
+  ]
+}

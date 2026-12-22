@@ -1,0 +1,20 @@
+{
+  "durum": "DOGRU",
+  "ana_soc_raporu": {
+    "kayit": 216,
+    "arama_limiti": 0,
+    "uygun": 146,
+    "sha256": "5c3e042ec03f57e599c365ab09b02c843f3633c732dda991802f6a6613d47bfc",
+    "ana_yontem": true
+  },
+  "istege_bagli_pareto": {
+    "durum": "ARSIV",
+    "kayit": 24,
+    "tamamlanan": 16,
+    "arama_limiti": 8,
+    "sha256": "4f2a8e2c7085db872c7b338e49c7b3eb3c912e13f98a40972fc427057bbd9590",
+    "ana_yontem": false
+  },
+  "sonuc": "Bitirme uygulamasının ana SoC kararı P2.9 A* + SoC-enerji + şarj adayıdır. P3.0 tam Pareto henüz araştırma aşamasındadır.",
+  "sinir": "Trafik ve batarya/araç katsayıları varsayımsaldır; OSM istasyonları canlı doğrulanmaz."
+}

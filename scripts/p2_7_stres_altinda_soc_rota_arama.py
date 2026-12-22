@@ -1,7 +1,7 @@
 """P2.7: iki ilcede stres altinda SoC rotasini yeniden optimize et.
 
 Ornek:
- python -u scripts/p2_7_hepsi.py --etiket robust1 --girdi reports/p2_6_toplu_kalite_ve_stres.zip
+ python -u scripts/p2_7_stres_altinda_soc_rota_arama.py --etiket robust1 --girdi reports/p2_6_toplu_kalite_ve_stres.zip
 """
 from __future__ import annotations
 

@@ -149,17 +149,20 @@ def csv_metni(kayitlar):
 
 def osm_indir(ilce: str, hedef_dosya):
     """Yalnız açıkça istenince internet erişimi; yerel dosyayı üzerine yazmaz."""
-    if ilce not in ('uskudar','kadikoy'):
+    if ilce not in ('uskudar','kadikoy','besiktas','kartal'):
         raise ValueError('İlçe izin listesinde yok')
     path=Path(hedef_dosya)
     if path.exists():raise FileExistsError(f'OSM snapshot zaten mevcut: {path}')
     import osmnx as ox  # ağ erişimi olan kullanıcı ortamında çalışır
     places={'uskudar':'Üsküdar, İstanbul, Türkiye',
-            'kadikoy':'Kadıköy, İstanbul, Türkiye'}
+            'kadikoy':'Kadıköy, İstanbul, Türkiye',
+            'besiktas':'Beşiktaş, İstanbul, Türkiye',
+            'kartal':'Kartal, İstanbul, Türkiye'}
     features=ox.features_from_place(places[ilce],tags={'amenity':'charging_station'})
     rows=osm_kayitlarini_csvye(features)
     path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(csv_metni(rows),encoding='utf-8-sig')
+    with path.open('x',encoding='utf-8-sig',newline='') as f:
+        f.write(csv_metni(rows))
     return len(rows)
 
 

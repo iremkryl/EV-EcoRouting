@@ -138,7 +138,7 @@ def test_pilot_v051_yeni_ekranlar_ve_eskiler():
 
 
 def test_toplu_tek_komut_zip(tmp_path,monkeypatch):
-    spec=importlib.util.spec_from_file_location('p25cli',ROOT/'scripts'/'p2_5_hepsi.py')
+    spec=importlib.util.spec_from_file_location('p25cli',ROOT/'scripts'/'p2_5_sarj_egrisi_karsilastirma.py')
     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     g=_graf()
     monkeypatch.setattr(m,'graf_ac',lambda path:g)

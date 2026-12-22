@@ -1,7 +1,7 @@
 """P2.8: İki ilçede SoC kısıtlı en hızlı rota + enerji-optimum yol karşılaştırması.
 
 Örnek:
- python -u scripts/p2_8_hepsi.py --etiket hiz1 --girdi reports/p2_7_toplu_robust1_n6.zip
+ python -u scripts/p2_8_soc_kisitli_en_hizli_rota_deneyi.py --etiket hiz1 --girdi reports/p2_7_toplu_robust1_n6.zip
 """
 from __future__ import annotations
 

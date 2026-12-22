@@ -1,7 +1,7 @@
 """P2.6: kaynak rapor kalite kontrolü + isteğe bağlı gerçek graf SoC stres taraması.
 
 Tek komut:
- python -u scripts/p2_6_hepsi.py --girdi reports/p2_5_toplu1_sonuclar.zip --gercek-graf
+ python -u scripts/p2_6_soc_enerji_stres_denetimi.py --girdi reports/p2_5_toplu1_sonuclar.zip --gercek-graf
 """
 from __future__ import annotations
 import argparse

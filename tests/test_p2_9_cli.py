@@ -16,7 +16,7 @@ sys.path.insert(0,str(ROOT/'src'))
 
 
 def cli():
-    spec=importlib.util.spec_from_file_location('p29',ROOT/'scripts/p2_9_hepsi.py')
+    spec=importlib.util.spec_from_file_location('p29',ROOT/'scripts/p2_9_astar_soc_zaman_karsilastirmasi.py')
     module=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -88,7 +88,7 @@ def test_gercek_eski_raporu_acilirsa_kayit_sayisi_216():
 
 def test_p28_p29_sentetik_iki_zip_capraz_butunluk(tmp_path,monkeypatch):
     mock(monkeypatch)
-    spec=importlib.util.spec_from_file_location('p28src',ROOT/'scripts/p2_8_hepsi.py')
+    spec=importlib.util.spec_from_file_location('p28src',ROOT/'scripts/p2_8_soc_kisitli_en_hizli_rota_deneyi.py')
     oldmod=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(oldmod)
     oldzip=oldmod.calistir(root=tmp_path,n_od=1,girdi=None,etiket='karsilastirma')

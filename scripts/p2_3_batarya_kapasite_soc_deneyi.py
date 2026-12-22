@@ -1,6 +1,6 @@
 """P2.3 iki ilçe toplu şarjsız SoC/kapasite deneyleri + SENTETIK şarj doğrulaması.
 
-   python -u scripts/p2_3_hepsi.py --etiket toplu1
+   python -u scripts/p2_3_batarya_kapasite_soc_deneyi.py --etiket toplu1
 """
 from __future__ import annotations
 import argparse

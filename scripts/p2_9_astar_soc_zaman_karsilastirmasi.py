@@ -1,6 +1,6 @@
 """P2.9 iki ilçe/216 koşul: A*+uygun üst sınır; P2.8 gerçek raporuyla çapraz kontrol.
 
-python -u scripts/p2_9_hepsi.py --etiket astar1 --girdi reports/p2_8_toplu_hiz1_n6.zip
+python -u scripts/p2_9_astar_soc_zaman_karsilastirmasi.py --etiket astar1 --girdi reports/p2_8_toplu_hiz1_n6.zip
 """
 from __future__ import annotations
 

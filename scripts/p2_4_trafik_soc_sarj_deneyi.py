@@ -1,6 +1,6 @@
 """P2.4: Üsküdar/Kadıköy trafik×araç×SoC deneyleri, OSM istasyon adayları, ZIP.
 
-Çalıştır: python -u scripts/p2_4_hepsi.py --etiket toplu1
+Çalıştır: python -u scripts/p2_4_trafik_soc_sarj_deneyi.py --etiket toplu1
 İsteğe bağlı (Overpass/ağ): --osm-indir
 """
 from __future__ import annotations

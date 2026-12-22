@@ -1,0 +1,103 @@
+{
+  "highway_ilk_20": [
+    [
+      "residential",
+      4169
+    ],
+    [
+      "tertiary",
+      680
+    ],
+    [
+      "secondary",
+      478
+    ],
+    [
+      "primary",
+      286
+    ],
+    [
+      "unclassified",
+      120
+    ],
+    [
+      "secondary_link",
+      87
+    ],
+    [
+      "living_street",
+      81
+    ],
+    [
+      "primary_link",
+      74
+    ],
+    [
+      "tertiary_link",
+      31
+    ],
+    [
+      "trunk_link",
+      15
+    ],
+    [
+      "motorway_link",
+      9
+    ],
+    [
+      "motorway",
+      5
+    ],
+    [
+      "busway",
+      4
+    ]
+  ],
+  "ozetler": {
+    "0.0": {
+      "n_kenar": 6039,
+      "toplam_km": 477.23390037805007,
+      "hiz_kaynagi_payi": {
+        "osm": 0.08842523596621957,
+        "tablo": 0.9114091737042557,
+        "varsayilan": 0.00016559032952475575
+      },
+      "hiz_medyan_kmh": 30.0,
+      "pay_negatif_enerjili": 0.41298228183474084,
+      "arac": "Referans (genel, varsayımsal)",
+      "hiz_carpani": 1.0,
+      "tur": "ham",
+      "sigma_m": 0.0
+    },
+    "30.0": {
+      "n_kenar": 6039,
+      "toplam_km": 477.23390037805007,
+      "hiz_kaynagi_payi": {
+        "osm": 0.08842523596621957,
+        "tablo": 0.9114091737042557,
+        "varsayilan": 0.00016559032952475575
+      },
+      "hiz_medyan_kmh": 30.0,
+      "pay_negatif_enerjili": 0.40503394601755255,
+      "arac": "Referans (genel, varsayımsal)",
+      "hiz_carpani": 1.0,
+      "tur": "dem",
+      "sigma_m": 30.0
+    },
+    "45.0": {
+      "n_kenar": 6039,
+      "toplam_km": 477.23390037805007,
+      "hiz_kaynagi_payi": {
+        "osm": 0.08842523596621957,
+        "tablo": 0.9114091737042557,
+        "varsayilan": 0.00016559032952475575
+      },
+      "hiz_medyan_kmh": 30.0,
+      "pay_negatif_enerjili": 0.40337804272230504,
+      "arac": "Referans (genel, varsayımsal)",
+      "hiz_carpani": 1.0,
+      "tur": "dem",
+      "sigma_m": 45.0
+    }
+  }
+}

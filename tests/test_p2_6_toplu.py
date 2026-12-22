@@ -143,7 +143,7 @@ def test_arayuz_degisiklikleri():
 
 def test_cli_raporu(tmp_path):
     import importlib.util
-    spec=importlib.util.spec_from_file_location('p26',(ROOT/'scripts/p2_6_hepsi.py'))
+    spec=importlib.util.spec_from_file_location('p26',(ROOT/'scripts/p2_6_soc_enerji_stres_denetimi.py'))
     mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
     src=_rapor_zip(tmp_path)
     dest=mod.calistir(src,root=tmp_path)
@@ -163,7 +163,7 @@ def test_gercek_graf_taramasi_sahte_agda(tmp_path,monkeypatch):
     import importlib.util
     import evroute.pilot_servis as ps
     import evroute.p2_4_entegrasyon as en
-    spec=importlib.util.spec_from_file_location('p26real',ROOT/'scripts/p2_6_hepsi.py')
+    spec=importlib.util.spec_from_file_location('p26real',ROOT/'scripts/p2_6_soc_enerji_stres_denetimi.py')
     mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
     g=graph()
     monkeypatch.setattr(ps,'graf_ac',lambda path:g)

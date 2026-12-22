@@ -141,6 +141,6 @@ def test_uc_stres_ve_ek_enerji_karsilastirma():
 
 def test_ilgili_arayuz_metinleri():
     ui=(ROOT/'scripts/pilot_uygulama.py').read_text(encoding='utf8')
-    assert 'pilot v0.5.5' in ui
+    assert 'pilot v0.6.0' in ui
     for phrase in ('uc_hedef_stres_karsilastir','Optimumluk kanıtı','Hız için ek batarya kaybı'):
         assert phrase in ui
