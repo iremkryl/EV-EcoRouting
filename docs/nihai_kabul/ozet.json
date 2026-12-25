@@ -1,0 +1,179 @@
+{
+  "asama": "P4.1",
+  "surum": "v0.12.2",
+  "utc": "2026-12-22T22:11:27.256039+00:00",
+  "python": "3.14.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "networkx": "3.7",
+  "scipy": "1.18.1",
+  "sinirlar": [
+    "Seçili 7 İstanbul güzergâhı amaçlı örneklemdir; İstanbul geneli istatistiksel tahmin değildir. Trafik kıyası ayrıca Kadıköy pilot grafında yapılır.",
+    "Ana rota: referans araç, serbest akış, DEM30 yumuşatma; SoC ayrı senaryo.",
+    "Dengeli: en fazla beş ağırlıklı arama ve iki uç optimum; tam Pareto optimumu iddiası yok.",
+    "Gerçek yol ağı üzerinde model doğrulaması; gerçek araç tüketimi, canlı trafik veya saha doğrulaması değil.",
+    "OSM istasyonu adaydır, erişim, soket, güç ve müsaitlik saha doğrulaması değildir.",
+    "SoC düğüm sonunda denetlenir; şarj eğrisi ve araç kapasitesi deneysel.",
+    "Algoritma süreleri tek çalıştırma, donanıma bağlı; harita çizimi ve web arayüzü dahil değil.",
+    "CSR tüm erişilebilir düğümleri sayar; A* genişletilenleri sayar. Doğrudan ziyaret sayısı kıyası yapılmaz."
+  ],
+  "kontroller": [
+    {
+      "ad": "Sentetik kabul",
+      "durum": "BASARILI",
+      "detay": "Araç profilleri, trafik, SoC doyum/rezerv ve sentetik zorunlu şarj",
+      "saniye": 0.004350500064902008
+    },
+    {
+      "ad": "İstanbul graf kalite",
+      "durum": "BASARILI",
+      "detay": "{'dugum': 196820, 'kenar': 508270, 'en_buyuk_scc_dugum': 194013, 'scc_payi': 0.985738, 'negatif_enerji_kenari': 186609, 'eksik_veya_gecersiz_kenar': 0, 'yuzde25_ustu_egim_kenari': 2201, 'en_buyuk_mutlak_egim_yuzde': 47.609}",
+      "saniye": 1.5536494000116363
+    },
+    {
+      "ad": "Rota / Beşiktaş → Üsküdar",
+      "durum": "BASARILI",
+      "detay": "4 rota; CSR 133 ms, A* 188 ms",
+      "saniye": 0.5809010999510065
+    },
+    {
+      "ad": "Rota / Üsküdar → Beşiktaş",
+      "durum": "BASARILI",
+      "detay": "4 rota; CSR 118 ms, A* 49 ms",
+      "saniye": 0.39942779997363687
+    },
+    {
+      "ad": "Rota / Üsküdar → Kartal",
+      "durum": "BASARILI",
+      "detay": "4 rota; CSR 141 ms, A* 327 ms",
+      "saniye": 0.6953140000114217
+    },
+    {
+      "ad": "Rota / Kartal → Üsküdar",
+      "durum": "BASARILI",
+      "detay": "4 rota; CSR 116 ms, A* 418 ms",
+      "saniye": 0.7419851999729872
+    },
+    {
+      "ad": "Rota / Silivri → Beşiktaş",
+      "durum": "BASARILI",
+      "detay": "4 rota; CSR 112 ms, A* 1647 ms",
+      "saniye": 1.9887506000231951
+    },
+    {
+      "ad": "Rota / Üsküdar → Şile",
+      "durum": "BASARILI",
+      "detay": "4 rota; CSR 122 ms, A* 1768 ms",
+      "saniye": 2.1019472000189126
+    },
+    {
+      "ad": "Rota / Serbest koordinat / kısa",
+      "durum": "BASARILI",
+      "detay": "4 rota; CSR 122 ms, A* 16 ms",
+      "saniye": 0.35986600001342595
+    },
+    {
+      "ad": "OSM şarj snapshot",
+      "durum": "BASARILI",
+      "detay": "{'kayit': 113, 'aday': 14, 'dagilim': {'ERISIM_DOGRULANMADI': 71, 'YOLDAN_UZAK': 26, 'OSM_ADAYI_DOGRULANMAMIS': 14, 'CCS2_DOGRULANMADI': 2}, 'izlenebilirlik_eksik': 0, 'eksik_kolonlar': []}",
+      "saniye": 0.4830171000212431
+    },
+    {
+      "ad": "SoC / referans / orta trafik",
+      "durum": "BASARILI",
+      "detay": "referans: eko=UYGUN, hizli=UYGUN",
+      "saniye": 7.833972799940966
+    },
+    {
+      "ad": "SoC / tesla / orta trafik",
+      "durum": "BASARILI",
+      "detay": "tesla: eko=UYGUN, hizli=UYGUN",
+      "saniye": 14.746261399937794
+    },
+    {
+      "ad": "SoC / togg / orta trafik",
+      "durum": "BASARILI",
+      "detay": "togg: eko=UYGUN, hizli=UYGUN",
+      "saniye": 12.571827600011602
+    },
+    {
+      "ad": "OSM tek duraklı rota adayı",
+      "durum": "BASARILI",
+      "detay": "DIREKT_UYGUN; gerçek OSM adayı, saha doğrulanmadı",
+      "saniye": 4.64625990006607
+    },
+    {
+      "ad": "Kadıköy tam dört algoritma",
+      "durum": "BASARILI",
+      "detay": "Dört algoritma; Kadıköy pilot grafı",
+      "saniye": 0.24400309997145087
+    },
+    {
+      "ad": "Kadıköy trafik senaryosu karşılaştırması",
+      "durum": "BASARILI",
+      "detay": "Aynı araç ve güzergâh: serbest, orta, yoğun trafik",
+      "saniye": 0.5674604000523686
+    }
+  ],
+  "kaynaklar": {
+    "istanbul_graf": {
+      "dosya": "istanbul_enerji_dem30.pkl",
+      "bayt": 98222527,
+      "sha256": "4c7fca5610e8aa88045f38ff274f6abeb23ef1f8f1d4c412258457221341205b"
+    },
+    "istanbul_sarj": {
+      "dosya": "istanbul_osm_sarj.csv",
+      "bayt": 20858,
+      "sha256": "e5d47610274c30240271e04873dbd145d33380145c2bf2454a789207889b4251"
+    },
+    "kadikoy_graf": {
+      "dosya": "kadikoy_enerji_dem30.pkl",
+      "bayt": 1308535,
+      "sha256": "5e03f672f398000f352dfd9f3eaf0cd05e66174f37b8d195434fc12ebd3d0d06"
+    }
+  },
+  "hazirlik_ms": {
+    "graf_yukleme": 1534.1383999912068,
+    "scc_ve_konum": 842.9884999059141,
+    "csr_motor": 806.680400040932,
+    "astar_motor": 838.0284999730065
+  },
+  "graf_kalite": {
+    "dugum": 196820,
+    "kenar": 508270,
+    "en_buyuk_scc_dugum": 194013,
+    "scc_payi": 0.985738,
+    "negatif_enerji_kenari": 186609,
+    "eksik_veya_gecersiz_kenar": 0,
+    "yuzde25_ustu_egim_kenari": 2201,
+    "en_buyuk_mutlak_egim_yuzde": 47.609
+  },
+  "serbest_eslesme_m": [
+    61.31532340931596,
+    19.872366328104704
+  ],
+  "sarj_kaynak": {
+    "kayit": 113,
+    "aday": 14,
+    "dagilim": {
+      "ERISIM_DOGRULANMADI": 71,
+      "YOLDAN_UZAK": 26,
+      "OSM_ADAYI_DOGRULANMAMIS": 14,
+      "CCS2_DOGRULANMADI": 2
+    },
+    "izlenebilirlik_eksik": 0,
+    "eksik_kolonlar": []
+  },
+  "dusuk_soc": "UYGUN_ROTA_YOK",
+  "toplam_saniye": 55.54212439991534,
+  "sonuc": "BASARILI",
+  "tablo_satir_sayilari": {
+    "rotalar": 28,
+    "optimum_karsilastirma": 21,
+    "performans": 7,
+    "algoritmalar": 4,
+    "soc": 13,
+    "soc_performans": 6,
+    "sarj_adaylari": 113,
+    "sarj_planlari": 1
+  }
+}

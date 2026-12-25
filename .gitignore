@@ -8,3 +8,20 @@ __pycache__/
 
 # OSMnx önbelleği
 cache/
+# EV-EcoRouting P4.3: yerel deney ciktisi ve gelistirme paketleri
+/reports/*
+!/reports/algoritma_karsilastirma.csv
+!/reports/bitirme_soc_son_kontrol.json
+!/reports/oyuncak_rotalar.csv
+!/reports/oyuncak_tepe_taramasi.csv
+!/reports/oyuncak_tepe_taramasi.png
+!/reports/p2_5_toplu1_sonuclar.zip
+!/reports/p2_6_toplu_kalite_ve_stres.zip
+!/reports/p2_7_toplu_robust1_n6.zip
+!/reports/p2_8_toplu_hiz1_n6.zip
+!/reports/p2_9_toplu_astar1_n6.zip
+!/reports/p3_0_soc_pareto_pareto1_n3.zip
+!/reports/p3_1_kavsak_denetimi.json
+!/reports/pilot_dort_ilce_denetimi.json
+/EV_EcoRouting*.zip
+/EV_EcoRouting_Dosya_Envanteri.txt
