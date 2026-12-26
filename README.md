@@ -4,7 +4,7 @@
 
 OSMnx, sayısal yükseklik modeli (DEM) ve graf tabanlı optimizasyonla, elektrikli araçlar için enerji tüketimini ve yolculuk süresini karşılaştıran bitirme projesi. Prototip, İstanbul il sınırındaki yönlü sürüş ağını kullanır ve batarya rezervi ile şarj ihtiyacını modelleyen bir Streamlit arayüzü sunar.
 
-**Uygulama sürümü:** v0.12.2 · **Nihai model kabulü:** P4.1, 23 Aralık 2026 — başarılı.
+**Uygulama sürümü:** v1.0.0 · **Nihai model kabulü:** P4.1, 23 Aralık 2026 — başarılı.
 
 ## Özellikler
 

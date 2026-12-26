@@ -179,10 +179,21 @@ def test_rapor_cli_ziplendi(tmp_path,monkeypatch):
 
 
 def test_pilot_st_tab_exist():
-    src=(ROOT/'scripts'/'pilot_uygulama.py').read_text(encoding='utf-8')
-    assert 'sek_p24 = st.tabs([' in src
-    assert 'with sek_p24:' in src
-    assert '🔋 Araç–SoC–trafik' in src
+    import ast
+    tree = ast.parse((ROOT/'scripts/pilot_uygulama.py').read_text(encoding='utf-8'))
+    tabs = [n for n in ast.walk(tree) if isinstance(n, ast.Assign)
+            and isinstance(n.value, ast.Call) and ast.unparse(n.value.func) == 'st.tabs']
+    assert any(isinstance(t, ast.Tuple) and any(isinstance(e, ast.Name) and e.id == 'sek_p24' for e in t.elts)
+               and isinstance(n.value.args[0], (ast.List, ast.Tuple))
+               and len(t.elts) == len(n.value.args[0].elts)
+               for n in tabs for t in n.targets)
+    panel = next(n for n in ast.walk(tree) if isinstance(n, ast.With)
+                 and any(ast.unparse(i.context_expr) == 'sek_p24' for i in n.items))
+    branch = next(n for n in panel.body if isinstance(n, ast.If)
+                  and ast.unparse(n.test) == "'--teknik-arsiv' not in sys.argv")
+    calls = {ast.unparse(n.func) for stmt in branch.body for n in ast.walk(stmt) if isinstance(n, ast.Call)}
+    assert {'kolay_soc_panel', 'soc_panel'} <= calls
+    assert branch.orelse
 
 
 def test_osm_snapshot_yalniz_acik_bilgi():

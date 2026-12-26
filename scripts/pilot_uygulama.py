@@ -1,10 +1,6 @@
-"""EV-EcoRouting Streamlit v0.9.0 — sadeleştirilmiş bitirme SoC pilotu.
-
-P3.0 araştırma sürümü (pilot v0.6.0) yalnız --teknik-arsiv ile ayrı çalışma modunda korunur.
-Eski test etiketleri: 🔋 Araç–SoC–trafik; SoC kısıtlı en hızlı rota.
+"""EV-EcoRouting Streamlit v1.0.0 — rota karşılaştırması ve SoC.
 
 Başlat: python -m streamlit run scripts/pilot_uygulama.py
-Mevcut graf/pickle/enerji motoru değiştirilmez; Model A ve L1 varsayımsaldır.
 """
 from __future__ import annotations
 import sys
@@ -34,7 +30,7 @@ from evroute.pilot_gorseller import (
     harita_ciz, od_etiketleri, odak_rota_kodu, secili_rota_ozeti, rota_dugum_satirlari,
     sade_nokta_adi)
 
-st.set_page_config(page_title='EV-EcoRouting | İstanbul v0.12.2', page_icon='⚡', layout='wide')
+st.set_page_config(page_title='EV-EcoRouting | İstanbul v1.0.0', page_icon='⚡', layout='wide')
 
 @st.cache_resource(show_spinner='Enerji grafları yükleniyor…')
 def yukle(ad: str, sigma: int):
@@ -111,9 +107,9 @@ st.title('⚡ EV-EcoRouting | Elektrikli araç rota karşılaştırması')
 pilot_ilceler=('uskudar','kadikoy','besiktas','kartal')
 uygun_ilceler=[x for x in ('istanbul',*pilot_ilceler) if veri_hazir(ROOT,x)]
 if 'istanbul' not in uygun_ilceler:
-    st.info('İstanbul ağı henüz hazır değil. Dört pilot ilçe kullanılabilir. Şehir hazırlığı: scripts/p3_4_istanbul_veri_kabul.py --hazirla')
+    st.info('İstanbul ağı henüz hazır değil.')
 if not uygun_ilceler:
-    st.error('Pilot yol ağı verileri bulunamadı. Önce veri dosyalarını hazırlayın.')
+    st.error('Pilot yol ağı verileri bulunamadı.')
     st.stop()
 def ilce_degisti():
     for k in ('pilot_son_secim','pilot_son_etiketler','pilot_son_oracle','p24_rapor','kolay_sonuc','kolay_graf_motor'):
@@ -121,12 +117,11 @@ def ilce_degisti():
     st.session_state['pilot_ters_yon']=False
     st.session_state.pop('pilot_ornek_senaryo',None)
 ad = st.sidebar.selectbox('Çalışma bölgesi', uygun_ilceler,
-        help='Pilot ilçe veya tüm İstanbul yol ağı seçilebilir.',
+        help='Pilot ilçe veya tüm İstanbul.',
         format_func=lambda x:{'istanbul':'Tüm İstanbul','uskudar':'Üsküdar','kadikoy':'Kadıköy',
                         'besiktas':'Beşiktaş','kartal':'Kartal'}[x],
         key='pilot_ilce',on_change=ilce_degisti)
-st.caption(f'{ad.title()} · OpenStreetMap yol ağı · Copernicus GLO-30 · '
-           'Ana rota paneli L1 referans araç; araç/SoC senaryoları ayrı sekmede')
+st.caption(f'{ad.title()} · OpenStreetMap yol ağı · Copernicus GLO-30')
 
 try:
     scc, idx = scc_ve_indeks(ad)
@@ -213,7 +208,7 @@ with st.sidebar:
                             st.rerun()
                 st.caption(' · '.join(f'{r}: {c[0]:.5f}, {c[1]:.5f}' for r,c in noktalar.items()) or 'Henüz konum seçilmedi.')
             if not {'Başlangıç','Hedef'}.issubset(noktalar):
-                st.info('Haritadan iki konumu da seç.')
+                st.info('Haritadan başlangıç ve hedef seç.')
                 st.stop()
             lat1,lon1=noktalar['Başlangıç'];lat2,lon2=noktalar['Hedef']
         else:
@@ -252,15 +247,22 @@ with st.sidebar:
 
     sigma = st.selectbox('Yükseklik verisi', sigma_secenekleri(ad), index=0 if ad=='istanbul' else 1, key=f'dem_{ad}',
         format_func=lambda x: 'Ham yükseklik verisi' if x == 0 else f'{x} m yumuşatma')
-    st.caption('Yumuşatma mesafesi bir veri işleme ayarıdır; doğruluk ölçüsü değildir.')
+    st.caption('Yumuşatma bir veri işleme ayarıdır; doğruluk ölçüsü değildir.')
     yon_degisim_istegi = st.session_state.pop('pilot_yon_hesapla', False)
     hesapla_basildi = st.button('Rotaları hesapla', type='primary', use_container_width=True)
     goster = hesapla_basildi or yon_degisim_istegi
-    detay_geometri = st.checkbox('Ayrıntılı yol çizimi (daha yavaş)', value=False,
-                                help='Kapalıyken rota düğümleri çizilir; hesaplanan yol ve maliyet değişmez.') if ad=='istanbul' else True
-    iste_pareto = st.checkbox('Dengeli rotayı hesapla (deneysel)', value=False,
-                             help='İstanbul: hızlı ağırlıklı adaylar; pilot ilçeler: tam Pareto araması.')
-    st.caption('Batarya ve şarj seçenekleri için 🔋 Batarya ve SoC sekmesini açın.')
+
+    detay_geometri = st.checkbox(
+        'Ayrıntılı yol çizimi',
+        value=False,
+        help='Açıldığında rota, yolların gerçek kıvrımlarına uygun çizilir. Mesafe, süre ve enerji hesapları değişmez.'
+    ) if ad == 'istanbul' else True
+
+    iste_pareto = st.checkbox(
+        'Dengeli rotayı hesapla (deneysel)',
+        value=False,
+        help='Enerji tüketimi ile yolculuk süresi arasında denge kuran bir rota arar.'
+    )
 
 if goster:
     st.session_state['pilot_son_secim'] = (ad, s, t, sigma)
@@ -269,7 +271,7 @@ if 'pilot_son_secim' not in st.session_state:
     st.info('Güzergâhı seçip **Rotaları hesapla** düğmesine bas.')
     st.stop()
 if st.session_state['pilot_son_secim'] != (ad, s, t, sigma):
-    st.info('Seçim değişti. Yeni güzergâh için **Rotaları hesapla** düğmesine bas.')
+    st.info('Seçim değişti. Yeniden **Rotaları hesapla**.')
     st.stop()
 if st.session_state.get('pilot_son_etiketler') != (bas_etiket, hedef_etiket):
     st.info('Başlangıç veya varış etiketi değişti. Güncel güzergâhı yeniden hesapla.')
@@ -287,7 +289,7 @@ try:
         st.error('Hesaplanan güzergâhın başlangıç ve varış düğümleri seçiminizle uyuşmuyor.')
         st.stop()
 except Exception as exc:
-    st.error(f'Rota hesabı tamamlanamadı: {exc}. Farklı yol noktaları seçmeyi deneyin; bağlantısız bileşenler arasında araç rotası bulunmayabilir.')
+    st.error(f'Rota hesabı tamamlanamadı: {exc}. Farklı yol noktaları seçmeyi deneyin.')
     st.stop()
 
 pareto_bilgi = None
@@ -318,7 +320,7 @@ with st.sidebar:
         secenekler.append(ADLAR['denge'])
     oncelik = st.radio('Haritada vurgula', secenekler,
                       format_func=lambda secim: f'{secim} birlikte' if secim==beraber else secim)
-    st.caption('Seçili rota haritada vurgulanır; katman menüsünden rotalar gizlenebilir.')
+    st.caption('Tek rota seçildiğinde haritada vurgulanır.')
 
 ozet = karsilastirma_ozeti(sonuc)
 
@@ -328,9 +330,9 @@ c2.metric('En hızlı rota', f"{routes['hizli']['sure_s']/60.:.2f} dk")
 c3.metric('En ekonomik rota', f"{routes['eko']['enerji_wh']:.1f} Wh")
 c4.metric('Eko rota ek süresi', f"{ozet['ek_sure_dk']:+.2f} dk")
 if ozet['ayni_yol']:
-    st.info('En ekonomik ve en hızlı rota aynı yol; bu başlangıç/hedefte rota farkı yok.')
+    st.info('En ekonomik ve en hızlı rota aynı yol.')
 if ozet['tasarruf_yuzde'] is not None:
-    st.caption(f"Hızlı rotaya göre hesaplanan enerji farkı: %{100*ozet['tasarruf_yuzde']:.2f}. Bu oran gerçek araç ölçümüne dayanmıyor.")
+    st.caption(f"Hızlı rotaya göre enerji farkı: %{100*ozet['tasarruf_yuzde']:.2f}")
 else:
     st.caption('Enerji karşılaştırmasının yüzde hesabı için gerekli koşul sağlanmadı.')
 
@@ -344,12 +346,17 @@ with sol:
                + (' · Mor: dengeli.' if 'denge' in routes else '.')
                + (' Çizimler OpenStreetMap geometrilerini izler.' if detay_geometri else ' Hızlı çizim: yol düğümleri arası doğrular.'))
 with sag:
-    st.subheader('Seçilen rota')
     odak = odak_rota_kodu(oncelik)
-    secili = secili_rota_ozeti(sonuc, odak)
-    st.markdown(f"**Rota:** {ADLAR[odak]}")
     if oncelik in ('Üç rota', 'Tüm rotalar'):
-        st.caption('Rotalar birlikte görüntülenirken burada en ekonomik rotanın bilgileri gösterilir.')
+        st.subheader('Rota ayrıntıları')
+        kodlar = rota_sirasi(sonuc)
+        odak = st.selectbox('Rota', kodlar, index=kodlar.index(odak),
+                            format_func=lambda kod: ADLAR[kod],
+                            key=f'pilot_ayrinti_{beraber}')
+    else:
+        st.subheader('Seçilen rota')
+        st.markdown(f"**Rota:** {ADLAR[odak]}")
+    secili = secili_rota_ozeti(sonuc, odak)
     st.markdown(f"**Başlangıç:** {gorunen_baslangic}")
     st.markdown(f"**Varış:** {gorunen_hedef}")
     st.metric('Tahmini net enerji', f"{secili['enerji_wh']:.1f} Wh")
@@ -364,16 +371,16 @@ with sag:
     st.caption(f"Yükseklik verisi: {'Ham DEM' if sigma==0 else f'{sigma} m yumuşatma'} · Model: uç-nokta")
     with st.expander('Teknik düğüm kimlikleri'):
         st.code(f'Başlangıç: {s}\nHedef: {t}')
-    st.info('Enerji değerleri hesaplamadır; araçla yapılmış bir yol testinin sonucu değildir.', icon='ℹ️')
+    st.caption('ℹ️ Simülasyondur.')
 
 st.subheader('Temel rota karşılaştırması')
-st.caption('Referans araç · Serbest akış · Batarya rezervi ve kavşak beklemesi hariç.')
+st.caption('Referans araç ve Serbest trafik altında SoC rezervi ve kavşak beklemesi dahil edilmeden hesaplanmıştır.')
 if ad=='istanbul':
-    st.caption('Temel rotalar: yönlü CSR Dijkstra (enerji potansiyelle düzeltilir). A* ve Bellman-Ford algoritma kontrolünde korunur.')
+    st.caption('İstanbul: CSR Dijkstra.')
     if 'denge' in routes:
-        st.caption('Dengeli: ağırlıklı adaylardan seçilen zaman–enerji uzlaşması; tam Pareto garantisi yok.')
+        st.caption('Dengeli: süre–enerji uzlaşması.')
 if tuple(routes['kisa']['yol']) == tuple(routes['eko']['yol']):
-    st.caption('En kısa ve en ekonomik rota bu sorguda aynı güzergâhı kullanıyor.')
+    st.caption('ℹ️ En kısa ve en ekonomik rota bu sorguda aynı güzergâhı kullanıyor.')
 tablo = pd.DataFrame(karsilastirma_satirlari(sonuc))
 st.dataframe(tablo, hide_index=True, use_container_width=True)
 st.download_button('Karşılaştırma tablosunu indir (CSV)', tablo.to_csv(index=False).encode('utf-8-sig'),
@@ -417,43 +424,70 @@ with sek_pareto:
                      alt.Tooltip('Enerji (Wh):Q', format='.2f')]
         ).properties(height=330))
         st.altair_chart(grafik, width='stretch')
-        st.caption('İstanbul: en fazla beş ağırlıklı arama ve iki uç optimum; tam Pareto kümesi değil. Normalize edilmiş en büyük zaman/enerji kaybı en küçük aday seçilir.' if ad=='istanbul' else 'Dengeli seçenek, normalize zaman ve enerji pişmanlığını eşit önemseyen '
-                   'geçici uzlaşma kuralıyla seçilir; nihai ağırlık tercihi değildir.')
+        st.caption('İstanbul: sınırlı aday kümesi; tam Pareto garantisi yok.' if ad=='istanbul'
+                   else 'Doğrulanmış Pareto kümesinden süre ve enerji dengesi seçilir.')
     else:
-        st.info('Pareto seçeneklerini görmek için sol taraftan “Dengeli rotayı hesapla” seçimini aç.')
+        st.info('Dengeli rotayı hesaplamak için sol paneldeki seçeneği aç.')
 
 with sek_dem:
-    if ad=='istanbul':
-        st.info('İstanbul genelinde pilot deneylerden seçilen 30 m yumuşatma kullanılıyor. Üç DEM duyarlılık varyantı dört pilot ilçede korunuyor.')
-    elif st.checkbox('Üç DEM varyantını karşılaştır',key='dem_karsilastir'):
-        st.markdown('**Aynı güzergâh üç farklı yükseklik verisiyle hesaplandı.**')
+    if ad == 'istanbul':
+        st.info('İstanbul: 30 m yumuşatma. DEM karşılaştırması dört pilot ilçede yapılabilir.')
+
+    elif st.checkbox(
+        'Farklı DEM yumuşatma değerlerini karşılaştır',
+        key='dem_karsilastir'
+    ):
+        st.markdown(
+            '**Farklı yükseklik yumuşatma değerlerinin rota ve enerji '
+            'tüketimi üzerindeki etkisi karşılaştırılır.**'
+        )
+
         try:
             tum = {sm: hesapla(ad, sm, s, t, False) for sm in SIGMALAR}
             dem_tablo = pd.DataFrame(dem_satirlari(tum, sigma))
             st.dataframe(dem_tablo, hide_index=True, use_container_width=True)
+
             band = dem_aralik_ozeti(tum)
-            st.metric('Hesaplanan enerji farkı aralığı',
-                      f"{band['min_wh']:.1f} – {band['max_wh']:.1f} Wh")
+
+            st.metric(
+                'Hesaplanan enerji tasarrufu aralığı',
+                f"{band['min_wh']:.1f} – {band['max_wh']:.1f} Wh"
+            )
+
             if band['tumunde_pozitif']:
-                st.success('Üç yükseklik verisi seçeneğinde de ekonomik rota daha az enerji tüketiyor olarak hesaplandı.')
+                st.success(
+                    'Ekonomik rota, üç yumuşatma değerinde de '
+                    'daha az enerji tüketmektedir.'
+                )
+
             elif band['tumunde_ayni']:
-                st.info('Üç yükseklik verisi seçeneğinde de hesaplanan enerji farkı sıfır.')
+                st.info(
+                    'Üç yumuşatma değerinde de rotalar arasında '
+                    'enerji tüketimi farkı bulunmamaktadır.'
+                )
+
             else:
-                st.warning('Yükseklik verisi değiştiğinde hesaplanan enerji farkının yönü veya büyüklüğü değişiyor.')
-            st.caption('Bu aralık bir güven aralığı değildir. Her yükseklik seçeneğinde rotalar yeniden hesaplanmıştır.')
+                st.warning(
+                    'Yumuşatma değiştiğinde hesaplanan enerji farkı değişiyor.'
+                )
+
+            st.caption(
+                'Aynı başlangıç ve hedef için üç hesaplamanın min–maks aralığıdır; bir güven aralığı değildir.'
+            )
+
         except Exception as exc:
-            st.error(f'DEM varyantları hesaplanamadı: {exc}')
+            st.error(f'DEM karşılaştırması yapılamadı: {exc}')
 
 with sek_oracle:
     @getattr(st,'fragment',lambda f:f)
     def oracle_panel():
-        st.caption('Ham enerji Bellman-Ford; diğer algoritmalar potansiyelle yeniden ağırlıklandırılmış aynı şehir grafını kullanır.')
+        st.caption('Bellman-Ford ham enerjiyi, diğerleri yeniden ağırlıklandırılmış enerjiyi kullanır.')
         col1,col2=st.columns(2)
         with col1:
             hizli=st.button('Hızlı kontrol (3 algoritma)',key='oracle_hizli')
         with col2:
             tam=st.button('Bellman-Ford ile kontrol et (4 algoritma)',key='oracle_v03')
-        st.caption('Tam kontrol tüm erişilebilir ağı tarar; kısa güzergâhlarda bile uzun sürebilir. Hızlı kontrolde Bellman-Ford çalıştırılmaz.')
+        st.caption('Hızlı kontrol Bellman-Ford içermez. Tam kontrol uzun sürebilir.')
         if hizli or tam:
             st.session_state.pop('pilot_son_oracle',None)
             with st.spinner('Algoritmalar ayrı ayrı çalışıyor…'):
@@ -478,27 +512,27 @@ with sek_oracle:
                     'Arama (ms)':round(r['sure_ms'],3),'Düğüm':r['dugum'],'Düğüm ölçüsü':r['dugum_turu']
                     } for r in oracle['satirlar']])
                 st.dataframe(tablo_alg,hide_index=True,use_container_width=True)
-                st.caption(f"Ortak ön hazırlık: {oracle['hazirlik_ms']:.2f} ms. Arama sürelerine dahil değil. Bellman-Ford erişilen düğümleri, diğerleri genişletilen düğümleri sayar; çift yönlü aramada iki yön toplamı alınır. Tek çalıştırma süresi donanıma bağlıdır.")
+                st.caption(f"Ortak hazırlık: {oracle['hazirlik_ms']:.2f} ms (arama süresine dahil değil).")
+                st.caption('Düğüm: Bellman-Ford erişilen, diğerleri genişletilen (çift yönlü: toplam). Süreler donanıma bağlıdır.')
     oracle_panel()
 
 with sek_uyari:
     st.markdown('**Hesaplama yöntemi ve sınırlar**')
-    st.markdown('''
-- **Enerji hesabı:** Yol bölümlerinin tahmini batarya enerjileri toplanır. Kullanılan araç parametreleri referans değerlerdir.
-- **Yükseklik:** Copernicus GLO-30 kentsel yüzey verisidir. Yol kotunu, özellikle köprü ve tünellerde, kesin olarak göstermeyebilir.
-- **Hız:** Ana rota görünümünde serbest akış tahmini hızları kullanılır. SoC sekmesinde hız, kavşak beklemesi ve dur-kalk kaybı senaryo olarak hesaplanabilir; canlı trafik değildir.
-- **Batarya:** Ana rota panelindeki üç temel yol SoC kullanmaz. 🔋 Batarya ve SoC sekmesinde SoC-farkında rota seçimi ve tek şarj adayı karşılaştırması vardır.
-- **Model seçimi:** Şimdilik uç-nokta enerji modeli kullanılır. Profil modelleriyle karşılaştırma deneyleri tamamlanmış, ana modelin nihai seçimi yapılmamıştır.
-- **Farklı yükseklik seçenekleri:** Görülen min–maks değerler veri duyarlılığıdır; istatistiksel güven aralığı değildir.
-- **Algoritma kontrolü:** Bellman-Ford eşleşmesi hesaplanan minimumu doğrular; bir elektrikli araçta ölçülen tüketimi değil.
-- **Dengeli rota (deneysel):** İstanbul’da ağırlıklı maliyet adaylarından seçilir (tam Pareto garantisi yok). Pilot ilçelerde tam Pareto araması 25.000 etiket veya 30 saniye ile sınırlıdır. Seçim kuralı danışman onayı bekler.
-- **Geliştirilmekte olanlar:** Gerçek istasyon uygunluğu ve güç eğrileri, doğrulanmış araç tüketimi, ölçülmüş kavşak süreleri ve saha doğrulaması.
-''')
+    st.markdown("""
+- **Yol ağı:** OpenStreetMap, yönlü yollar. Haritadaki noktalar en yakın uygun yol düğümüne eşleştirilir.
+- **Yükseklik:** Copernicus GLO-30; İstanbul'da 30 m yumuşatma. Köprü ve tünel kotları kesin olmayabilir.
+- **Enerji:** Uç-nokta eğimi, kütle, yuvarlanma, hava direnci, yardımcı güç ve rejenerasyon. Ana rotalarda referans araç ve serbest akış; SoC kısıtı yoktur.
+- **Algoritmalar:** İstanbul'da CSR Dijkstra, pilotlarda A*. Negatif enerji potansiyelle düzeltilir; Bellman-Ford ham maliyeti doğrular.
+- **Dengeli rota:** Süre–enerji uzlaşması. İstanbul'da sınırlı adaylar; pilotlarda tam Pareto araması (25.000 etiket / 30 sn sınırı).
+- **Batarya (SoC):** Seçilen araç, varsayımsal kapasite ve trafikle yeniden hesaplanır. Düğüm sonunda minimum rezerv ve %100 doluluk sınırı kontrol edilir.
+- **Şarj:** Gerektiğinde tek duraklı aday; OSM erişim, soket, güç ve müsaitlik garantisi vermez.
+- **Sınırlar:** Trafik, kavşak ve tüketim tahminidir. Canlı veri veya saha doğrulaması yoktur. Harita altlığı internet ister.
+""")
 
-st.caption('EV-EcoRouting v0.12.2 · Hesaplama yerel; harita altlığı ve isteğe bağlı OSM istasyon sorgusu internet ister.')
+st.caption('EV-EcoRouting v1.0.0 - by İrem Karayel.')
 
 
-# pilot v0.5.3 -> v0.5.4: bağımsız senaryo sekmesi; ana referans rotalara dokunmaz.
+# pilot v0.5.3 -> v0.5.4: bağımsız senaryo sekmesi;
 with sek_p24:
     if '--teknik-arsiv' not in sys.argv:
         from evroute.soc_kolay_ui import kolay_soc_panel
@@ -512,8 +546,7 @@ with sek_p24:
     else:
         st.caption("Teknik arşiv · Önceki hız senaryoları, kavşak ek modeli olmadan.")
         if st.checkbox('Gelişmiş araştırma ekranını aç (yalnızca teknik arşiv)',
-                       value=False, key='soc_eskisi',
-                       help='Önceki tüm P2/P3 teknik kontrollerini burada sakladık; günlük kullanım için gerekli değil.'):
+                       value=False, key='soc_eskisi'):
             import hashlib
             from evroute.p2_4_entegrasyon import (KAPASITELER, TRAFIK, arac_olustur,
                  trafik_senaryosu_grafi, senaryo_grafi_od, istasyon_eslestir, osm_indir)
@@ -530,7 +563,7 @@ with sek_p24:
             from evroute.p3_0_soc_pareto import soc_pareto_rotalari, dengeli_soc_sec
             from evroute.bitirme_soc_karar import karar_ozeti
             st.subheader('🔋 Batarya doluluğuna göre rota seçimi')
-            st.caption('Önce aracın kütle ve varsayımsal batarya kapasitesini seç; tek düğmeyle SoC-uygun en hızlı, en ekonomik ve gerekirse şarjlı alternatifleri hesapla.')
+            st.caption('Önce aracın kütle ve varsayımsal batarya kapasitesini seç; SoC-uygun en hızlı, en ekonomik ve gerekirse şarjlı alternatifleri hesapla.')
             st.warning('Bu sekme araştırma prototipidir: canlı trafik, gerçek Togg/Tesla verimleri '
                        'veya istasyon müsaitliği sağlamaz. Kullanılabilir kapasite ve şarj eğrisi varsayımsaldır.')
 
@@ -600,7 +633,7 @@ with sek_p24:
             p25_anahtar=(ad,sigma,s,t,p25_arac,p25_kap,p25_trafik,p25_soc,
                          p25_rez,p25_model,p25_baglanti,p25_demo,p25_imza)
 
-            tek_hesap = st.button('⚡ SoC-uygun rotaları ve şarj seçeneğini hesapla',
+            tek_hesap = st.button('SoC-uygun rotaları ve şarj seçeneğini hesapla',
                          type='primary',key='p25_hesapla',use_container_width=True)
             if tek_hesap:
                 if p25_soc < p25_rez:
@@ -667,13 +700,13 @@ with sek_p24:
                         st.dataframe(pd.DataFrame(stres),hide_index=True,use_container_width=True)
                         if any(x['durum']!='UYGUN' for x in stres[1:]):
                             st.warning('Nominal rota uygun, ancak keşifsel muhafazakâr enerji senaryolarının '
-                                       'bazılarında rezerv ihlal ediliyor. Gerçek yol güvenliği kanıtlanmış değildir.')
+                                       'bazılarında rezerv ihlal ediliyor.')
                         st.caption('Enerji sapmaları (+%10/+%20 tüketim, azaltılmış rejenerasyon) '
                                    'ölçülmüş hata aralığı değil, keşifsel stres senaryosudur.')
                     with st.expander('İleri kontrol: stres altında yeniden rota (isteğe bağlı)', expanded=False):
                         st.markdown('**🛡️ İsteğe bağlı: stres altında yeniden rota ve şarj kontrolü**')
                         st.caption('Burada enerji sapması biliniyor varsayılarak aynı başlangıç–hedef için '
-                                   'SoC araması yeniden çalıştırılır. Gerçek yol güvenliği garantisi değildir.')
+                                   'SoC araması yeniden çalıştırılır.')
                         if st.button('Stres altında yeniden rota ara ve şarj adayını denetle',key='p27_hesapla'):
                             try:
                                 with st.spinner('Nominal, %10 ve %20 sapmada SoC-optimum yollar aranıyor…'):
@@ -707,8 +740,7 @@ with sek_p24:
                                 st.info('Eski yol stres altında rezervi ihlal ediyor; yeniden arama '
                                         'bu senaryoda başka bir SoC-uygun yol buldu.')
                             elif not p27_son['yeniden_opt_uygun']:
-                                st.warning('Bu stres senaryosunda şarjsız SoC-uygun yol bulunamadı. '
-                                           'Bu, gerçek ulaşımın olanaksızlığı kanıtı değildir.')
+                                st.warning('Bu stres senaryosunda şarjsız SoC-uygun yol bulunamadı.')
                             if charge:
                                 st.markdown('**Aynı tek şarj durağı ve hedef SoC altında dayanıklılık**')
                                 st.dataframe(pd.DataFrame([{'Enerji sapması (%)':x['sapma_yuzde'],
@@ -873,8 +905,7 @@ with sek_p24:
                                                'sapmasında da düğüm-sonu rezervi koruyor.')
                                 else:
                                     st.warning('Seçilen dengeli rota, +%20 keşifsel enerji '
-                                               'sapmasında rezervi koruyamıyor. Bu durum '
-                                               'gerçek sürüş riski için istatistiksel ölçü değildir.')
+                                               'sapmasında rezervi koruyamıyor.')
                                 st.caption('Zaman önceliği hesaplanan tam kümeden seçim yapar; '
                                            'kaydırıcı etiket aramasını tekrar başlatmaz. '
                                            'Şarj/kenar içi SoC ve canlı trafik yok.')

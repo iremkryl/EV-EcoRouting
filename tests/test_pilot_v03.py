@@ -23,9 +23,23 @@ def test_arayuz_derlenebilir_ve_etiketler_hesaba_bagli():
 
 
 def test_arayuzde_abartili_kesinlik_ve_yapay_terimler_yok():
-    metin = (ROOT/'scripts'/'pilot_uygulama.py').read_text(encoding='utf-8')
+    metin = (ROOT/'scripts/pilot_uygulama.py').read_text(encoding='utf-8')
+    tree = ast.parse(metin)
+    # Uyarının tam cümlesi değil, kullanıcıya gösterilen kapsamı kontrol edilir.
+    panel = next(n for n in ast.walk(tree) if isinstance(n, ast.With)
+                 and any(ast.unparse(i.context_expr) == 'sek_uyari' for i in n.items))
+    def yazi(node):
+        return ' '.join(n.value for n in ast.walk(node)
+                        if isinstance(n, ast.Constant) and isinstance(n.value, str)).lower()
+    messages = [yazi(n) for n in ast.walk(panel) if isinstance(n, ast.Call)
+                and ast.unparse(n.func) in ('st.markdown', 'st.caption', 'st.info', 'st.warning')]
+    assert any(('tahmin' in m or 'simülasyon' in m or 'deneysel' in m)
+               and 'canlı' in m and ('yok' in m or 'değil' in m)
+               and ('saha' in m or 'ölçüm' in m) for m in messages)
+    captions = [yazi(n) for n in ast.walk(tree) if isinstance(n, ast.Call)
+                and ast.unparse(n.func) == 'st.caption']
+    assert any('güven aralığı' in m and ('değil' in m or 'yok' in m) for m in captions)
+    assert any('doluluk' in m and ('sınır' in m or '%100' in m)
+               and ('değil' in m or 'yok' in m or 'hariç' in m) for m in captions)
     for soz in ('Koşullu model içi oran', 'Odak rota özeti', 'Model içi enerji farkı'):
         assert soz not in metin
-    assert 'gerçek araç ölçümüne dayanmıyor' in metin
-    assert 'bir güven aralığı değildir' in metin
-    assert 'Bataryanın doluluk sınırı' in metin

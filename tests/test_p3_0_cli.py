@@ -111,8 +111,24 @@ def test_eski_gercek_rapor_sha(tmp_path):
 
 
 def test_pilot_arayuz_baglantisi():
-    s=(ROOT/'scripts/pilot_uygulama.py').read_text(encoding='utf8')
-    for snippet in ('pilot v0.6.0','soc_pareto_rotalari',
-                    'SoC-Pareto seçeneklerini hesapla','SoC-uygun dengeli (P3.0)',
-                    'dengeli_soc_sec','Tam SoC-Pareto rota sayısı'):
-        assert snippet in s
+    import ast
+    tree = ast.parse((ROOT/'scripts/pilot_uygulama.py').read_text(encoding='utf8'))
+    branch = next(n for n in ast.walk(tree) if isinstance(n, ast.If)
+                  and isinstance(n.test, ast.Call) and ast.unparse(n.test.func) == 'st.button'
+                  and any(k.arg == 'key' and isinstance(k.value, ast.Constant)
+                          and k.value.value == 'p30_hesapla' for k in n.test.keywords))
+    assert any(isinstance(n, ast.Call) and ast.unparse(n.func) == 'soc_pareto_rotalari'
+               for n in ast.walk(branch))
+    assert any(isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Store)
+               and ast.unparse(n.value) == 'st.session_state'
+               and isinstance(n.slice, ast.Constant) and n.slice.value == 'p30_rapor'
+               for n in ast.walk(branch))
+    choice = next(n for n in ast.walk(tree) if isinstance(n, ast.Call)
+                  and ast.unparse(n.func) == 'dengeli_soc_sec')
+    assert any(k.arg == 'zaman_onceligi' and 'p30_zaman' in ast.unparse(k.value)
+               for k in choice.keywords)
+    assert any(isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+               and n.func.attr == 'metric' and len(n.args) >= 2
+               and ast.unparse(n.args[1]) == "p30_data['pareto_adet']" for n in ast.walk(tree))
+    assert any(isinstance(n, ast.Assign) and ast.unparse(n.value) == "chosen['yol']"
+               and any(ast.unparse(t) == 'p30_yol' for t in n.targets) for n in ast.walk(tree))

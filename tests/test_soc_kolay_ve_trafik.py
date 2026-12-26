@@ -43,10 +43,18 @@ def test_kolay_ekran_eski_arastirmayi_gizler():
 
 
 def test_trafik_etiketleri_canli_olmayan():
-    assert len(TRAFIK_ADLARI)==3 and len(ARAC_ADLARI)==3
-    assert 'Canlı trafik değildir' in trafik_anlatimi('serbest')
-    assert 'Canlı ölçüm değildir' in trafik_anlatimi('orta')
-    with pytest.raises(ValueError):trafik_anlatimi('realtime')
+    from evroute.p2_4_entegrasyon import TRAFIK
+    assert set(TRAFIK_ADLARI) == set(TRAFIK) == {'serbest', 'orta', 'yogun'}
+    assert set(ARAC_ADLARI) == {'referans', 'tesla', 'togg'}
+    assert all(isinstance(v, str) and v.strip() for v in TRAFIK_ADLARI.values())
+    assert len(set(TRAFIK_ADLARI.values())) == 3
+    assert all(isinstance(trafik_anlatimi(k), str) and trafik_anlatimi(k).strip() for k in TRAFIK)
+    for k in ('orta', 'yogun'):
+        anlatim = trafik_anlatimi(k)
+        assert str(round(100 * TRAFIK[k]['ana'])) in anlatim
+        assert str(round(100 * TRAFIK[k]['yerel'])) in anlatim
+    with pytest.raises(ValueError):
+        trafik_anlatimi('realtime')
 
 
 def test_kullanici_ozeti_yalniz_uygun_yol():

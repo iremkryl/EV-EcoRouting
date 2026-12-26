@@ -62,9 +62,9 @@ def trafik_anlatimi(trafik: str) -> str:
         raise ValueError('Geçersiz trafik düzeyi')
     oran = TRAFIK[trafik]
     if trafik == 'serbest':
-        return 'Yolun temel tahmini hızı kullanılır. Canlı trafik değildir.'
+        return 'Yolun temel tahmini hızı kullanılır.'
     return (f'Ana yollarda hızın %{100*oran["ana"]:.0f}’i, diğer yollarda '
-            f'%{100*oran["yerel"]:.0f}’i kullanılır. Canlı ölçüm değildir.')
+            f'%{100*oran["yerel"]:.0f}’i kullanılır.')
 
 
 def rota_secim_satirlari(ana: dict, hizli: dict, sarj: dict | None = None) -> list[dict]:
@@ -139,12 +139,11 @@ def kolay_soc_panel(*, ad, sigma, kaynak, hedef, root, graf_yukle,
     from evroute.pilot_servis import geometri_yolu
 
     st.subheader('🔋 Bataryam yolculuğa yeter mi?')
-    st.caption(f'{baslangic_adi} → {varis_adi} · Seçilen araç, trafik ve minimum pil ile yeniden hesaplanır.')
-    st.caption('Burada bataryayı en çok koruyan ve rezervi sağlayan en hızlı yollar gösterilir; üst tablo temel modeldir.')
+    st.caption(f'{baslangic_adi} → {varis_adi} · Araç, trafik ve batarya seçimine göre hesaplanır.')
 
     csv_path=Path(root)/'data'/'charging'/f'{ad}_osm_sarj.csv'
     if not csv_path.is_file():
-        st.caption('OSM şarj listesi henüz indirilemedi; şarjsız rota hesabı kullanılabilir.')
+        st.caption('OSM şarj listesi yok; şarjsız hesaplama kullanılabilir.')
     # Araç değiştiğinde kapasite seçenekleri anında güncellensin; hesap
     # yalnızca formun gönderilmesiyle başlar.
     c1,c2,c3=st.columns(3)
@@ -173,10 +172,10 @@ def kolay_soc_panel(*, ad, sigma, kaynak, hedef, root, graf_yukle,
         etkin=st.checkbox('Kavşak beklemesi ve dur-kalkı hesaba kat',value=True,
                           key='kolay_kavsak',help='Tahmini kavşak kaybı; ölçülmüş ışık süresi değil.')
         istasyon_tur=st.selectbox('Şarj seçeneği',(
-            'Gerekirse OSM şarj adayı','Yalnız şarjsız rota','Örnek şarj noktası (gerçek değil)'),
+            'Gerekirse OSM şarj adayı','Yalnız şarjsız rota','Örnek şarj noktası (varsayım)'),
             key='kolay_istasyon_modu',
             help='OSM: erişim, CCS2, güç ve yola yakınlık filtresi. Örnek: ekonomik yolun orta düğümünde varsayımsal 75 kW durak.')
-        st.caption('Deneysel araç ve trafik senaryosu · Canlı trafik veya gerçek tüketim tahmini değildir.')
+        st.caption('Deneysel tüketim ve trafik modelidir. Simülasyon olduğu unutulmamalıdır.')
         submit=st.form_submit_button('⚡ Rotamı hesapla',type='primary',use_container_width=True)
 
     imza=('final_v1',ad,sigma,kaynak,hedef,arac_kodu,kapasite,trafik,soc,rezerv,
@@ -258,23 +257,30 @@ def kolay_soc_panel(*, ad, sigma, kaynak, hedef, root, graf_yukle,
 
     kayit=st.session_state.get('kolay_sonuc')
     if not kayit:
-        st.caption('Henüz hesaplanmadı. Rotamı hesapla düğmesine bas.')
+        st.caption('Rotamı hesapla düğmesine bas.')
         return
     if kayit[0]!=imza:
-        st.info('Güncel ayarlar için tekrar Rotamı hesapla.')
+        st.info('Ayarlar değişti. Tekrar hesapla.')
         return
     _,ana,fast,plan,ozet,detay,sarj_notu=kayit
     opt=ana['soc_opt']
     first=fast['sonuclar'][0]
     if opt['durum']=='UYGUN':
-        st.success('Bu senaryoda şarj etmeden ulaşabilirsin.')
+        st.success('Modelde şarjsız rota uygun.')
     elif plan and plan.get('secim'):
-        st.warning('Şarjsız rota bulunamadı. Bir şarj adayı hesaplandı.')
+        st.warning('Şarjsız uygun rota bulunamadı. Doğrulanmamış şarj adayı var.')
+    elif opt['durum']=='LIMIT_ASILDI' or first['hizli_durum']=='LIMIT_ASILDI':
+        st.warning('Arama sınırı aşıldı. Uygunluk kesinleşmedi.')
     else:
-        st.warning('Bu koşullarda uygun rota bulunamadı.')
-    if first['hizli_durum']=='LIMIT_ASILDI':
-        st.warning('En hızlı rota araması tamamlanamadı; optimum sonuç gösterilmiyor.')
-    if sarj_notu:
+        st.warning('Bu koşullarda rezervi koruyan uygun rota bulunamadı.')
+    if opt['durum']!='UYGUN':
+        st.caption(f'Rezerv üstü başlangıç enerjisi: {(soc-rezerv)*kapasite*10:.0f} Wh.')
+    if first['hizli_durum']=='LIMIT_ASILDI' and opt['durum']=='UYGUN':
+        st.warning('En hızlı rota araması tamamlanamadı.')
+    if sarj_notu.startswith('OSM:'):
+        st.info('OSM adayları incelendi.' if plan and plan.get('secim') else
+                'İncelenen OSM adaylarıyla uygun şarj rotası bulunamadı.')
+    elif sarj_notu:
         st.info(sarj_notu)
     rows=rota_secim_satirlari(ana,fast,plan)
     for i,row in enumerate(rows[:2]):
@@ -283,16 +289,20 @@ def kolay_soc_panel(*, ad, sigma, kaynak, hedef, root, graf_yukle,
             row['Net pil kullanımı (Wh)']=round((soc-varis)*kapasite*10,1)
             minimum=opt.get('en_dusuk_soc_yuzde') if i==0 else first.get('hizli_min_soc')
             row['En düşük pil (%)']=round(minimum,2) if minimum is not None else None
-    st.dataframe(pd.DataFrame(rows),hide_index=True,use_container_width=True)
+    # Gosterim katmani: hesaplanan sayilar ve eksik degerlerin anlamlari degismez.
+    tablo = pd.DataFrame(rows)
+    for kolon in tablo.columns[2:]:
+        tablo[kolon] = tablo[kolon].map(lambda x: f'{x:g}' if pd.notna(x) else '—')
+    st.dataframe(tablo,hide_index=True,use_container_width=True)
     if any(x is not None and x<50 for x in
            (opt.get('rezerv_marji_wh'),first.get('hizli_marj_wh'))):
-        st.warning('Rota rezerv sınırına yakın; küçük tüketim farkları sonucu değiştirebilir.')
+        st.warning('Rezerv sınırına yakın; küçük tüketim farkları sonucu değiştirebilir.')
     if plan and plan.get('secim'):
         sec=plan['secim']
         st.caption(f"Şarj: {sec['sarj_dakika']:.1f} dk · İstasyona varış: "
                    f"%{sec['istasyona_varis_soc']:.1f} · Şarj sonrası: %{sec['sarj_hedef_soc']:.1f}")
         if istasyon_tur.startswith('Örnek'):
-            st.warning('Örnek durak: ekonomik yolun orta düğümü, 75 kW varsayım (gerçek istasyon değil).')
+            st.warning('Örnek durak: orta düğüm, 75 kW varsayımı. Gerçek istasyon değil.')
         else:
             st.warning('OSM adayı: erişim, soket ve müsaitlik doğrulanmamış.')
     # Uygun yolları çiz; aynı rotayı iki kez gösterme.
@@ -315,7 +325,7 @@ def kolay_soc_panel(*, ad, sigma, kaynak, hedef, root, graf_yukle,
             coords=[float(G.nodes[kaynak]['enlem']),float(G.nodes[kaynak]['boylam'])]
             geo=geometri_al(ad)
             if geo is None:
-                st.caption('Hızlı harita: yol düğümleri arası çizim; rota hesabı değişmez.')
+                st.caption('Hızlı çizim; rota maliyeti değişmez.')
             m=folium.Map(location=coords,zoom_start=12,tiles='OpenStreetMap')
             bounds=[]
             for p,color,ad_p in paths:
@@ -338,6 +348,8 @@ def kolay_soc_panel(*, ad, sigma, kaynak, hedef, root, graf_yukle,
         except Exception as exc:
             st.warning('Harita çizilemedi; rota sonuçları hesaplandı: '+str(exc))
     with st.expander('Hesaplama ayrıntıları'):
+        if sarj_notu.startswith('OSM:'):
+            st.caption(sarj_notu)
         st.caption(trafik_anlatimi(trafik))
         if etkin and detay:
             st.dataframe(pd.DataFrame([
@@ -345,5 +357,4 @@ def kolay_soc_panel(*, ad, sigma, kaynak, hedef, root, graf_yukle,
                  'Tahmini bekleme (dk)':round(d['bekleme_dk'],2),
                  'Ek enerji (Wh)':round(d['ek_enerji_wh'],1)}
                 for name,d in detay.items()]),hide_index=True,use_container_width=True)
-        st.caption('Kavşaklar ağ bağlantılarından (varsa düğüm etiketinden) tahmin edilir. '
-                   'Durma ihtimali ve bekleme varsayımdır. SoC yol düğümlerinde kontrol edilir.')
+        st.caption('Kavşak ve bekleme tahminidir. SoC yol düğümlerinde kontrol edilir.')

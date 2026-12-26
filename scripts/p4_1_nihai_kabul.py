@@ -1,4 +1,4 @@
-"""EV-EcoRouting v0.12.2: nihai model içi kabul ve rapor verileri.
+"""EV-EcoRouting v1.0.0: nihai model içi kabul ve rapor verileri.
 Yalnızca mevcut yerel graf/snapshot okunur; hiçbir ağ isteği yapılmaz.
 """
 from __future__ import annotations
@@ -181,7 +181,7 @@ def run(root=ROOT,out=None,tam_sehir=False):
     now=datetime.now(timezone.utc)
     out=Path(out) if out else root/'reports'/('p4_1_nihai_kabul_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f')+'.zip')
     if out.exists() or out.with_suffix('.part').exists():raise FileExistsError(out)
-    report={'asama':'P4.1','surum':'v0.12.2','utc':now.isoformat(),
+    report={'asama':'P4.1','surum':'v1.0.0','utc':now.isoformat(),
             'python':platform.python_version(),'platform':platform.platform(),
             'networkx':nx.__version__,'scipy':scipy.__version__,
             'sinirlar':LIMITLER,'kontroller':[],'kaynaklar':{},'hazirlik_ms':{}}

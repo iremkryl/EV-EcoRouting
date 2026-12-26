@@ -140,7 +140,13 @@ def test_uc_stres_ve_ek_enerji_karsilastirma():
 
 
 def test_ilgili_arayuz_metinleri():
-    ui=(ROOT/'scripts/pilot_uygulama.py').read_text(encoding='utf8')
-    assert 'pilot v0.6.0' in ui
-    for phrase in ('uc_hedef_stres_karsilastir','Optimumluk kanıtı','Hız için ek batarya kaybı'):
-        assert phrase in ui
+    import ast
+    tree = ast.parse((ROOT/'scripts/pilot_uygulama.py').read_text(encoding='utf8'))
+    call = next(n for n in ast.walk(tree) if isinstance(n, ast.Call)
+                and ast.unparse(n.func) == 'uc_hedef_stres_karsilastir')
+    assert {'kapasite_kwh', 'baslangic_soc', 'rezerv_soc', 'enerji_nominal', 'sapmalar'} <= {k.arg for k in call.keywords}
+    tables = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and ast.unparse(n.func) == 'st.dataframe']
+    for field in ('hizli_kanit', 'ek_batarya_kaybi_wh', 'hizli_optimal_kanitli'):
+        assert any(isinstance(n, ast.Call) and ast.unparse(n.func) == 'r28.get'
+                   and n.args and isinstance(n.args[0], ast.Constant) and n.args[0].value == field
+                   for table in tables for n in ast.walk(table)), field
